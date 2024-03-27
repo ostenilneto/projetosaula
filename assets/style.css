@@ -150,6 +150,14 @@ header .menu-icon div {
     opacity: 0.8;
 }
 
+/* SEARCH */
+
+.search {
+    background-color: #1F1F1F;
+    padding: 80px 0;
+    margin-top: -100px;
+}
+
 @media (max-width: 820px) {
     header nav {
         display: none;
