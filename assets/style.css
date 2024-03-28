@@ -17,7 +17,7 @@ body {
 
 .container {
     width: 100%;
-    margin:auto;
+    margin: auto;
     max-width: 1200px;
     padding: 0 20px;
 }
@@ -30,7 +30,7 @@ body {
 }
 
 .logo a span {
-    color: #FE6a0F;
+    color: #FE6A0F;
 }
 
 /* HEADER */
@@ -48,21 +48,21 @@ header nav {
     align-items: center;
 }
 
-header nav .leftside{
-    flex: 1;
+header nav .leftside {
     display: flex;
+    flex: 1;
 }
 
-header nav li{
+header nav li {
     margin: 0 30px;
 }
 
-header nav li a{
+header nav li a {
     color: #FFF;
     text-decoration: none;
 }
 
-header nav li a:hover{
+header nav li a:hover {
     color: #999;
 }
 
@@ -125,7 +125,7 @@ header .menu-icon div {
 
 .hero h1 {
     font-family: 'Calistoga';
-    font-size: 70px;
+    font-size: 72px;
     line-height: 74px;
     margin-top: 50px;
 }
@@ -138,7 +138,7 @@ header .menu-icon div {
 
 .hero .button {
     display: inline-block;
-    background-color: #FE6a0F;
+    background-color: #FE6A0F;
     font-weight: 500;
     color: #FFF;
     padding: 15px 80px;
@@ -168,7 +168,7 @@ header .menu-icon div {
     gap: 100px;
 }
 
-.search .leftside, 
+.search .leftside,
 .search .rightside {
     flex: 1;
 }
@@ -220,7 +220,7 @@ header .menu-icon div {
     position: absolute;
     top: 30px;
     left: 30px;
-    background-color: #FE6a0F;
+    background-color: #FE6A0F;
     font-size: 16px;
     font-weight: 500;
     color: #FFF;
@@ -240,7 +240,7 @@ header .menu-icon div {
 
 .product-item .info {
     background-color: #1F1F1F;
-    padding: 60px 30px;
+    padding: 60px 30px 30px 30px;
     margin-top: -50px;
 }
 
@@ -260,7 +260,7 @@ header .menu-icon div {
 .product-item .product-price {
     font-size: 32px;
     font-weight: bold;
-    color: #FE6a0F;
+    color: #FE6A0F;
 }
 
 /* FOOTER */
@@ -307,7 +307,7 @@ footer .copyrights a:hover {
         text-align: center;
         padding-bottom: 40px;
     }
-    
+
     .hero .rightside {
         padding-bottom: 50px;
     }
@@ -343,6 +343,7 @@ footer .copyrights a:hover {
         gap: 20px;
     }
 }
+
 @media (max-width: 500px) {
     .products-grid {
         grid-template-columns: 1fr;
