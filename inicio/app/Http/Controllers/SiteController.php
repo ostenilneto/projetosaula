@@ -13,7 +13,25 @@ class SiteController extends Controller
         // Buscar dados de um usuário, etc ...
         // $nome = 'Ostenil Neto';
         // return 'Hello Word from controller: '.$nome;
-        return view('welcome');
+
+        $nome = 'Ostenil';
+        $sobrenome = 'Neto';
+        $idade = 35;
+        $dt_nasc = '28/08/1988';
+
+        $data = [
+            'apelido_nome' => $nome,
+            'sobrenome' => $sobrenome,
+            'idade' => $idade,
+            'dt_nasc' => $dt_nasc
+        ];
+         return view('welcome', $data);
+        
+        // mesma coisa que:
+        // return view('welcome', [
+        //     'apelido_nome' => $nome,
+        //     'idade' => $idade
+        // ]);
     }
 
     public function exit ( ) {
