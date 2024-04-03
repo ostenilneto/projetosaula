@@ -15,4 +15,9 @@ class SiteController extends Controller
         // return 'Hello Word from controller: '.$nome;
         return view('welcome');
     }
+
+    public function exit ( ) {
+        return view('sair');
+    }
+
 }
