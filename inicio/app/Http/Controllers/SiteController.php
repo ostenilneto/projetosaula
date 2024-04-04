@@ -15,15 +15,15 @@ class SiteController extends Controller
         // return 'Hello Word from controller: '.$nome;
 
         $nome = 'Ostenil';
-        $sobrenome = 'Neto';
-        $idade = 35;
-        $dt_nasc = '28/08/1988';
+        // $sobrenome = 'Neto';
+        // $idade = 35;
+        // $dt_nasc = '28/08/1988';
 
         $data = [
             'apelido_nome' => $nome,
-            'sobrenome' => $sobrenome,
-            'idade' => $idade,
-            'dt_nasc' => $dt_nasc
+            // 'sobrenome' => $sobrenome,
+            // 'idade' => $idade,
+            // 'dt_nasc' => $dt_nasc
         ];
          return view('welcome', $data);
         
@@ -36,6 +36,13 @@ class SiteController extends Controller
 
     public function exit ( ) {
         return view('sair');
+    }
+
+    public function users (Request $r ) {
+        $data = [
+            'quantidade'=> $r -> qnt
+        ];
+        return view('usuarios', $data);
     }
 
 }

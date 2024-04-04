@@ -7,8 +7,8 @@
     <title>Bem vindo</title>
 </head>
 <body>
-    <h1>Bem vindo, {{$apelido_nome}} {{$sobrenome}}!!</h1>
-    <h2>Idade: {{$idade}} anos!!</h2>
-    <h2>Data de nascimento: {{$dt_nasc}}.</h2>
+    <h1>Bem vindo, {{$apelido_nome}} !!</h1>
+    {{-- {{$sobrenome}} <h2>Idade: {{$idade}} anos!!</h2>
+    <h2>Data de nascimento: {{$dt_nasc}}.</h2> --}}
 </body>
 </html>
