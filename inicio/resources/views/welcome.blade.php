@@ -31,7 +31,27 @@
         <p>{{$ingredientes[$i]}}</p>
     @endfor
     @foreach ( $ingredientes as $ing) {{-- FOREACH --}}
-        <p>{{$ing}}</p>
+        <p>{{$ing}} - 
+            {{-- Criação de Botôes usando componentes Blade --}}
+            @component('components.botao') 
+                @slot('href') 
+                    https://ostenilneto.com.br
+                @endslot
+                @slot('cor') 
+                    gray
+                @endslot
+                Editar
+            @endcomponent
+            @component('components.botao') 
+                @slot('href') 
+                    https://distrive.com.br
+                @endslot
+                @slot('cor') 
+                    red
+                @endslot    
+                Deletar
+            @endcomponent
+        </p>
     @endforeach
 
 
