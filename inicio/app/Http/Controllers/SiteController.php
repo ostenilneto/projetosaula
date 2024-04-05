@@ -27,7 +27,18 @@ class SiteController extends Controller
             ,'html' => '<b style="color: red">Negrito</b' 
         ];
 
-        return view('welcome', $data);
+        
+
+        $qualquer_coisa = [
+            'ingredientes' => [
+                'farinha',
+                'ovos',
+                'farinha 2',
+                'ovos 2'
+            ]
+        ];
+
+        return view('welcome', $qualquer_coisa);
         // mesma coisa que:
         // return view('welcome', [
         //     'apelido_nome' => $nome,
