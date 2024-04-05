@@ -40,11 +40,8 @@ class Exercicio1Controller extends Controller
 
 
     public function exercicio2() { 
-        
-        $numero = $i;
 
-
-        $url = 'https://i.pravatar.cc/150?img='.$numero;
+        $url = 'https://i.pravatar.cc/150?img=';
 
 
         $dados['url'] = $url;

@@ -7,21 +7,23 @@
     <title>Exercício 1</title>
 </head>
 <body>
-    @foreach ( $pessoas as $pessoa) {{-- FOREACH --}}
-        @component('components.ex1') 
-            @slot('image') 
-                {{$pessoa['image']}}
-            @endslot
-            @slot('name') 
-                {{$pessoa['nome']}}
-            @endslot
-            @slot('age') 
-                {{$pessoa['idade']}}
-            @endslot
-            @slot('birthday') 
-                {{$pessoa['birth']}}
-            @endslot
-        @endcomponent
-    @endforeach
+    <div style="display:flex; flex-direction:row"> 
+        @foreach ( $pessoas as $p) {{-- FOREACH --}}
+            @component('components.ex1') 
+                @slot('image') 
+                    {{$p['image']}}
+                @endslot
+                @slot('name') 
+                    {{$p['nome']}}
+                @endslot
+                @slot('age') 
+                    {{$p['idade']}}
+                @endslot
+                @slot('birth') 
+                    {{$p['birth']}}
+                @endslot
+            @endcomponent
+        @endforeach
+    </div>
 </body>
 </html>

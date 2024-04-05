@@ -7,12 +7,18 @@
     <title>Exercício 1</title>
 </head>
 <body>
-    @for($i=1;$i<=50;$i++) 
-        @component('components.ex2') 
-            @slot('image') 
-                {{$url}}
-            @endslot
-        @endcomponent
-    @endfor
+    <div style="
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:space-between;">
+        @for($i=0;$i<55;$i++) 
+            @component('components.ex2') 
+                @slot('image') 
+                    {{$url.$i}}
+                @endslot
+            @endcomponent
+        @endfor
+    </div>
 </body>
 </html>
