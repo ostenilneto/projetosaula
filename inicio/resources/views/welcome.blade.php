@@ -7,10 +7,21 @@
     <title>Bem vindo</title>
 </head>
 <body>
-    <h1>Bem vindo, {{$apelido_nome}} !!</h1>
+    <h1>Bem vindo, {{$nome}} !!</h1>
     {{-- {{$sobrenome}} <h2>Idade: {{$idade}} anos!!</h2>
     <h2>Data de nascimento: {{$dt_nasc}}.</h2> --}}
     <h2>1+1 é: {{2+5}}.</h2>
     <p> Código HTML: {!! $html !!} </p>
+
+    {{-- IF - Condicionais --}}
+    <h3>{{$nome == 'Ostenil' ? 'Sim':'Não'}}</h3>
+    @if ($nome == 'Ostenil')
+        <h3>É OSTENIL</h3>
+    @elseif ($nome == 'Osteniu')
+        <h3>NÃO É OSTENIU</h3>
+    @else
+        <h3>Nenhum dos 2</h3>
+    @endif
+
 </body>
 </html>

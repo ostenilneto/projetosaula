@@ -20,7 +20,7 @@ class SiteController extends Controller
 
         // return 'Hello Word from controller: '.$nome;
         $data = [
-            'apelido_nome' => 'Ostenil'// $nome
+            'nome' => 'Ostenil'// $nome
             // 'sobrenome' => $sobrenome,
             // 'idade' => $idade,
             // 'dt_nasc' => $dt_nasc
