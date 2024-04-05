@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class Site2Controller extends Controller
+class Exercicio1Controller extends Controller
 {
     //
 
@@ -41,7 +41,7 @@ class Site2Controller extends Controller
 
     public function exercicio2() { 
         
-        $numero = 1;
+        $numero = $i;
 
 
         $url = 'https://i.pravatar.cc/150?img='.$numero;
@@ -49,6 +49,6 @@ class Site2Controller extends Controller
 
         $dados['url'] = $url;
 
-        return view('exercise', $dados);
+        return view('bemvindo2', $dados);
     }
 }
