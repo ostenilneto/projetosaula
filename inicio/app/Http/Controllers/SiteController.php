@@ -55,11 +55,15 @@ class SiteController extends Controller
         return view('sair');
     }
 
-    // public function users (Request $r ) {
-    //     $data = [
-    //         'quantidade'=> $r -> qnt
-    //     ];
-    //     return view('usuarios', $data);
-    // }
+    public function users (Request $r ) {
+        $data = [
+            'quantidade'=> $r -> qnt
+        ];
+        return view('usuarios', $data);
+    }
+
+    public function components() {
+        return view('comp');
+    }
 
 }
