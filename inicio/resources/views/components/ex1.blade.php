@@ -10,8 +10,8 @@
 
     <img src="{{$image}}" alt="" />
     <div style="padding: 20px; ">
-        <h1>{{$name}}</h1>
-        <h3>{{$age}} Anos</h3>
+        <h1>{{$nome}}</h1>
+        <h3>{{$idade}} Anos</h3>
         <p>Nasceu em: {{$birth}}</p>
     </div>
 </div>

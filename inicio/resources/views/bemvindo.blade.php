@@ -9,7 +9,7 @@
 <body>
     <div style="display:flex; flex-direction:row"> 
         @foreach ( $pessoas as $p) {{-- FOREACH --}}
-            @component('components.ex1') 
+            {{-- @component('components.ex1') 
                 @slot('image') 
                     {{$p['image']}}
                 @endslot
@@ -22,7 +22,8 @@
                 @slot('birth') 
                     {{$p['birth']}}
                 @endslot
-            @endcomponent
+            @endcomponent --}}
+            @include('components.ex1', $p)            
         @endforeach
     </div>
 </body>

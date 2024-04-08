@@ -47,9 +47,13 @@ class SiteController extends Controller
         
     }
 
-    // public function exit ( ) {
-    //     return view('sair');
-    // }
+    public function index2 () {
+        return view('include');
+    }
+
+    public function exit ( ) {
+        return view('sair');
+    }
 
     // public function users (Request $r ) {
     //     $data = [
