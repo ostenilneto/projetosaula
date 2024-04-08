@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'index']);
 Route::get('/include', [SiteController::class, 'index2']);
 Route::get('/components', [SiteController::class, 'components']);
+Route::get('/layout', [SiteController::class, 'layout']);
 Route::get('/sair', [SiteController::class, 'exit']);
 Route::get('/usuarios/{qnt}', [SiteController::class, 'users']);
 Route::get('/exercicio/1', [Exercicio1Controller::class, 'index']);
