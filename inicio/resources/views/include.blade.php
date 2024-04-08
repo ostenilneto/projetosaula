@@ -7,7 +7,13 @@
     <title>Include</title>
 </head>
 <body>
-    teste
-    @include('components.component', ['name' => 'Componente1'])
+    <h1>Teste Componente1</h1>
+    {{-- @include('components.component', ['name' => 'Componente1']) --}}
+    {{-- @include('components.component', ['html' => '<h1>Teste Componente1</h1>']) --}}
+    @component('components.component')
+        <h1>Teste Componente2</h1>
+        <p> Um texto qualquer </p>
+
+    @endcomponent
 </body>
 </html>
