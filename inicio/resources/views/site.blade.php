@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @section('header')
-    <x-nav></x-nav>
+    {{-- @parent // Usar pra trazer algo da layouts.app( escrever dentro da @section('header')) --}}
+    
 @endsection
 
 @section('content')
@@ -9,5 +10,5 @@
 @endsection
 
 @section('footer')
-    <x-footer></x-footer>
+    
 @endsection

@@ -7,13 +7,18 @@
     <title>Layouts</title>
 </head>
 <body style="margin: 0; padding:0;">
-    @section('header')
+    {{-- @section('header')
+    <h1> Header </h1>
+    @show --}}
+    <x-nav></x-nav>
 
     <main style="padding: 20px; height: 54vh">
         @yield('content')
     </main>
 
-    @section('footer')
+    <x-footer></x-footer>
+    {{-- @section('footer')
+    @show --}}
     
 </body>
 </html>
