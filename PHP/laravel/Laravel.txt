@@ -1,0 +1,71 @@
+Laravel 11 - Anotações do CRUD (projeto PHP/laravel/crud)
+____________________________________________________________
+
+Preparar o projeto depois de clonar (vendor/, .env e banco não vão para o Git)
+
+composer install // baixa as dependências para a pasta vendor/ (lê o composer.json e o composer.lock)
+copy .env.example .env // cria o .env (no Linux/Git Bash: cp .env.example .env)
+php artisan key:generate // gera a APP_KEY dentro do .env
+// o .env.example usa SQLite (DB_CONNECTION=sqlite): o banco é o arquivo database/database.sqlite
+New-Item database\database.sqlite // cria o arquivo vazio do banco (no Git Bash: touch database/database.sqlite)
+php artisan migrate // roda as migrations e cria as tabelas
+php artisan serve // sobe o servidor em http://127.0.0.1:8000
+php artisan route:list // lista todas as rotas (método, URL, nome, controller@método)
+____________________________________________________________
+
+Estrutura do CRUD
+
+C - Create = criar (formulário + salvar)
+R - Read = ler (listar e ver um)
+U - Update = atualizar (formulário de edição + salvar)
+D - Delete = excluir
+
+Arquivos que participam:
+routes/web.php // as rotas (URL -> controller@método)
+app/Http/Controllers/PostController.php // a lógica de cada operação
+app/Models/Post.php // o Model, que representa a tabela posts
+database/migrations/..._create_posts_table.php // a estrutura da tabela
+resources/views/layouts/app.blade.php // layout base (cabeçalho + @yield('content'))
+resources/views/posts/*.blade.php // as telas do CRUD
+____________________________________________________________
+
+READ - Listagem de posts
+
+// routes/web.php
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+// ->name() dá um apelido para a rota. Nas views usamos route('posts.index') em vez de escrever '/posts'
+// se a URL mudar um dia, basta mudar aqui que todos os links continuam funcionando
+
+// PostController.php
+public function index() {
+    $posts = Post::orderBy('id', 'desc')->get(); // Eloquent: SELECT * FROM posts ORDER BY id DESC
+    // ->get() executa a consulta e devolve uma Collection (lista) de objetos Post
+
+    return view('posts.index', [ // 'posts.index' = resources/views/posts/index.blade.php (ponto = pasta)
+        'posts' => $posts // na view vira a variável $posts
+    ]);
+}
+
+// outras formas de buscar:
+Post::all(); // todos, sem ordem definida
+Post::latest()->get(); // ordenado por created_at do mais novo para o mais antigo
+Post::where('author', 'Ostenil Neto')->get(); // com filtro
+Post::paginate(10); // 10 por página (na view: {{ $posts->links() }})
+
+// resources/views/layouts/app.blade.php - layout base
+<title>@yield('title', 'CRUD de Posts')</title> // 2º parâmetro = valor padrão se a página não definir
+<a href="{{ route('posts.index') }}">CRUD de Posts</a> // link pelo nome da rota
+@yield('content') // aqui entra o conteúdo de cada página
+
+// resources/views/posts/index.blade.php
+@extends('layouts.app') // usa o layout base
+@section('title', 'Posts') // section curta: só um valor
+@section('content') // section longa: vai até o @endsection
+    @forelse ($posts as $post) // @foreach + @empty: o @empty roda quando a lista está vazia
+        <td>{{ $post->title }}</td> // {{ }} já faz o escape do HTML (proteção contra XSS)
+        <td>{{ $post->created_at->format('d/m/Y H:i') }}</td> // created_at é um objeto Carbon (data)
+    @empty
+        <td colspan="4">Nenhum post cadastrado.</td>
+    @endforelse
+@endsection
+____________________________________________________________
