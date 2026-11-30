@@ -10,7 +10,7 @@ Os primeiros commits são de maio de 2021; em novembro de 2026 recomecei o curso
 | [HTML-CSS/](HTML-CSS/) | Anotações de HTML5 e CSS + 5 layouts (Awax, MediCenter, Starbucks, B7Burger) | [HTML-CSS/README.md](HTML-CSS/README.md) |
 | [JS/](JS/) | Anotações de JavaScript + 6 projetos práticos (Menu, Slide Show, Fetch, Pizzaria, Urna, Validador) | [JS/README.md](JS/README.md) |
 | [Git_GitHub/](Git_GitHub/) | Anotações de comandos Git/GitHub | [Git_GitHub/README.md](Git_GitHub/README.md) |
-| [PHP/](PHP/) | Projetos de PHP: Devsbook orientado a objetos (`php_devsbook-oo`), Devsbook em MVC (`php_devsbook_mvc`) e Laravel (`inicio`, `crud`). Vieram de repositórios separados, incorporados com histórico | a fazer |
+| [PHP/](PHP/) | Projetos de PHP: Devsbook orientado a objetos (`php_devsbook-oo`), Devsbook em MVC (`php_devsbook_mvc`) e Laravel (`inicio`, `crud`). Vieram de repositórios separados, incorporados com histórico | [PHP/README.md](PHP/README.md) |
 | [Docker/](Docker/) | `Docker.txt`, ainda **vazio** (módulo não iniciado) | — |
 
 ## Onde eu parei
@@ -29,7 +29,8 @@ Pela ordem das anotações em [JS/JavaScript.txt](JS/JavaScript.txt), o último 
 - [x] Git e GitHub — comandos básicos, branch, remoto, fork e pull request
 - [x] JavaScript — fundamentos, DOM, eventos, arrays/objetos, ES6+, Promises, Fetch, async/await
 - [x] Projetos JS — Menu, Slide Show, Fetch, Pizzaria, Urna, Validador
-- [x] PHP — Devsbook (OO e MVC) e Laravel (projetos trazidos para cá, ainda sem README)
+- [x] PHP — Devsbook (OO e MVC)
+- [ ] Laravel — Blade e componentes feitos; o CRUD parou no Create
 - [ ] Docker
 - [ ] Próximos módulos do curso
 
