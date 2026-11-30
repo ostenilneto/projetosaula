@@ -11,7 +11,7 @@ Os primeiros commits são de maio de 2021; em novembro de 2026 recomecei o curso
 | [JS/](JS/) | Anotações de JavaScript + 6 projetos práticos (Menu, Slide Show, Fetch, Pizzaria, Urna, Validador) | [JS/README.md](JS/README.md) |
 | [Git_GitHub/](Git_GitHub/) | Anotações de comandos Git/GitHub | [Git_GitHub/README.md](Git_GitHub/README.md) |
 | [PHP/](PHP/) | Projetos de PHP: Devsbook orientado a objetos (`php_devsbook-oo`), Devsbook em MVC (`php_devsbook_mvc`) e Laravel (`inicio`, `crud`). Vieram de repositórios separados, incorporados com histórico | [PHP/README.md](PHP/README.md) |
-| [Portifolio_site/](Portifolio_site/) | Portfólio pessoal "ON.Tec", feito em fev/2024 sobre o tema DevFolio (BootstrapMade: Bootstrap 4, jQuery, Owl Carousel, Typed.js, Lightbox). Veio de repositório separado, incorporado com histórico. Abrir o `index.html` no navegador. O formulário de contato não envia: o envio só existe na versão paga do tema | [Readme.txt](Portifolio_site/Readme.txt) (créditos do tema) |
+| [Portifolio_site/](Portifolio_site/) | Portfólio pessoal "ON.Tec", feito em fev/2024 sobre o tema DevFolio (BootstrapMade: Bootstrap 4, jQuery, Owl Carousel, Typed.js, Lightbox). Veio de repositório separado, incorporado com histórico. Abrir o `index.html` no navegador. O formulário de contato não envia: o envio só existe na versão paga do tema | [Portifolio_site/README.md](Portifolio_site/README.md) |
 | [Docker/](Docker/) | `Docker.txt`, ainda **vazio** (módulo não iniciado) | — |
 
 ## Onde eu parei
