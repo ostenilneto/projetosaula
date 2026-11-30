@@ -69,3 +69,51 @@ Post::paginate(10); // 10 por página (na view: {{ $posts->links() }})
     @endforelse
 @endsection
 ____________________________________________________________
+
+Redirecionar a página principal
+
+// routes/web.php
+Route::get('/', function () {
+    return redirect()->route('posts.index'); // responde 302 e o navegador vai para /posts
+});
+// outras formas: redirect('/posts') (pela URL) ou Route::redirect('/', '/posts');
+____________________________________________________________
+
+READ - Ver um post só (show) + Route Model Binding
+
+// routes/web.php
+Route::get('/posts/create', [PostController::class, 'create']); // tem que vir ANTES da rota com {post}
+Route::get('/posts/{post}', [PostController::class, 'show'])->name('posts.show');
+// {post} = parâmetro da URL. As rotas são testadas NA ORDEM em que foram escritas:
+// se /posts/{post} viesse antes, a URL /posts/create cairia nela com {post} = 'create'
+
+// PostController.php
+public function show(Post $post) { // Route Model Binding
+    return view('posts.show', [
+        'post' => $post
+    ]);
+}
+// como o nome do parâmetro ({post}) é igual ao da variável ($post) e o tipo é o Model (Post),
+// o Laravel faz sozinho:  $post = Post::findOrFail($id);
+// se o id não existir (/posts/999) ou não for válido (/posts/abc) -> página 404 automática
+
+// sem o binding seria assim:
+public function show($id) {
+    $post = Post::findOrFail($id); // find() retornaria null; findOrFail() já dá 404
+    ...
+}
+
+// resources/views/posts/index.blade.php - link para cada post
+<a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a> // monta /posts/1, /posts/2...
+// pode passar o objeto inteiro ($post) que o Laravel pega o id sozinho
+
+// resources/views/posts/show.blade.php
+@section('title', $post->title) // título da aba = título do post
+{{ $post->created_at->format('d/m/Y \à\s H:i') }} // \à\s = letras normais (a barra impede de virar formato)
+@if ($post->updated_at->ne($post->created_at)) // ne = not equal (métodos de data do Carbon)
+    atualizado {{ $post->updated_at->diffForHumans() }} // "2 hours ago" (padrão en); com APP_LOCALE=pt_BR no .env vira "há 2 horas"
+@endif
+{!! nl2br(e($post->content)) !!}
+// e() escapa o HTML (o mesmo que o {{ }} faz) e o nl2br troca as quebras de linha por <br>
+// por isso aqui pode usar {!! !!} (sem escape) com segurança: o texto já foi escapado pelo e()
+____________________________________________________________

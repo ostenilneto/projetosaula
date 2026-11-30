@@ -16,6 +16,15 @@ class PostController extends Controller
         ]);
     }
 
+    // READ - mostra um post só
+    // Route model binding: o nome do parâmetro na rota ({post}) é igual ao da variável ($post)
+    // e o tipo é o Model (Post), então o Laravel faz o Post::findOrFail($id) sozinho
+    public function show(Post $post) {
+        return view('posts.show', [
+            'post' => $post
+        ]);
+    }
+
     public function create(Request $request) {
         $new_post = [
             'title' => 'Meu Primeiro Post',

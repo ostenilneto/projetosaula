@@ -19,7 +19,8 @@
             @forelse ($posts as $post)
                 <tr>
                     <td>{{ $post->id }}</td>
-                    <td>{{ $post->title }}</td>
+                    {{-- route('posts.show', $post) monta a URL /posts/{id} a partir do objeto --}}
+                    <td><a href="{{ route('posts.show', $post) }}">{{ $post->title }}</a></td>
                     <td>{{ $post->author }}</td>
                     {{-- created_at vem como objeto Carbon, então dá para formatar direto --}}
                     <td>{{ $post->created_at->format('d/m/Y H:i') }}</td>

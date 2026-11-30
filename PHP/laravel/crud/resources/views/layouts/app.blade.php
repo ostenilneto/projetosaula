@@ -14,6 +14,10 @@
         th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
         th { background: #f9fafb; }
         .vazio { color: #6b7280; font-style: italic; }
+        main a { color: #2563eb; }
+        .voltar { display: inline-block; margin-bottom: 15px; text-decoration: none; }
+        .meta { color: #6b7280; margin-top: -5px; }
+        .conteudo { line-height: 1.6; margin-top: 20px; }
     </style>
 </head>
 <body>
