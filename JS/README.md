@@ -13,7 +13,7 @@ Na ordem em que aparecem no arquivo:
 7. **Timers:** `setInterval` / `clearInterval`, `setTimeout` / `clearTimeout`
 8. **ES6+:** template strings, desestruturação de objetos e arrays, arrow functions, spread, rest, `includes`, `repeat`, `Object.keys/values/entries`
 9. **Assíncrono:** síncrono vs. assíncrono, callbacks, Promises, `fetch` (GET e POST), `async/await`, upload com `FormData`, preview de imagem com `URL.createObjectURL` e `FileReader`
-10. **Práticas:** Compra de Pizza (código inteiro comentado) e Urna Eletrônica (só o título, **sem conteúdo ainda**)
+10. **Práticas:** Compra de Pizza (código inteiro comentado) e Urna Eletrônica (também com o código inteiro comentado)
 
 ## Projetos
 
@@ -78,7 +78,7 @@ Simulação da urna brasileira com duas etapas: **Vereador** (5 dígitos) e depo
 
 **Observação:** voto nulo é gravado com o número digitado, sem uma marcação de "nulo", e a versão alternativa de `branco()` (que só deixa votar em branco sem dígitos) ficou comentada.
 
-**A fazer:** escrever a seção "Prática - Urna Eletrônica" no `JavaScript.txt`, que está vazia.
+**Anotações:** a seção "Prática - Urna Eletrônica" do `JavaScript.txt` tem o código inteiro comentado linha a linha e um resumo dos conceitos.
 
 ### 6. Validador de Formulários — [Validador de Formulários/](Validador%20de%20Formulários/)
 Tela de cadastro com validador próprio (`B7Validator`), configurado por atributos no HTML.

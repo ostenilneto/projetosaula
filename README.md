@@ -15,11 +15,11 @@ Os primeiros commits são de maio de 2021; em novembro de 2026 recomecei o curso
 
 ## Onde eu parei
 
-Pela ordem das anotações em [JS/JavaScript.txt](JS/JavaScript.txt), o último tópico é **"Prática - Urna Eletrônica"**, com o título já criado e o conteúdo ainda vazio. O projeto da urna está pronto em [JS/Urna Eletrônica/](JS/Urna%20Eletrônica/), então o próximo passo é:
+Situação em 30/11/2026:
 
-1. Revisar os pontos marcados como "para revisar" nos READMEs de cada pasta (há alguns erros nas anotações antigas).
-2. Escrever as anotações da Urna Eletrônica no `JavaScript.txt`. O resumo do funcionamento já está em [JS/README.md](JS/README.md#5-urna-eletrônica).
-3. Seguir para o próximo módulo do curso. Docker já tem a pasta criada.
+- O módulo de **JavaScript está fechado**: as anotações da Urna Eletrônica, último tópico do [JS/JavaScript.txt](JS/JavaScript.txt), foram escritas, e os erros das anotações antigas foram corrigidos (ver "Correções feitas" nos READMEs de cada pasta).
+- O **Laravel** parou no "Create" do CRUD ([PHP/laravel/crud](PHP/laravel/crud/)). É o próximo ponto de retomada.
+- Depois vem o **Docker**, que já tem a pasta criada.
 
 ## Progresso por módulo
 

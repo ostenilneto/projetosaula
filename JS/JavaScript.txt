@@ -1078,4 +1078,203 @@ ____________________________________________________________
 
 Prática - Urna Eletrônica
 
+Simula a urna eletrônica com 2 etapas: VEREADOR (5 números) e depois PREFEITO (2 números)
 
+Arquivos:
+etapas.js = só os DADOS (etapas, candidatos, fotos)
+script.js = a LÓGICA (eventos dos botões e atualização da tela)
+index.html = carrega primeiro o etapas.js e depois o script.js (o script usa a variável etapas)
+
+<script src="etapas.js"></script>
+<script src="script.js"></script>
+
+// etapas.js - Array de objetos: cada etapa tem um array de candidatos, e cada candidato um array de fotos
+
+let etapas = [
+    {
+        titulo: 'VEREADOR', // cargo que aparece na tela
+        numeros: 5, // quantidade de quadradinhos/números do voto
+        candidatos: [
+            {
+                numero: '38111', // número como TEXTO (vai ser comparado com o texto digitado)
+                nome: 'Fulano de Tal',
+                partido: 'ABC',
+                fotos:[
+                    {url:'38111.jpg', legenda: 'Vereador'}
+                ]
+            },
+            ...
+        ]
+    },
+    {
+        titulo: 'PREFEITO',
+        numeros: 2,
+        candidatos: [
+            {
+                numero: '99',
+                nome: 'Ciclano',
+                partido: 'ABC',
+                vice: 'Cic',
+                fotos:[
+                    {url:'99.jpg', legenda: 'Prefeito'},
+                    {url:'99_2.jpg', legenda: 'Vice-Prefeito', small: true} // small = foto menor (vice)
+                ]
+            },
+            ...
+        ]
+    }
+];
+
+// script.js
+
+// Variaveis de controle de Interface - pega os elementos da tela uma vez só
+let seuVotoPara = document.querySelector('.d-1-1 span'); // texto "SEU VOTO PARA"
+let cargo = document.querySelector('.d-1-2 span'); // nome do cargo (VEREADOR / PREFEITO)
+let descricao = document.querySelector('.d-1-4'); // nome e partido do candidato
+let aviso = document.querySelector('.d-2'); // instruções de CONFIRMA / CORRIGE no rodapé
+let lateral = document.querySelector('.d-1-right'); // área das fotos
+let numeros = document.querySelector('.d-1-3'); // área dos quadradinhos dos números
+
+// Variaveis de controle de Ambiente - o "estado" da urna
+let etapaAtual = 0; // posição no array etapas (0 = vereador, 1 = prefeito)
+let numero = ''; // números digitados até agora (texto, vai concatenando)
+let votoBranco = true; // se apertou BRANCO (o comecarEtapa já volta para false)
+let votos = []; // resultado final: [{etapa, voto}]
+
+function comecarEtapa() { // limpa a tela e monta a etapa atual
+    let etapa = etapas[etapaAtual]; // pega a etapa atual
+    let numeroHtml = '';
+    numero = ''; // zera o número digitado
+    votoBranco = false; // zera o voto em branco
+
+    for(let i=0;i<etapa.numeros;i++) { // cria 1 quadradinho para cada número da etapa
+        if(i == 0) {
+            numeroHtml += '<div class="numero pisca"></div>' // o primeiro já começa piscando (cursor)
+        } else {
+            numeroHtml += '<div class="numero"></div>'
+        }
+    }
+
+    seuVotoPara.style.display = 'none'; // esconde o "SEU VOTO PARA"
+    cargo.innerHTML = etapa.titulo; // mostra o cargo
+    descricao.innerHTML = ''; // limpa nome/partido
+    aviso.style.display = 'none'; // esconde as instruções
+    lateral.innerHTML = ''; // limpa as fotos
+    numeros.innerHTML = numeroHtml; // coloca os quadradinhos na tela
+}
+
+function atualizaInterface() { // roda quando o último número é digitado
+    let etapa = etapas[etapaAtual];
+    let candidato = etapa.candidatos.filter((item)=>{ // procura o candidato com o número digitado
+        if(item.numero === numero) {
+            return true;
+        } else {
+            return false;
+        }
+    }); // filter sempre retorna um ARRAY (vazio se não achar)
+
+    if(candidato.length > 0) { // achou o candidato
+        candidato = candidato[0]; // pega o primeiro (e único) item do array
+        seuVotoPara.style.display = 'block';
+        aviso.style.display = 'block';
+        descricao.innerHTML = `Nome: ${candidato.nome}<br/>Partido: ${candidato.partido}`;
+
+        let fotosHtml = '';
+        for(let i in candidato.fotos) { // monta uma div para cada foto
+            if(candidato.fotos[i].small){ // a foto do vice fica menor (classe small)
+                fotosHtml += `<div class="d-1-image small"><img src="images/${candidato.fotos[i].url}" alt="" />${candidato.fotos[i].legenda}</div>`;
+            } else {
+                fotosHtml += `<div class="d-1-image"><img src="images/${candidato.fotos[i].url}" alt="" />${candidato.fotos[i].legenda}</div>`;
+            }
+        }
+        lateral.innerHTML = fotosHtml; // coloca as fotos na tela
+    } else { // não achou = VOTO NULO
+        seuVotoPara.style.display = 'block';
+        aviso.style.display = 'block';
+        descricao.innerHTML = '<div class="aviso--grande pisca">VOTO NULO</div>';
+    }
+}
+
+function clicou(n) { // botões de 0 a 9 -> <div onclick="clicou('1')">1</div>
+    let elNumero = document.querySelector('.numero.pisca'); // quadradinho que está piscando (o da vez)
+    if(elNumero !== null) { // se for null, todos já foram preenchidos e não faz nada
+        elNumero.innerHTML = n; // escreve o número no quadradinho
+        numero = `${numero}${n}`; // concatena no número digitado ('3' + '8' = '38')
+        elNumero.classList.remove('pisca'); // para de piscar
+        if(elNumero.nextElementSibling !== null) { // se existe um próximo quadradinho (irmão seguinte no HTML)
+            elNumero.nextElementSibling.classList.add('pisca'); // ele passa a piscar
+        } else {
+            atualizaInterface(); // era o último: mostra o candidato
+        }
+    }
+}
+
+function branco() { // botão BRANCO
+    numero = ''; // descarta o que foi digitado
+    votoBranco = true;
+    seuVotoPara.style.display = 'block';
+    aviso.style.display = 'block';
+    numeros.innerHTML = ''; // some com os quadradinhos
+    lateral.innerHTML = ''; // some com as fotos
+    descricao.innerHTML = '<div class="aviso--grande pisca">VOTO EM BRANCO</div>';
+}
+// versão alternativa (está comentada no projeto): só deixa votar em branco se nada foi digitado
+// if (numero === '') { ...mostra VOTO EM BRANCO... } else { alert("Para votar em BRANCO, não pode ter digitado nenhum número!") }
+
+function corrige() { // botão CORRIGE
+    comecarEtapa(); // recomeça a etapa atual do zero
+}
+
+function confirma() { // botão CONFIRMA
+    let etapa = etapas[etapaAtual];
+    let votoConfirmado = false;
+
+    if(votoBranco === true) { // voto em branco
+        votoConfirmado = true;
+        votos.push({
+            etapa: etapas[etapaAtual].titulo,
+            voto: 'branco'
+        })
+    } else if (numero.length === etapa.numeros) { // só confirma se digitou TODOS os números
+        votoConfirmado = true;
+        votos.push({
+            etapa: etapas[etapaAtual].titulo,
+            voto: numero // voto nulo também é gravado com o número digitado
+        })
+    } // se não digitou tudo, não acontece nada (igual à urna de verdade)
+
+    if (votoConfirmado) {
+        etapaAtual++; // vai para a próxima etapa
+        if(etapas[etapaAtual] !== undefined) { // ainda existe etapa?
+            comecarEtapa();
+        } else { // acabaram as etapas
+            document.querySelector('.tela').innerHTML = '<div class="aviso--gigante pisca">FIM</div>';
+            console.log(votos); // aqui os votos seriam enviados para um servidor
+        }
+    }
+}
+
+comecarEtapa(); // inicia a urna na primeira etapa
+
+// style.css - efeito de piscar usado no cursor, no VOTO NULO, no VOTO EM BRANCO e no FIM
+@keyframes pisca{
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+.pisca {
+    animation-name: pisca;
+    animation-duration: 1s;
+    animation-iteration-count: infinite; // pisca para sempre
+}
+
+Resumo do que foi usado:
+- separar DADOS (etapas.js) da LÓGICA (script.js) - para mudar candidatos não precisa mexer na lógica
+- variáveis de estado (etapaAtual, numero, votoBranco, votos)
+- gerar HTML com laço for + template strings e colocar na tela com innerHTML
+- filter para procurar item no array (sempre retorna um array)
+- nextElementSibling para andar até o próximo elemento irmão
+- classList.add / remove para controlar o "cursor" piscando
+- style.display = 'none' / 'block' para mostrar e esconder partes da tela
+- onclick direto no HTML chamando as funções
+- @keyframes + animation para o efeito de piscar
