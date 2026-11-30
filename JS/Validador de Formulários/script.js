@@ -59,7 +59,7 @@ let B7Validator = {
         errorElement.classList.add('error');
         errorElement.innerHTML = error;
 
-        input.parentElement.insertBefore(errorElement, input.ElementSibling);
+        input.parentElement.insertBefore(errorElement, input.nextElementSibling);
     },
     clearErrors:() => {
         let inputs = form.querySelectorAll('input');

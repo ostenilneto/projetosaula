@@ -32,7 +32,7 @@ class Auth {
         if($user) {
 
             if(password_verify($password, $user->password)) {
-                $token = md5(time().rand(0, 9999));
+                $token = bin2hex(random_bytes(16)); // 32 caracteres, como o md5, mas imprevisível
 
                 $_SESSION['token'] = $token;
                 $user->token = $token;
@@ -52,7 +52,7 @@ class Auth {
 
     public function registerUser($name, $email, $password, $birthdate) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $token = md5(time().rand(0, 9999));
+        $token = bin2hex(random_bytes(16)); // 32 caracteres, como o md5, mas imprevisível
 
         $newUser = new User();
         $newUser->name = $name;

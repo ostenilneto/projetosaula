@@ -8,7 +8,7 @@
         <div class="row">
             <div class="column pr-5">
 
-                <h1>Você pesquisou por: <?=$searchTerm;?></h1>
+                <h1>Você pesquisou por: <?=htmlspecialchars($searchTerm);?></h1>
 
                 <div class="full-friend-list">
 
@@ -19,7 +19,7 @@
                                     <img src="<?=$base;?>/media/avatars/<?=$user->avatar;?>" />
                                 </div>
                                 <div class="friend-icon-name">
-                                    <?=$user->name;?>
+                                    <?=htmlspecialchars($user->name);?>
                                 </div>
                             </a>
                         </div>

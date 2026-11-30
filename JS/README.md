@@ -37,10 +37,10 @@ Playground das aulas de requisições, usando a API fake [JSONPlaceholder](https
 - **Inserir Posts:** `POST /posts` com corpo JSON (`JSON.stringify` e header `Content-Type`).
 - **Enviar:** upload de arquivo com `FormData` para uma URL fictícia (`meusite.com.br`). É só demonstração e não funciona.
 - **Mostrar:** preview de imagem com `FileReader.readAsDataURL`. A versão com `URL.createObjectURL` ficou comentada.
-- **Problemas conhecidos:**
-  - há três `<div id="posts">`. Como `id` deve ser único, `getElementById` sempre pega o primeiro;
-  - no upload, `body.append('arquivo', arquivo)` envia o `FileList` inteiro. O certo é `arquivo[0]`;
-  - não se deve definir `'Content-Type': 'multipart/form-data'` manualmente com `FormData`. O navegador precisa montar esse header sozinho, com o `boundary`.
+- **Corrigido em 30/11/2026:**
+  - havia três `<div id="posts">`. Como `id` deve ser único, `getElementById` sempre pegava o primeiro. Agora são `posts`, `novo-post` (que também mostra o id do post criado) e `upload`;
+  - no upload, `body.append('arquivo', arquivo)` enviava o `FileList` inteiro. Agora envia `arquivo[0]`;
+  - o header `'Content-Type': 'multipart/form-data'` foi removido. Com `FormData`, o navegador monta esse header sozinho, com o `boundary`.
 
 ### 4. Compra de Pizza — [Compra de Pizza/](Compra%20de%20Pizza/)
 Cardápio de pizzaria com modal de detalhes e carrinho lateral. É o projeto mais completo.
@@ -57,10 +57,10 @@ Cardápio de pizzaria com modal de detalhes e carrinho lateral. É o projeto mai
 
 **Conceitos:** atalhos `c()`/`cs()` para `querySelector(All)`, templates clonados, `data-*`, `closest()`, `preventDefault()`, `find`/`findIndex`, `toFixed(2)`, `switch`.
 
-**Problemas conhecidos:**
-- **Bug:** o script procura `.pizzaInfo--cancelMovileButton` ("Movile"), mas no HTML a classe é `pizzaInfo--cancelMobileButton`. Por isso o botão **"Voltar" do modal no celular não fecha o modal**. É só corrigir a grafia em [script.js](Compra%20de%20Pizza/script.js).
-- Os totais são recalculados e escritos dentro do `for`, a cada item. O resultado final está certo, mas o lugar natural é depois do laço.
-- A Mussarela tem tamanho P `'100g'`, enquanto as outras têm `'320g'` (provável erro de digitação nos dados).
+**Corrigido em 30/11/2026:**
+- **Bug:** o script procurava `.pizzaInfo--cancelMovileButton` ("Movile"), mas no HTML a classe é `pizzaInfo--cancelMobileButton`. Por isso o botão **"Voltar" do modal no celular não fechava o modal**.
+- Os totais eram recalculados e escritos dentro do `for`, a cada item. Agora são calculados uma vez, depois do laço.
+- A Mussarela tinha tamanho P `'100g'`, enquanto as outras têm `'320g'`. Agora todas têm `'320g'`.
 
 ### 5. Urna Eletrônica — [Urna Eletrônica/](Urna%20Eletrônica/)
 Simulação da urna brasileira com duas etapas: **Vereador** (5 dígitos) e depois **Prefeito** (2 dígitos).
@@ -88,15 +88,14 @@ Tela de cadastro com validador próprio (`B7Validator`), configurado por atribut
 - `checkInput` faz `split('|')` nas regras e `split('=')` no parâmetro, e um `switch` decide cada regra (o e-mail é testado com regex).
 - `showError` deixa a borda vermelha e insere uma `div.error` com a mensagem.
 - **Conceitos:** objeto como "módulo" de funções, `data-*` como configuração, `preventDefault`, regex, criar e remover elementos.
-- **Problemas conhecidos:**
-  - em `showError`, `input.ElementSibling` não existe (retorna `undefined`), então `insertBefore` acaba inserindo no fim do `label`. Funciona por acaso; a intenção era `input.nextElementSibling`;
-  - o `action="cadastro.php"` não existe, então o envio com sucesso dá 404. É esperado nesta fase do curso.
+- **Corrigido em 30/11/2026:** em `showError`, `input.ElementSibling` (que não existe e retorna `undefined`) virou `input.nextElementSibling`. Antes funcionava por acaso.
+- **Observação:** o `action="cadastro.php"` não existe, então o envio com sucesso dá 404. É esperado nesta fase do curso.
 
-## Para revisar nas anotações
+## Correções feitas nas anotações (30/11/2026)
 
-Erros que encontrei no [JavaScript.txt](JavaScript.txt):
+Erros que estavam no [JavaScript.txt](JavaScript.txt), **já corrigidos** no arquivo. Os dois últimos itens não são erros, são boas práticas: o `keyCode` ganhou um comentário, e os exemplos com `for...in` continuam como estão, porque funcionam. A tabela fica como registro:
 
-| Tópico | Está escrito | Correto |
+| Tópico | Estava escrito | Correto |
 |---|---|---|
 | Variáveis | `let` "não pode ser redefinida" | `let` não pode ser **redeclarada** no mesmo escopo, mas pode ser **reatribuída**. `const` não pode nenhuma das duas |
 | Funções | `function somar(...)` e depois `soma(10, 15)` | `somar(10, 15)` |

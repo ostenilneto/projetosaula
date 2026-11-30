@@ -34,7 +34,7 @@
                                                 <img src="<?=$base;?>/media/avatars/<?=$follower->avatar;?>" />
                                             </div>
                                             <div class="friend-icon-name">
-                                                <?=$follower->name;?>
+                                                <?=htmlspecialchars($follower->name);?>
                                             </div>
                                         </a>
                                     </div>
@@ -54,7 +54,7 @@
                                                 <img src="<?=$base;?>/media/avatars/<?=$follower->avatar;?>" />
                                             </div>
                                             <div class="friend-icon-name">
-                                                <?=$follower->name;?>
+                                                <?=htmlspecialchars($follower->name);?>
                                             </div>
                                         </a>
                                     </div>

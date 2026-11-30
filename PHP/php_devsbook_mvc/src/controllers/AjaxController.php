@@ -39,8 +39,9 @@ class AjaxController extends Controller {
 
             $array['link'] = '/perfil/'.$this->loggedUser->id;
             $array['avatar'] = '/media/avatars/'.$this->loggedUser->avatar;
-            $array['name'] = $this->loggedUser->name;
-            $array['body'] = $txt;
+            // o JS insere name e body com innerHTML, então eles vão escapados
+            $array['name'] = htmlspecialchars($this->loggedUser->name);
+            $array['body'] = htmlspecialchars($txt);
         }
 
         header("Content-Type: application/json");
@@ -53,6 +54,8 @@ class AjaxController extends Controller {
 
         if(isset($_FILES['photo']) && !empty($_FILES['photo']['tmp_name'])) {
             $photo = $_FILES['photo'];
+            // tipo real lido do arquivo (o 'type' enviado pelo navegador pode ser falsificado)
+            $photo['type'] = getimagesize($photo['tmp_name'])['mime'] ?? '';
 
             $maxWidth = 800;
             $maxHeight = 800;
@@ -98,8 +101,9 @@ class AjaxController extends Controller {
                     $photoName
                 );
 
+            } else {
+                $array['error'] = 'Arquivo não suportado (jpg ou png)';
             }
-
 
         } else {
             $array['error'] = 'Nenhuma imagem enviada';

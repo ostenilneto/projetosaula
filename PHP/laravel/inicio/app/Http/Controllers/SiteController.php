@@ -24,7 +24,7 @@ class SiteController extends Controller
             // 'sobrenome' => $sobrenome,
             // 'idade' => $idade,
             // 'dt_nasc' => $dt_nasc
-            ,'html' => '<b style="color: red">Negrito</b' 
+            ,'html' => '<b style="color: red">Negrito</b>' 
         ];
 
         

@@ -62,9 +62,9 @@ require 'partials/menu.php';
                     <img src="<?=$base;?>/media/avatars/<?=$user->avatar;?>" />
                 </div>
                 <div class="profile-info-name">
-                    <div class="profile-info-name-text"><?=$user->name;?></div>
+                    <div class="profile-info-name-text"><?=htmlspecialchars($user->name);?></div>
                     <?php if(!empty($user->city)): ?>
-                        <div class="profile-info-location"><?=$user->city;?></div>
+                        <div class="profile-info-location"><?=htmlspecialchars($user->city);?></div>
                     <?php endif; ?>
                 </div>
                 <div class="profile-info-data row">
@@ -106,14 +106,14 @@ require 'partials/menu.php';
                 <?php if(!empty($user->city)): ?>
                 <div class="user-info-mini">
                     <img src="<?=$base;?>/assets/images/pin.png" />
-                    <?=$user->city;?>
+                    <?=htmlspecialchars($user->city);?>
                 </div>
                 <?php endif; ?>
                 
                 <?php if(!empty($user->work)): ?>
                 <div class="user-info-mini">
                     <img src="<?=$base;?>/assets/images/work.png" />
-                    <?=$user->work;?>
+                    <?=htmlspecialchars($user->work);?>
                 </div>
                 <?php endif; ?>
 
@@ -139,7 +139,7 @@ require 'partials/menu.php';
                                     <img src="<?=$base;?>/media/avatars/<?=$item->avatar;?>" />
                                 </div>
                                 <div class="friend-icon-name">
-                                    <?=$item->name;?>
+                                    <?=htmlspecialchars($item->name);?>
                                 </div>
                             </a>
                         </div>

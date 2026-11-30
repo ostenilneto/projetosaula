@@ -11,10 +11,10 @@
                 <div class="profile-info-name">
                     <div class="profile-info-name-text">
                         <a href="<?=$base;?>/perfil/<?=$user->id;?>">
-                            <?=$user->name;?>
+                            <?=htmlspecialchars($user->name);?>
                         </a>
                     </div>
-                    <div class="profile-info-location"><?=$user->city;?></div>
+                    <div class="profile-info-location"><?=htmlspecialchars($user->city ?? '');?></div>
                 </div>
                 <div class="profile-info-data row">
                     <?php if($user->id != $loggedUser->id): ?>

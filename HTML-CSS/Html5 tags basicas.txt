@@ -109,14 +109,14 @@ square = quadrado
 circle = circulo
 none = nenhum
 
-<ol type:"1"></ol>
+<ol type="1"></ol>
 1 = sequencia de numeros 
 A = inicia com A 
 a = inicia com a
 I = algaritimos romanos maiusculos
 i = algaritimos romanos minusculos
 
-<ol start:"45"></ol> iniciar pelo numero 45
+<ol start="45"></ol> iniciar pelo numero 45
 ____________________________________________________________
 
 <table></table> criação de tabela

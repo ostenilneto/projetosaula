@@ -32,9 +32,9 @@ git pull origin master        # traz do GitHub
 |---|---|
 | `git checkout teste` | Ainda funciona. Desde o Git 2.23 existe `git switch teste` (e `git switch -c teste` para criar e trocar) |
 | `git checkout HEAD -- style.css` | Equivalente moderno: `git restore style.css` |
-| `git revert --no-edit` | Precisa do id do commit: `git revert --no-edit <id>` |
+| `git revert --no-edit` | Precisa do id do commit: `git revert --no-edit <id>` (corrigido no `Git.txt`) |
 | `git reset --hard <id>` | **Perde** as alterações. Antes, confira com `git status` e `git log` |
-| `git push origin :master` | **Apaga o branch remoto.** A forma explícita é `git push origin --delete <branch>`. Nunca usar no `master` |
+| `git push origin :master` | **Apaga o branch remoto.** A forma explícita é `git push origin --delete <branch>`. Nunca usar no `master` (no `Git.txt`, o exemplo virou `:nomedobranch` e ganhou o aviso) |
 | `master` | Repositórios novos no GitHub usam `main` como branch padrão. Este repositório continua em `master` |
 | `.gitignore` | Só ignora arquivos que **ainda não** foram commitados. Para parar de rastrear um que já foi: `git rm --cached <arquivo>` |
-| `Git-2.31.1-64-bit.exe` | O instalador está versionado nesta pasta (~48 MB). Ver a sugestão de limpeza no [README principal](../README.md#arquivos-que-não-deveriam-estar-no-repositório) |
+| `Git-2.31.1-64-bit.exe` | O instalador (~48 MB) saiu do Git em 30/11/2026, mas continua no disco e no histórico. Ver o [README principal](../README.md#arquivos-que-saíram-do-git-30112026) |

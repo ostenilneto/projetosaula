@@ -53,7 +53,7 @@ function closeModal() {
     },500); // após 500ms a tela aparece - animação
 } //fechar tela do modal
 
-cs('.pizzaInfo--cancelButton, .pizzaInfo--cancelMovileButton').forEach((item)=>{
+cs('.pizzaInfo--cancelButton, .pizzaInfo--cancelMobileButton').forEach((item)=>{
     item.addEventListener('click', closeModal);
 }); // executar evento closemodal ao clicar no cancelar
 
@@ -160,14 +160,15 @@ function updateCart() {
 
             c('.cart').append(cartItem); // adiciona os itens
 
-            desconto = subtotal * 0.1; // valor desconto
-            total = subtotal - desconto; // valor total
-
-            c('.subtotal span:last-child').innerHTML = `R$ ${subtotal.toFixed(2)}`; // apresenta o subtotal na tela;
-            c('.desconto span:last-child').innerHTML = `R$ ${desconto.toFixed(2)}`; // apresenta o subtotal na tela;
-            c('.total span:last-child').innerHTML = `R$ ${total.toFixed(2)}`; // apresenta o subtotal na tela;
-
         }
+
+        // totais calculados uma vez, depois de somar todos os itens
+        desconto = subtotal * 0.1; // valor desconto
+        total = subtotal - desconto; // valor total
+
+        c('.subtotal span:last-child').innerHTML = `R$ ${subtotal.toFixed(2)}`; // apresenta o subtotal na tela
+        c('.desconto span:last-child').innerHTML = `R$ ${desconto.toFixed(2)}`; // apresenta o desconto na tela
+        c('.total span:last-child').innerHTML = `R$ ${total.toFixed(2)}`; // apresenta o total na tela
     } else {
         c('aside').classList.remove('show'); // fechar carrinho ao zerar itens
         c('aside').style.left = '100vw'; // fechar carrinho ao zerar itens Mobile

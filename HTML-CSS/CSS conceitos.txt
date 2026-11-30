@@ -116,20 +116,20 @@ ____________________________________________________________
 Margins e Padding
 
 padding: 10px = espaçamento interno todos os lados dentro do div
-margins: 10px = espaçamento externo todos os lados dentro do div
+margin: 10px = espaçamento externo todos os lados fora do div
 padding: 10px 20px 10px 20px(em cima, direita, em baixo, esquerda)
 padding: 10px 20px(pra cima e pra baixo, esquerda e direita)
 ____________________________________________________________
 
 Width(largura) e Height(altura)
 
-widht: 100%; (100% da página)
-widht: auto; (tamanho real imagem)
-widht: 100px; (tamanho em pixel)
-widht: 100cm; (tamanho em centimetros)
-widht: inherit; (herança tamanho do item anterior)
-max-widht: 450px; (limite maximo do tamanho da imagem) (prioridade)
-min-widht: 500px; (limite minimo do tamanho da imagem) (prioridade)
+width: 100%; (100% da página)
+width: auto; (tamanho real imagem)
+width: 100px; (tamanho em pixel)
+width: 100cm; (tamanho em centimetros)
+width: inherit; (herança tamanho do item anterior)
+max-width: 450px; (limite maximo do tamanho da imagem) (prioridade)
+min-width: 500px; (limite minimo do tamanho da imagem) (prioridade)
 ____________________________________________________________
 
 Para aplicar efeito em todos os elementos da tela
@@ -140,11 +140,11 @@ Para aplicar efeito em todos os elementos da tela
 
 box-sizing = tamanho dos box
 
-content-box = tamanho do elemento definido pelo elemento não inclui padding/border(tamanho total = soma widht e height + padding + height)
+content-box = tamanho do elemento definido pelo elemento não inclui padding/border(tamanho total = soma width e height + padding + height)
 
-border-box = tamanho do elemento definido pelo elemento inclui padding/border(tamanho total = difinido pelo widht e height)
+border-box = tamanho do elemento definido pelo elemento inclui padding/border(tamanho total = difinido pelo width e height)
 
-border-shadow = sombra do elemento(1º horizontal - 2º vertical - 3º esfumaçamento - 4º cor sombra)
+box-shadow = sombra do elemento(1º horizontal - 2º vertical - 3º esfumaçamento - 4º cor sombra)
 text-shadow = sombra do texto(1º horizontal - 2º vertical - 3º esfumaçamento - 4º cor sombra)
 
 ____________________________________________________________
@@ -177,7 +177,7 @@ color = cor
 font-size = tamanho fonte
 font-weight = normal, bold 
 font-family = Arial, Verdana, Serif (pode colocar 2 ou mais opções para o caso de não haver a primeira)
-text-align = alinhamento(left(padrão), center, hight, justify)
+text-align = alinhamento(left(padrão), center, right, justify)
 text-transform = transformar texto para caixa alta(uppercase), transformar texto para caixa baixa(lowercase)
 letter-spacing = espaçamento entre letras
 word-spacing = espaçamento entre palavras
@@ -204,10 +204,10 @@ th, td {
 	padding:10px;
 	text-align:left;
 }
-tbody tr:houver {
+tbody tr:hover {
 	background-color: #EEE;
 }
-tbody td:houver {
+tbody td:hover {
 	border-bottom: 1px solid #CCC;
 }
 tbody tr:nth-child(even) {
@@ -244,7 +244,7 @@ resize:none = retira o canto da caixa que permite o usuario aumentar ou diminuir
 }
 "Sumir" com o link do termo
 
-.termoslink:houver {
+.termoslink:hover {
 	text-decoration: underline;
 }
 Mostra que é um link quando passar o mouse
@@ -256,7 +256,7 @@ button {
 	background-color: #EEE;
 }
 
-button:houver {
+button:hover {
 	background-color: #DDD;
 }
 ____________________________________________________________
@@ -309,12 +309,12 @@ none = corta imagem pra caber, sem adaptar a imagem, scale-down = similar a cont
 		background-color: #0000FF;
 	}
 }
-@media (min-width: 700px and 1000px){
+@media (min-width: 700px) and (max-width: 1000px){
 	body{
 		background-color: purple;
 	}
 }
-@media (min-width: 300px and 700px){
+@media (min-width: 300px) and (max-width: 700px){
 	body{
 		background-color: royalblue;
 	}
@@ -358,19 +358,19 @@ div {
 ____________________________________________________________
 
 quando a tela for um quadrado
-@media (aspect-radio: 1/1){
+@media (aspect-ratio: 1/1){
 	body{
 		background-color: royalblue;
 	}
 }
 quando a tela estiver no minimo com a largura o dobro da altura
-@media (min-aspect-radio: 2/1){
+@media (min-aspect-ratio: 2/1){
 	body{
 		background-color: royalblue;
 	}
 }
 quando a tela estiver no maximo com a altura o dobro da largura
-@media (max-aspect-radio: 1/2){
+@media (max-aspect-ratio: 1/2){
 	body{
 		background-color: royalblue;
 	}
@@ -460,9 +460,9 @@ animações
 
 @keyframes exemplo {
 	0% {background-color:red;top:0;left:0;}
-	25% {background-color:yellow;top:0;left:200;}
-	50% {background-color:blue;top:200;left:200;}
-	75% {background-color:green;top:200;left:0;}
+	25% {background-color:yellow;top:0;left:200px;}
+	50% {background-color:blue;top:200px;left:200px;}
+	75% {background-color:green;top:200px;left:0;}
 	100% {background-color:red;top:0;left:0;}
 }
 
@@ -499,11 +499,11 @@ ____________________________________________________________
 Engine Navegador(Webkit) Máquina de renderização 
 
 IE = Trident
-Edge = EdgeHTML
+Edge = EdgeHTML (antigo) - hoje Blink
 Firefox = Gecko
-Opera = Webkit
+Opera = Blink (derivado do Webkit)
 Safari = Webkit
-Chrome = Webkit
+Chrome = Blink (derivado do Webkit)
 ____________________________________________________________
 
 WordWrap(quebra de linha texto dentro da div)
@@ -602,7 +602,7 @@ quadrado antes do texto
 span::before {
 	content:"";
 	display: inline-block;
-	widht:20px;
+	width:20px;
 	height:20px;
 	background-color:#FF0000;
 }
@@ -656,7 +656,7 @@ ____________________________________________________________
 BOX-SIZING
 
 box-sizing: content-box; tamanho do elemento = tamanho do conteudo (valor do conteudo)
-box-sizing: content-box; tamanho do elemento = tamanho do conteudo (conteudo + padding + border)
+box-sizing: border-box; tamanho do elemento = tamanho definido no width/height (conteudo + padding + border cabem dentro dele)
 
 ou * { box-sizing:border-box;} todos os elementos do CSS
 ____________________________________________________________

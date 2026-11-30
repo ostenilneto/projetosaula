@@ -40,12 +40,12 @@ require 'partials/menu.php';
 
         <label>
             Nome Completo:<br/>
-            <input type="text" name="name" value="<?=$userInfo->name;?>" />
+            <input type="text" name="name" value="<?=htmlspecialchars($userInfo->name);?>" />
         </label>
 
         <label>
             E-mail:<br/>
-            <input type="email" name="email" value="<?=$userInfo->email;?>" />
+            <input type="email" name="email" value="<?=htmlspecialchars($userInfo->email);?>" />
         </label>
 
         <label>
@@ -55,12 +55,12 @@ require 'partials/menu.php';
 
         <label>
             Cidade:<br/>
-            <input type="text" name="city" value="<?=$userInfo->city;?>" />
+            <input type="text" name="city" value="<?=htmlspecialchars($userInfo->city);?>" />
         </label>
 
         <label>
             Trabalho:<br/>
-            <input type="text" name="work" value="<?=$userInfo->work;?>" />
+            <input type="text" name="work" value="<?=htmlspecialchars($userInfo->work);?>" />
         </label>
 
         <hr/>

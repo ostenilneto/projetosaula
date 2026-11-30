@@ -48,12 +48,6 @@ th, td, tr {
 th {
 	text-align:center;
 }
-tbody tr:houver {
-	background-color: #EEE;
-}
-tbody td:houver {
-	border-bottom: 1px solid #CCC;
-}
 /* linhas pares (even) */
 tbody tr:nth-child(even) {
 	background-color: rgb(93, 240, 93);
@@ -61,6 +55,13 @@ tbody tr:nth-child(even) {
 /* linhas ímpares (odd) */
 .tabela tbody tr:nth-child(odd) {
     background-color: #FFF;
+}
+/* hover depois das listras: com a mesma especificidade, vence a regra que vem por último */
+.tabela tbody tr:hover {
+	background-color: #EEE;
+}
+tbody td:hover {
+	border-bottom: 1px solid #CCC;
 }
 .botao {
 	margin-top: 20px;

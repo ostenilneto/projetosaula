@@ -47,9 +47,9 @@ require 'partials/menu.php';
                     <img src="<?=$base;?>/media/avatars/<?=$user->avatar;?>" />
                 </div>
                 <div class="profile-info-name">
-                    <div class="profile-info-name-text"><?=$user->name;?></div>
+                    <div class="profile-info-name-text"><?=htmlspecialchars($user->name);?></div>
                     <?php if(!empty($user->city)): ?>
-                        <div class="profile-info-location"><?=$user->city;?></div>
+                        <div class="profile-info-location"><?=htmlspecialchars($user->city);?></div>
                     <?php endif; ?>
                 </div>
                 <div class="profile-info-data row">

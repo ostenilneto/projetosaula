@@ -1,1 +1,15 @@
+# Editor
 .vscode
+
+# Lixo de sistema (macOS / Windows)
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Binários / instaladores
+*.exe
+
+# Laravel e Composer (gerados localmente)
+PHP/laravel/*/vendor/
+PHP/laravel/*/.env
+PHP/laravel/*/node_modules/

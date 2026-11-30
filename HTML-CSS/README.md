@@ -49,13 +49,13 @@ Landing page de hamburgueria feita em março de 2024 a partir do design no Figma
 - **Responsivo:** `@media (max-width: 820px)` e `(max-width: 500px)`.
 - **Origem:** era o repositório separado `ostenilneto/html-b7burger`, já excluído do GitHub (12 commits, de 26 a 28/03/2024). Foi trazido para cá **com o histórico** via `git subtree`, e os commits antigos aparecem no `git log` do projetosaula. Nesses commits, os arquivos estavam na raiz, então `git log -- HTML-CSS/html-b7burger/...` só mostra os commits a partir do merge.
 
-## Para revisar nas anotações
+## Correções feitas (30/11/2026)
 
-Erros que encontrei nas anotações antigas. Valem a correção, porque alguns também estão no código:
+Erros que estavam nas anotações e no código, **já corrigidos**. A tabela fica como registro do que era errado e por quê:
 
-| Onde | Está escrito | Correto |
+| Onde | Estava escrito | Correto |
 |---|---|---|
-| CSS conceitos, `estilo.css` | `:houver` | `:hover`. Com a grafia errada o CSS ignora a regra **sem dar erro**, por isso o hover da tabela em `teste.html` não funciona |
+| CSS conceitos, `estilo.css` | `:houver` | `:hover`. Com a grafia errada, o CSS ignora a regra **sem dar erro**, e por isso o hover da tabela em `teste.html` não funcionava. No `estilo.css`, o hover também foi movido para depois das listras (`nth-child`): com a mesma especificidade, vence a regra que vem por último |
 | CSS conceitos | `aspect-radio`, `min-aspect-radio` | `aspect-ratio`, `min-aspect-ratio` |
 | CSS conceitos | `widht` | `width` |
 | CSS conceitos | `border-shadow` | `box-shadow` |
@@ -66,5 +66,6 @@ Erros que encontrei nas anotações antigas. Valem a correção, porque alguns t
 | CSS conceitos (`@keyframes`) | `top:200; left:200` | precisa de unidade: `200px` |
 | CSS conceitos (engines) | Chrome e Opera = Webkit; Edge = EdgeHTML | Hoje Chrome, Opera e Edge usam **Blink**; Safari usa WebKit; Firefox usa Gecko |
 | HTML tags | `<ol type:"1">`, `<ol start:"45">` | atributos usam `=`: `type="1"`, `start="45"` |
-| `teste.html` | `<label>` duplicado antes de "Idade" | remover o `<label>` sobrando |
-| `estilo.css` | `.tabela tbody tr:nth-child(odd)` | a tabela não tem a classe `tabela`, então a regra não se aplica |
+| `teste.html` | `<label>` duplicado antes de "Idade" | `<label>` sobrando removido |
+| `teste.html` | `pattern="(^...$")` no e-mail, com as aspas fora do lugar | `pattern="^...$"`. O atributo estava quebrado |
+| `estilo.css` | `.tabela tbody tr:nth-child(odd)` | a tabela não tinha a classe `tabela`; agora tem (`<table class="tabela">`) |

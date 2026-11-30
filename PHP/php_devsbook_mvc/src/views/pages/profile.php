@@ -22,14 +22,14 @@
                         <?php if(!empty($user->city)): ?>
                         <div class="user-info-mini">
                             <img src="<?=$base;?>/assets/images/pin.png" />
-                            <?=$user->city;?>
+                            <?=htmlspecialchars($user->city ?? '');?>
                         </div>
                         <?php endif; ?>
 
                         <?php if(!empty($user->work)): ?>
                         <div class="user-info-mini">
                             <img src="<?=$base;?>/assets/images/work.png" />
-                            <?=$user->work;?>
+                            <?=htmlspecialchars($user->work ?? '');?>
                         </div>
                         <?php endif; ?>
 
@@ -56,7 +56,7 @@
                                             <img src="<?=$base;?>/media/avatars/<?=$user->following[$q]->avatar;?>" />
                                         </div>
                                         <div class="friend-icon-name">
-                                            <?=$user->following[$q]->name;?>
+                                            <?=htmlspecialchars($user->following[$q]->name);?>
                                         </div>
                                     </a>
                                 </div>

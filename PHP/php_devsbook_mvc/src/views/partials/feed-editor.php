@@ -4,7 +4,7 @@
             <div class="feed-new-avatar">
                 <img src="<?=$base;?>/media/avatars/<?=$user->avatar;?>" />
             </div>
-            <div class="feed-new-input-placeholder">O que você está pensando, <?=$user->name;?>?</div>
+            <div class="feed-new-input-placeholder">O que você está pensando, <?=htmlspecialchars($user->name);?>?</div>
             <div class="feed-new-input" contenteditable="true"></div>
             <div class="feed-new-photo">
                 <img src="<?=$base;?>/assets/images/photo.png" />

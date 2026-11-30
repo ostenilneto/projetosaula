@@ -18,7 +18,7 @@
 		</div>
 		<div class="exemplo">Texto de exemplo.</div>
 		<div class="balao">Olá, tudo bem?<br/>Como vai?</div>
-		<table>
+		<table class="tabela">
 			<thead>
 				<th>Id</th><th>Name</th><th>Major</th>
 			</thead>
@@ -60,9 +60,8 @@
 		</label><br/>
 		<label>
 			E-mail:<br/>
-			<input type="text" name="email" pattern="(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$") title="endereço de email" required />
+			<input type="text" name="email" pattern="^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$" title="endereço de email" required />
 		</label><br/>
-		<label>
 		<label>
 			Idade:<br/>
 			<input type="number" name="age" step="5" min="18" max="120" required />

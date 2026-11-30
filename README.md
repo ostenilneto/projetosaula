@@ -41,26 +41,15 @@ São todos estáticos (HTML + CSS + JS puro), sem build e sem dependências:
 - abrir o `index.html` (ou `home.html`, no caso do Awax) direto no navegador, **ou**
 - usar a extensão **Live Server** do VS Code (botão direito → *Open with Live Server*). É a opção recomendada para o projeto de Fetch, porque requisições funcionam melhor servidas por HTTP do que por `file://`.
 
-## Arquivos que não deveriam estar no repositório
+## Arquivos que saíram do Git (30/11/2026)
 
-Estes arquivos estão versionados, mas são lixo de sistema ou binários pesados:
+Estes arquivos eram lixo de sistema ou binários pesados e deixaram de ser versionados. O `.gitignore` foi ampliado para que não voltem.
 
-| Arquivo | Motivo |
+| Arquivo | O que foi feito |
 |---|---|
-| `Git_GitHub/Git-2.31.1-64-bit.exe` | Instalador do Git (~48 MB). Pesa no clone e se baixa no site oficial |
-| `HTML-CSS/php_medicenter_pronto/__MACOSX/` e `.DS_Store` | Metadados de macOS que vieram junto com o zip do curso |
-| `JS/Compra de Pizza/images/Thumbs.db` | Cache de miniaturas do Windows |
-| `.vscode/settings.json` | Está no `.gitignore`, mas foi commitado antes da regra entrar, então continua rastreado |
+| `Git_GitHub/Git-2.31.1-64-bit.exe` | Instalador do Git (~48 MB). Saiu do Git, mas **continua no disco** (`git rm --cached`) |
+| `.vscode/settings.json` | Estava no `.gitignore`, mas tinha sido commitado antes da regra. Saiu do Git e continua no disco |
+| `HTML-CSS/php_medicenter_pronto/__MACOSX/` e os `.DS_Store` | Metadados de macOS que vieram no zip do curso. Apagados |
+| `JS/Compra de Pizza/images/Thumbs.db` | Cache de miniaturas do Windows. Apagado |
 
-Sugestão de `.gitignore`:
-
-```gitignore
-.vscode
-.DS_Store
-__MACOSX/
-Thumbs.db
-*.exe
-```
-
-Para tirar do Git os arquivos já rastreados sem apagá-los do disco: `git rm -r --cached <caminho>`.
-Mesmo assim, o `.exe` continua no histórico dos commits antigos.
+O `.exe` continua no **histórico** dos commits antigos, então o clone completo do repositório ainda baixa esses ~48 MB. Remover de vez exigiria reescrever o histórico (`git filter-repo`) e fazer push forçado.

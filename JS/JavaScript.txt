@@ -32,8 +32,8 @@ var total = x + y;
 alert(total);
 
 var nome = "Neto"; HOISTING - variavel global - pode ser redefinida
-let nome = "Neto"; disponivel apena na área declarada - não funciona no window - não pode ser redefinida
-const nome = "Neto"; valor constante - não pode ser redefinida - exceto array e objetos
+let nome = "Neto"; disponivel apenas no bloco declarado - não funciona no window - não pode ser redeclarada, mas pode receber outro valor
+const nome = "Neto"; valor constante - não pode ser redeclarada nem receber outro valor - em array e objetos o conteúdo interno pode mudar
 
 typeof 'nomevariavel' = mostra o tipo da variavel
 ____________________________________________________________
@@ -91,11 +91,11 @@ function somar(x, y) {
 	let total = x + y;
 	return	total;
 }
-var resultado = soma(10, 15);
+var resultado = somar(10, 15);
 console.log(resultado);
 
 function trocarImagem(filename, animalname) {
-	document.querySelector('.imagem').setAttribute('src', 'images/+filename');
+	document.querySelector('.imagem').setAttribute('src', 'images/' + filename);
 	document.querySelector('.imagem').setAttribute('data-animal', animalname);
 }
 function pegarAnimal(){
@@ -120,12 +120,12 @@ window.scrollY = quando a barra de rolagem é na tela inteira - vertical
 Alterar barra de rolagem
 
 document.querySelector('.texto').scrollTo(0,0) = (X,Y) horizontal, vertical
-window.querySelector('.texto').scrollTo(0,0) = (X,Y) horizontal, vertical
+window.scrollTo(0,0) = rolagem da página inteira (X,Y) horizontal, vertical
 
 Scroll suave
 
 function subirTela() {
-	window.scrollTop({
+	window.scrollTo({
 		top: 0,
 		left: 0,
 		behavior: 'smooth'
@@ -161,7 +161,7 @@ Eventos Teclado
 <input onkeydown()> quando pressionar uma tecla dentro do elemento(quando pressionar o botão - gera evento)
 
 function digitou(e){
-	if(e.keyCode == 13 && e.ctrlKey == true) { //Enter + Ctrl
+	if(e.keyCode == 13 && e.ctrlKey == true) { //Enter + Ctrl (keyCode é obsoleto: hoje se usa e.key === 'Enter')
 		let texto = document.getElementById("campo").value;
 		
 		console.log(texto);
@@ -320,7 +320,7 @@ Loop For
 
 //FOR LOOP
 
-let text = '';
+let texto = '';
 
 for (let i = 0; i <= 50; i++) {
 	texto = texto + i + '<br/>';
@@ -378,7 +378,7 @@ nome.slice(0, 10) = busca apartir da posição 0 (inicial - obrigatorio), até a
 // permite fazer nome.slice(-4) = contagem do fim pro começo, pega os ultimos 4 caracteres
 nome.substring(0, 10) = busca apartir da posição 0 (inicial - obrigatorio), até a posição 10
 // não permite fazer contagem do fim pro começo
-nome.substr(8, 3) = busca apartir da posição 0 (inicial - obrigatorio), quantidade de caracteres 10
+nome.substr(8, 3) = (obsoleto, prefira slice/substring) busca apartir da posição 0 (inicial - obrigatorio), quantidade de caracteres 10
 // permite fazer nome.substr(-4, 2) = contagem do fim pro começo, inicia na posição 4 e pega os ultimos 2 caracteres
 
 let resultado = nome.replace('Neto', 'Junior') //pesquisa a palavra 'Neto' e substitui pela palavra 'Junior'
@@ -406,7 +406,7 @@ ____________________________________________________________
 Template Strings // usar acento como aspas = ``
 
 let nome = 'Neto';
-let idade = '32';
+let idade = 32; // número: com '32' (texto) o ${idade+1} daria '321'
 let frase = `Meu nome é ${nome}, eu tenho ${idade} anos e no ano que vem eu farei ${idade+1} anos.`;
 console.log(frase);
 ____________________________________________________________
@@ -475,33 +475,33 @@ lista.some(function(item){
 
 lista.find(function(item){
 	return (item == 16)? true:false
-)}; // procura se existe o item no Array e apresenta ele
+}); // procura se existe o item no Array e apresenta ele
 
 lista.findIndex(function(item){
 	return (item == 16)? true:false
-)}; // procura se existe o item no Array e apresenta a posição dele
+}); // procura se existe o item no Array e apresenta a posição dele
 ____________________________________________________________
 
 Data
 
 let d = new Date();
 console.log(d); // apresenta todas as informações(dia da semana, mes, data, ano, hora, fuso-horario GMT-0300
-console.log(d.toDateString); // apresenta as informações de data(dia da semana, mes, data, ano
-console.log(d.toUTCString); // apresenta as informações de data convertidas no GMT(dia da semana, mes, data, ano, hora, fuso-horario GMT
-console.log(d.toString); // apresenta todas as informações como String(dia da semana, mes, data, ano, hora, fuso-horario GMT-0300
+console.log(d.toDateString()); // apresenta as informações de data(dia da semana, mes, data, ano
+console.log(d.toUTCString()); // apresenta as informações de data convertidas no GMT(dia da semana, mes, data, ano, hora, fuso-horario GMT
+console.log(d.toString()); // apresenta todas as informações como String(dia da semana, mes, data, ano, hora, fuso-horario GMT-0300
 
 new Date(2020, 0, 1, 12, 30, 12); // ano, mes(0 a 11), dia, hora, minutos, segundos
 new Date('2020-01-01 15:42:17'); // ou
 
-let novoValor = d.getFullYear // retorna somente o ano
-let novoValor = d.getMonth // retorna somente o mês(0 a 11)
-let novoValor = d.getDay // retorna somente o dia da semana(0-domingo a 6-sábado)
-let novoValor = d.getDate // retorna somente o dia
-let novoValor = d.getHours // retorna somente as horas
-let novoValor = d.getMinutes // retorna somente os minutos
-let novoValor = d.getSeconds // retorna somente os segundos
-let novoValor = d.getMilliseconds // retorna somente os milisegundos
-let novoValor = d.getTime // retorna quantidade milisegundos de 01-01-1970 até a data selecionada
+let novoValor = d.getFullYear() // retorna somente o ano
+let novoValor = d.getMonth() // retorna somente o mês(0 a 11)
+let novoValor = d.getDay() // retorna somente o dia da semana(0-domingo a 6-sábado)
+let novoValor = d.getDate() // retorna somente o dia
+let novoValor = d.getHours() // retorna somente as horas
+let novoValor = d.getMinutes() // retorna somente os minutos
+let novoValor = d.getSeconds() // retorna somente os segundos
+let novoValor = d.getMilliseconds() // retorna somente os milisegundos
+let novoValor = d.getTime() // retorna quantidade milisegundos de 01-01-1970 até a data selecionada
 
 d.setFullYear(2023) // Trocar a data para 2023
 d.setMonth(11) // Trocar o mês para Dezembro
@@ -530,14 +530,14 @@ Intervalos(Timers)
 
 let timer; // criação da variavel
 function comecar () {
-	timer = setInterval(ShowTime, 1000); // timer pra rodar a função de 1 a 1 segundo
+	timer = setInterval(showTime, 1000); // timer pra rodar a função de 1 a 1 segundo
 }
 function parar () {
 	clearInterval(timer); // parar timer
 }
 function showTime() {
 	let d = new Date();
-	let h = d.setHours();
+	let h = d.getHours();
 	let m = d.getMinutes();
 	let s = d.getSeconds();
 	let txt = h+':'+m+':'+s;
@@ -858,13 +858,13 @@ async function enviar() {
     //quando tem arquivo usar a classe formdata
     let  body = new FormData();
     body.append('title', 'bla bla bla');
-    body.append('arquivo', arquivo);
+    body.append('arquivo', arquivo[0]); // o primeiro arquivo, não o FileList inteiro
     
     let req = await fetch('https://meusite.com.br/upload', {
         method: 'POST',
         body: body,
         headers: {
-            'Content-Type': 'multipart/form-data'
+            'Content-Type': 'multipart/form-data' // NÃO usar com FormData: o navegador monta esse header com o boundary
         }
     });
 }
@@ -954,7 +954,7 @@ function closeModal() {
     },500); // após 500ms a tela aparece - animação
 } //fechar tela do modal
 
-cs('.pizzaInfo--cancelButton, .pizzaInfo--cancelMovileButton').forEach((item)=>{
+cs('.pizzaInfo--cancelButton, .pizzaInfo--cancelMobileButton').forEach((item)=>{
     item.addEventListener('click', closeModal);
 }); // executar evento closemodal ao clicar no cancelar
 

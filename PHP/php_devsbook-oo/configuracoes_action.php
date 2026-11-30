@@ -62,6 +62,8 @@ if($name && $email) {
     // AVATAR
     if(isset($_FILES['avatar']) && !empty($_FILES['avatar']['tmp_name'])) {
         $newAvatar = $_FILES['avatar'];
+        // tipo real lido do arquivo (o 'type' enviado pelo navegador pode ser falsificado)
+        $newAvatar['type'] = getimagesize($newAvatar['tmp_name'])['mime'] ?? '';
 
         if(in_array($newAvatar['type'], ['image/jpeg', 'image/jpg', 'image/png'])) {
             $avatarWidth = 200;
@@ -111,6 +113,8 @@ if($name && $email) {
     // COVER
     if(isset($_FILES['cover']) && !empty($_FILES['cover']['tmp_name'])) {
         $newCover = $_FILES['cover'];
+        // tipo real lido do arquivo (o 'type' enviado pelo navegador pode ser falsificado)
+        $newCover['type'] = getimagesize($newCover['tmp_name'])['mime'] ?? '';
 
         if(in_array($newCover['type'], ['image/jpeg', 'image/jpg', 'image/png'])) {
             $coverWidth = 850;

@@ -13,7 +13,7 @@ Três projetos que estavam em repositórios separados e foram incorporados aqui,
 Funcionalidades presentes nas duas versões:
 
 - **Conta:** cadastro (data no formato `dd/mm/aaaa`, convertida para `aaaa-mm-dd`), login, logout. A senha fica em `password_hash` e é conferida com `password_verify`.
-- **Sessão por token:** no login é gerado um token (`md5(time().rand())`), que fica salvo em `$_SESSION['token']` e na coluna `users.token`. Cada página busca o usuário pelo token.
+- **Sessão por token:** no login é gerado um token aleatório (`bin2hex(random_bytes(16))`), que fica salvo em `$_SESSION['token']` e na coluna `users.token`. Cada página busca o usuário pelo token.
 - **Feed:** posts de texto e de foto, seus e de quem você segue, ordenados por data e com paginação.
 - **Interações:** curtir e descurtir (toggle), comentar (via AJAX com `fetch` + `FormData`) e excluir o próprio post, o que também apaga os likes, os comentários e o arquivo da foto.
 - **Perfil:** capa, avatar, idade calculada com `DateTime::diff`, seguidores, seguindo, fotos, botão seguir/deixar de seguir.
@@ -146,21 +146,22 @@ php artisan migrate
 php artisan serve                # http://127.0.0.1:8000
 ```
 
-## Para revisar
+## Correções feitas (30/11/2026)
 
-Pontos que encontrei lendo o código. Este é um projeto de estudo, mas vale saber:
+Pontos encontrados na leitura do código. A coluna **Status** mostra o que já foi corrigido:
 
-| Onde | Problema | Correção |
+| Onde | Problema | Status |
 |---|---|---|
-| MVC `UserHandler::checkLogin` | Se o token da sessão não existe mais no banco (por exemplo, depois de logar em outro navegador, o que troca o token), `->one()` retorna `null` e `count(null)` dá **erro fatal no PHP 8** | trocar `if(count($data) > 0)` por `if($data)` |
-| MVC `AjaxController::upload` | Arquivo com tipo não suportado não devolve mensagem de erro | adicionar `else { $array['error'] = 'Arquivo não suportado'; }`, como no OO |
-| Ambos | Textos de posts, comentários e busca são impressos sem `htmlspecialchars`, o que abre brecha para **XSS** (alguém posta `<script>`) | escapar ao exibir: `<?=htmlspecialchars($x)?>` |
-| Ambos | Excluir post, seguir e curtir são feitos por `GET` | ações que alteram dados devem usar `POST` (com token CSRF) |
-| Ambos | Token com `md5(time().rand())` é previsível | `bin2hex(random_bytes(32))` |
-| Ambos | Tipo da imagem conferido por `$_FILES['type']`, que é informado pelo navegador | conferir com `getimagesize()` ou `mime_content_type()` |
-| OO `config.php` | `$base` com IP fixo | ler de configuração ou usar `localhost` |
-| MVC | `src/models/Test.php` sobrou do esqueleto | pode ser removido |
-| MVC `README.md` | Contém só "Projetos de estudo" (cópia do README do `projetosaula`) | pode ser removido ou apontar para este arquivo |
-| Laravel `inicio` `routes/web.php` | Importa `Exercicio2Controller`, que não existe | remover o `use` (não quebra, mas confunde) |
-| Laravel `inicio` `SiteController` | `'<b style="color: red">Negrito</b'` sem o `>` final; a variável `$data` não é usada | `</b>`; remover `$data` ou passá-la para a view |
-| Laravel `crud` | Criar registro via `GET` | usar `POST` com formulário quando o CRUD avançar |
+| MVC `UserHandler::checkLogin` | Se o token da sessão não existe mais no banco (por exemplo, depois de logar em outro navegador, o que troca o token), `->one()` retorna `null`, e `count(null)` dá **erro fatal no PHP 8** | ✅ trocado por `if($data)` |
+| MVC `AjaxController::upload` | Arquivo com tipo não suportado não devolvia mensagem de erro | ✅ devolve `Arquivo não suportado (jpg ou png)`, como no OO |
+| Ambos | Nomes, cidade, trabalho, e-mail, posts, comentários e o termo de busca eram impressos sem escape, o que abria brecha para **XSS** (alguém posta `<script>`) | ✅ `htmlspecialchars()` nas views e nas respostas JSON de comentário, que o JS insere com `innerHTML`. No MVC, `city`/`work` usam `?? ''` porque podem vir `NULL` |
+| Ambos | Token de login com `md5(time().rand())` é previsível | ✅ `bin2hex(random_bytes(16))`, que tem os mesmos 32 caracteres e cabe na coluna `token` |
+| Ambos | Tipo da imagem conferido por `$_FILES['type']`, que é informado pelo navegador | ✅ o tipo agora vem de `getimagesize()`, lido do próprio arquivo |
+| MVC | `src/models/Test.php` sobrou do esqueleto | ✅ removido |
+| MVC `README.md` | Continha só "Projetos de estudo" | ✅ aponta para este README |
+| MVC `_MODELO/config_banco.txt` | Faltava a coluna `id_user` em `Posts` | ✅ incluída |
+| Laravel `inicio` `routes/web.php` | Importava `Exercicio2Controller`, que não existe | ✅ `use` removido |
+| Laravel `inicio` `SiteController` | `'<b style="color: red">Negrito</b'` sem o `>` final | ✅ `</b>` (a variável `$data`, não usada, ficou como material de estudo) |
+| Ambos | Excluir post, seguir e curtir são feitos por `GET` (vulnerável a CSRF) | ⏳ **pendente.** Exige trocar links por formulários `POST` com token CSRF, o que muda o desenho das telas |
+| OO `config.php` | `$base` com IP fixo (`211.0.77.222`) | ⏳ **pendente.** Depende de onde você vai rodar; para uso local, troque por `http://localhost/...` |
+| Laravel `crud` | Criar registro via `GET` | ⏳ fica para quando o CRUD avançar (formulário + `POST`) |

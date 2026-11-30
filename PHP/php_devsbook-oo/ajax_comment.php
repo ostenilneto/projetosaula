@@ -26,8 +26,9 @@ if($id && $txt) {
         'error' => '',
         'link' => $base.'/perfil.php?id='.$userInfo->id,
         'avatar' => $base.'/media/avatars/'.$userInfo->avatar,
-        'name' => $userInfo->name,
-        'body' => $txt
+        // o JS insere name e body com innerHTML, então eles vão escapados
+        'name' => htmlspecialchars($userInfo->name),
+        'body' => htmlspecialchars($txt)
     ];
 }
 

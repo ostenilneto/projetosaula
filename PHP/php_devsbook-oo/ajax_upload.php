@@ -12,6 +12,8 @@ $postDao = new PostDaoMysql($pdo);
 
 if(isset($_FILES['photo']) && !empty($_FILES['photo']['tmp_name'])) {
     $photo = $_FILES['photo'];
+    // tipo real lido do arquivo (o 'type' enviado pelo navegador pode ser falsificado)
+    $photo['type'] = getimagesize($photo['tmp_name'])['mime'] ?? '';
 
     if(in_array($photo['type'], ['image/jpeg', 'image/jpg', 'image/png'])) {
 

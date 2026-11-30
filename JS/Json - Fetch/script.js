@@ -20,7 +20,7 @@ function montarBlog(lista){
 
 // envio de informações
 async function inserirPosts() {
-    document.getElementById("posts").innerHTML = 'Carregando . . .';
+    document.getElementById("novo-post").innerHTML = 'Carregando . . .';
 
     let req = await fetch('https://jsonplaceholder.typicode.com/posts', {
         method: 'POST',
@@ -35,6 +35,7 @@ async function inserirPosts() {
     });
     let json = await req.json();
     console.log(json);
+    document.getElementById("novo-post").innerHTML = 'Post criado com id ' + json.id;
 }
 async function enviar() {
     let arquivo = document.getElementById('arquivo').files;
@@ -42,14 +43,12 @@ async function enviar() {
     //quando tem arquivo usar a classe formdata
     let  body = new FormData();
     body.append('title', 'bla bla bla');
-    body.append('arquivo', arquivo);
+    body.append('arquivo', arquivo[0]); // envia o primeiro arquivo selecionado, não o FileList
     
+    // sem header Content-Type: o navegador monta o multipart/form-data com o boundary sozinho
     let req = await fetch('https://meusite.com.br/upload', {
         method: 'POST',
-        body: body,
-        headers: {
-            'Content-Type': 'multipart/form-data'
-        }
+        body: body
     });
 }/*
 function mostrar() {

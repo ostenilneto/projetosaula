@@ -29,7 +29,7 @@
 
             <label>
                 Nome Completo:<br/>
-                <input type="text" name="name" value="<?=$user->name;?>" />
+                <input type="text" name="name" value="<?=htmlspecialchars($user->name);?>" />
             </label>
 
             <label>
@@ -39,17 +39,17 @@
 
             <label>
                 E-mail:<br/>
-                <input type="email" name="email" value="<?=$user->email;?>" />
+                <input type="email" name="email" value="<?=htmlspecialchars($user->email);?>" />
             </label>
 
             <label>
                 Cidade:<br/>
-                <input type="text" name="city" value="<?=$user->city;?>" />
+                <input type="text" name="city" value="<?=htmlspecialchars($user->city ?? '');?>" />
             </label>
 
             <label>
                 Trabalho:<br/>
-                <input type="text" name="work" value="<?=$user->work;?>" />
+                <input type="text" name="work" value="<?=htmlspecialchars($user->work ?? '');?>" />
             </label>
 
             <hr/>

@@ -25,7 +25,7 @@ require 'partials/menu.php';
     <div class="row">
         <div class="column pr-5">
             
-            <h2>Pesquisa por: <?=$searchTerm;?></h2>
+            <h2>Pesquisa por: <?=htmlspecialchars($searchTerm);?></h2>
 
             <div class="full-friend-list">
                 <?php foreach($userList as $item): ?>
@@ -35,7 +35,7 @@ require 'partials/menu.php';
                                 <img src="<?=$base;?>/media/avatars/<?=$item->avatar;?>" />
                             </div>
                             <div class="friend-icon-name">
-                                <?=$item->name;?>
+                                <?=htmlspecialchars($item->name);?>
                             </div>
                         </a>
                     </div>

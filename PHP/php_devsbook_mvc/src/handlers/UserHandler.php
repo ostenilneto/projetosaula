@@ -12,7 +12,8 @@ class UserHandler {
             $token = $_SESSION['token'];
 
             $data = User::select()->where('token', $token)->one();
-            if(count($data) > 0) {
+            // one() retorna null quando o token não existe mais (count(null) quebra no PHP 8)
+            if($data) {
 
                 $loggedUser = new User();
                 $loggedUser->id = $data['id'];
@@ -31,7 +32,7 @@ class UserHandler {
 
         if($user) {
             if(password_verify($password, $user['password'])) {
-                $token = md5(time().rand(0,9999).time());
+                $token = bin2hex(random_bytes(16)); // 32 caracteres, como o md5, mas imprevisível
 
                 User::update()
                     ->set('token', $token)
@@ -113,7 +114,7 @@ class UserHandler {
 
     public static function addUser($name, $email, $password, $birthdate) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $token = md5(time().rand(0,9999).time());
+        $token = bin2hex(random_bytes(16)); // 32 caracteres, como o md5, mas imprevisível
 
         User::insert([
             'email' => $email,
