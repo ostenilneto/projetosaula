@@ -47,7 +47,7 @@ Landing page de hamburgueria feita em março de 2024 a partir do design no Figma
 
 - **Técnicas:** HTML semântico (`header`, `nav`, `section`, `main`, `footer`), Flexbox, vitrine em **CSS Grid** (`grid-template-columns`) e fontes Calistoga + Inter (Google Fonts).
 - **Responsivo:** `@media (max-width: 820px)` e `(max-width: 500px)`.
-- **Origem:** era o repositório separado `ostenilneto/html-b7burger` (12 commits, de 26 a 28/03/2024). Foi trazido para cá **com o histórico** via `git subtree`, e os commits antigos aparecem no `git log` do projetosaula. Nesses commits, os arquivos estavam na raiz, então `git log -- HTML-CSS/html-b7burger/...` só mostra os commits a partir do merge.
+- **Origem:** era o repositório separado `ostenilneto/html-b7burger`, já excluído do GitHub (12 commits, de 26 a 28/03/2024). Foi trazido para cá **com o histórico** via `git subtree`, e os commits antigos aparecem no `git log` do projetosaula. Nesses commits, os arquivos estavam na raiz, então `git log -- HTML-CSS/html-b7burger/...` só mostra os commits a partir do merge.
 
 ## Para revisar nas anotações
 
