@@ -3,22 +3,61 @@
    ========================================================= */
 
 /* ---------- Variáveis ---------- */
+/* Tema claro (padrão). O tema escuro troca só as cores, mais abaixo. */
 :root {
+  color-scheme: light;
   --azul: #0078ff;
   --azul-escuro: #0050aa;
-  --azul-claro: #e8f1ff;
+  --azul-claro: #e8f1ff;      /* fundo das tags e trilho das barras */
   --noite: #07111f;
-  --noite-2: #0d1d33;
+  --branco: #fff;             /* branco "de verdade": texto sobre botões azuis */
+
+  --fundo: #fff;              /* fundo da página */
+  --fundo-alt: #f5f7fa;       /* seções alternadas (Projetos) */
+  --cartao: #fff;             /* cartões, cards e formulário */
   --texto: #1f2933;
   --texto-suave: #52606d;
   --borda: #e4e7eb;
-  --fundo-cinza: #f5f7fa;
-  --branco: #fff;
-  --raio: 12px;
+  --link: #0078ff;            /* cor de texto dos links */
+  --tag-texto: #0050aa;
+  --topo-rolado: rgba(255, 255, 255, .96);
+  --campo-fundo: #fff;
+  --campo-borda: #cbd2d9;
+  --icone-github: #24292f;
+  --selo-texto: #b45309;
+  --selo-fundo: #fef3c7;
+  --aviso-sucesso: #18794e;
+  --aviso-erro: #c22e2e;
   --sombra: 0 10px 30px rgba(15, 30, 60, .08);
   --sombra-forte: 0 18px 40px rgba(15, 30, 60, .16);
+
+  --raio: 12px;
   --altura-topo: 72px;
   --fonte: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tema escuro: ativado pelo atributo data-tema="escuro" no <html> (o JS controla) */
+:root[data-tema="escuro"] {
+  color-scheme: dark;         /* campos, barras de rolagem etc. do navegador também ficam escuros */
+  --azul-claro: #13284a;
+  --fundo: #0b1220;
+  --fundo-alt: #0e1728;
+  --cartao: #131e31;
+  --texto: #e6edf5;
+  --texto-suave: #9fb0c4;
+  --borda: #22324a;
+  --link: #5aa9ff;            /* azul mais claro para ter contraste no fundo escuro */
+  --tag-texto: #8fc2ff;
+  --topo-rolado: rgba(11, 18, 32, .92);
+  --campo-fundo: #0e1728;
+  --campo-borda: #2c3d57;
+  --icone-github: #3b4b63;
+  --selo-texto: #fbbf24;
+  --selo-fundo: rgba(251, 191, 36, .12);
+  --aviso-sucesso: #4ade80;
+  --aviso-erro: #f87171;
+  --sombra: 0 10px 30px rgba(0, 0, 0, .35);
+  --sombra-forte: 0 18px 40px rgba(0, 0, 0, .5);
 }
 
 /* ---------- Base ---------- */
@@ -35,11 +74,12 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--texto);
-  background: var(--branco);
+  background: var(--fundo);
+  transition: background-color .3s, color .3s;   /* troca de tema suave */
 }
 
 img { max-width: 100%; display: block; }
-a { color: var(--azul); }
+a { color: var(--link); }
 a:hover { color: var(--azul-escuro); }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
 
@@ -75,7 +115,7 @@ a:hover { color: var(--azul-escuro); }
   transition: background .3s, box-shadow .3s;
 }
 .topo--rolado {
-  background: rgba(255, 255, 255, .96);
+  background: var(--topo-rolado);
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 14px rgba(0, 0, 0, .08);
 }
@@ -86,7 +126,43 @@ a:hover { color: var(--azul-escuro); }
   justify-content: space-between;
 }
 
+.topo__area { gap: 18px; }
+.menu { order: 1; }         /* ordem no cabeçalho: marca | menu | tema | hambúrguer */
+.tema-botao { order: 2; }
+.menu-botao { order: 3; }
+
+/* botão de tema: mostra a lua no claro (para escurecer) e o sol no escuro (para clarear) */
+.tema-botao {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  padding: 0;
+  color: var(--branco);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .3s;
+}
+.tema-botao:hover { background: rgba(255, 255, 255, .18); transform: rotate(-20deg); }
+.tema-botao svg {
+  grid-area: 1 / 1;
+  width: 20px; height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .3s, transform .4s;
+}
+.tema-botao__sol { opacity: 0; transform: rotate(-90deg) scale(.5); }
+:root[data-tema="escuro"] .tema-botao__lua { opacity: 0; transform: rotate(90deg) scale(.5); }
+:root[data-tema="escuro"] .tema-botao__sol { opacity: 1; transform: none; }
+.topo--rolado .tema-botao { color: var(--texto); background: transparent; border-color: var(--borda); }
+.topo--rolado .tema-botao:hover { background: var(--fundo-alt); }
+
 .marca {
+  margin-right: auto;        /* empurra menu e botões para a direita */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -120,7 +196,7 @@ a:hover { color: var(--azul-escuro); }
 .menu a:hover, .menu a.ativo { color: var(--branco); }
 .menu a:hover::after, .menu a.ativo::after { transform: scaleX(1); }
 .topo--rolado .menu a { color: var(--texto-suave); }
-.topo--rolado .menu a:hover, .topo--rolado .menu a.ativo { color: var(--azul); }
+.topo--rolado .menu a:hover, .topo--rolado .menu a.ativo { color: var(--link); }
 
 /* botão hambúrguer (só no celular) */
 .menu-botao {
@@ -262,7 +338,7 @@ a:hover { color: var(--azul-escuro); }
 
 /* ---------- Seções ---------- */
 .secao { padding-block: 90px; }
-.secao--cinza { background: var(--fundo-cinza); }
+.secao--cinza { background: var(--fundo-alt); }
 .secao__titulo {
   margin: 0 0 8px;
   text-align: center;
@@ -336,7 +412,7 @@ a:hover { color: var(--azul-escuro); }
   align-items: start;
 }
 .sobre__perfil {
-  background: var(--branco);
+  background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
@@ -362,7 +438,7 @@ a:hover { color: var(--azul-escuro); }
 .sobre__dados li { padding: 9px 0; border-top: 1px solid var(--borda); font-size: .95rem; overflow-wrap: anywhere; }
 .sobre__dados strong { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-suave); }
 .sobre__dados a { color: var(--texto); text-decoration: none; }
-.sobre__dados a:hover { color: var(--azul); }
+.sobre__dados a:hover { color: var(--link); }
 
 .sobre__texto p { margin: 0 0 16px; font-size: 1.08rem; color: var(--texto-suave); }
 .sobre__subtitulo { margin: 36px 0 18px; font-size: 1.2rem; }
@@ -404,7 +480,7 @@ a:hover { color: var(--azul-escuro); }
 .projeto {
   display: flex;
   flex-direction: column;
-  background: var(--branco);
+  background: var(--cartao);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
   overflow: hidden;
@@ -442,8 +518,8 @@ a:hover { color: var(--azul-escuro); }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .5px;
-  color: #b45309;
-  background: #fef3c7;
+  color: var(--selo-texto);
+  background: var(--selo-fundo);
   border-radius: 4px;
 }
 
@@ -451,7 +527,7 @@ a:hover { color: var(--azul-escuro); }
 .tags li {
   font-size: .75rem;
   font-weight: 600;
-  color: var(--azul-escuro);
+  color: var(--tag-texto);
   background: var(--azul-claro);
   border-radius: 999px;
   padding: 3px 11px;
@@ -469,7 +545,7 @@ a:hover { color: var(--azul-escuro); }
 }
 .link-online { color: var(--branco); background: var(--azul); }
 .link-online:hover { color: var(--branco); background: var(--azul-escuro); border-color: var(--azul-escuro); }
-.link-codigo { color: var(--azul); background: transparent; }
+.link-codigo { color: var(--link); background: transparent; }
 .link-codigo:hover { color: var(--branco); background: var(--azul); }
 
 /* ---------- Contato ---------- */
@@ -485,7 +561,7 @@ a:hover { color: var(--azul-escuro); }
   align-items: center;
   gap: 16px;
   padding: 18px 20px;
-  background: var(--branco);
+  background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
@@ -516,7 +592,7 @@ a:hover { color: var(--azul-escuro); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
 }
 .canal__icone--github {
-  background-color: #24292f;
+  background-color: var(--icone-github);
   /* símbolo de código </> */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16'/%3E%3C/svg%3E");
 }
@@ -525,7 +601,7 @@ a:hover { color: var(--azul-escuro); }
   display: grid;
   gap: 16px;
   padding: 30px;
-  background: var(--branco);
+  background: var(--cartao);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
@@ -535,7 +611,9 @@ a:hover { color: var(--azul-escuro); }
   font: inherit;
   font-weight: 400;
   padding: 12px 14px;
-  border: 1px solid #cbd2d9;
+  color: var(--texto);
+  background: var(--campo-fundo);
+  border: 1px solid var(--campo-borda);
   border-radius: 8px;
   resize: vertical;
   transition: border-color .2s, box-shadow .2s;
@@ -548,8 +626,8 @@ a:hover { color: var(--azul-escuro); }
 .formulario .invalido { border-color: #d64545; }
 .formulario .botao { justify-self: start; }
 .formulario__aviso { margin: 0; font-size: .92rem; }
-.formulario__aviso.sucesso { color: #18794e; }
-.formulario__aviso.erro { color: #c22e2e; }
+.formulario__aviso.sucesso { color: var(--aviso-sucesso); }
+.formulario__aviso.erro { color: var(--aviso-erro); }
 .armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Rodapé ---------- */
@@ -604,7 +682,7 @@ a:hover { color: var(--azul-escuro); }
   font-size: 1.6rem;
   line-height: 1;
   color: var(--texto);
-  background: var(--branco);
+  background: var(--cartao);
   border: 0;
   border-radius: 50%;
   box-shadow: var(--sombra-forte);
@@ -626,7 +704,7 @@ a:hover { color: var(--azul-escuro); }
     flex-direction: column;
     gap: 0;
     padding: 8px 20px 16px;
-    background: var(--branco);
+    background: var(--cartao);
     box-shadow: 0 12px 20px rgba(0, 0, 0, .1);
     transform: translateY(-8px);
     opacity: 0;
@@ -636,7 +714,7 @@ a:hover { color: var(--azul-escuro); }
   .menu.aberto { transform: none; opacity: 1; visibility: visible; }
   .menu a, .topo--rolado .menu a { color: var(--texto); padding: 12px 0; border-bottom: 1px solid var(--borda); }
   .menu a::after { display: none; }
-  .menu a.ativo { color: var(--azul); }
+  .menu a.ativo { color: var(--link); }
   .secao { padding-block: 70px; }
   .projetos { grid-template-columns: 1fr; }
   .rodape__area { flex-direction: column; }

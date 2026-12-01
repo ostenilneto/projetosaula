@@ -4,6 +4,33 @@ const c = (el) => document.querySelector(el);
 const cs = (el) => document.querySelectorAll(el);
 const poucoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ---------- Tema claro / escuro ----------
+// O tema inicial já foi aplicado pelo script do <head>; aqui fica só o botão.
+const raiz = document.documentElement;
+const temaBotao = c('.tema-botao');
+
+function aplicarTema(tema) {
+    raiz.dataset.tema = tema;
+    const proximo = tema === 'escuro' ? 'claro' : 'escuro';
+    const rotulo = 'Ativar tema ' + proximo;
+    temaBotao.setAttribute('aria-label', rotulo);
+    temaBotao.title = rotulo;
+}
+aplicarTema(raiz.dataset.tema || 'claro');
+
+temaBotao.addEventListener('click', () => {
+    const novo = raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+    aplicarTema(novo);
+    try { localStorage.setItem('tema', novo); } catch (e) {} // lembra a escolha nas próximas visitas
+});
+
+// sem escolha salva, acompanha quando a pessoa muda o tema do sistema
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let salvo = null;
+    try { salvo = localStorage.getItem('tema'); } catch (erro) {}
+    if (!salvo) aplicarTema(e.matches ? 'escuro' : 'claro');
+});
+
 // ---------- Cabeçalho: ganha fundo branco ao rolar ----------
 const topo = c('#topo');
 const voltarTopo = c('.voltar-topo');

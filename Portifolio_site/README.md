@@ -23,7 +23,7 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 
 | Seção | Conteúdo |
 |---|---|
-| Cabeçalho | Ícone "ON" + nome e o menu. Transparente sobre o topo, fica branco ao rolar. No celular, vira um menu hambúrguer |
+| Cabeçalho | Ícone "ON" + nome, o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
 | Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página ||`) e os botões "Ver projetos" e "Fale comigo". O fundo é só CSS: degradês e uma malha quadriculada |
 | Sobre | Cartão com as iniciais (até ter uma foto), perfil, e-mail, WhatsApp e GitHub; texto "Sobre mim" (**rascunho, revisar**) e barras de habilidades |
 | Projetos | 8 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
@@ -50,6 +50,7 @@ Os prints dos projetos web foram tirados dos próprios projetos, com o Edge em m
 
 ## O que o `js/script.js` faz
 
+- **Tema claro/escuro:** um script pequeno no `<head>` aplica o tema antes de a página aparecer (sem "piscar"): usa a escolha salva no `localStorage` ou, sem escolha, o tema do sistema (`prefers-color-scheme`). O botão alterna o atributo `data-tema` do `<html>`, salva a escolha e atualiza o rótulo. Enquanto não houver escolha salva, o site acompanha mudanças no tema do sistema. As cores ficam em variáveis CSS (`--fundo`, `--cartao`, `--texto`, `--link`...), com outro conjunto de valores em `:root[data-tema="escuro"]`. O topo e o rodapé são escuros nos dois temas.
 - **Cabeçalho:** adiciona a classe `topo--rolado` quando a página rola mais de 40px.
 - **Menu do celular:** abre e fecha, atualiza o `aria-expanded` e fecha ao clicar num link.
 - **Item ativo do menu:** um `IntersectionObserver` marca a seção que está no meio da tela.
