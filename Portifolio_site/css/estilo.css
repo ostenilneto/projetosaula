@@ -547,6 +547,18 @@ a:hover { color: var(--azul-escuro); }
 .link-online:hover { color: var(--branco); background: var(--azul-escuro); border-color: var(--azul-escuro); }
 .link-codigo { color: var(--link); background: transparent; }
 .link-codigo:hover { color: var(--branco); background: var(--azul); }
+.projeto__privado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  border: 2px dashed var(--borda);
+  border-radius: 999px;
+  padding: 7px 16px;
+  cursor: default;
+}
 
 /* ---------- Contato ---------- */
 .contato {

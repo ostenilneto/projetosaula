@@ -39,8 +39,8 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Devsbook (rede social, versões OO e MVC) | PHP, MySQL, MVC, AJAX | depois (precisa de PHP e MySQL) | [projetosaula/PHP](https://github.com/ostenilneto/projetosaula/tree/master/PHP) |
 | Sistema de Relatórios (concessionária) | Delphi, FireDAC, Oracle | não (desktop) | [delphi_relatorios_4.0](https://github.com/ostenilneto/delphi_relatorios_4.0) |
 | Placar de Vendas (campanha) | Delphi, VCL | não (desktop) | [delphi_automatizacao_placarvw](https://github.com/ostenilneto/delphi_automatizacao_placarvw) |
-| OSTEN ERP | Delphi, DataSnap (REST), Firebird | não (desktop) | [OSTEN-ERP](https://github.com/ostenilneto/OSTEN-ERP) |
-| Controle de Despesa | Delphi, FireDAC, Firebird | não (desktop) | [controle-despesa](https://github.com/ostenilneto/controle-despesa) |
+| OSTEN ERP | Delphi, DataSnap (REST), Firebird | não (desktop) | privado (o card mostra "Código privado") |
+| Controle de Despesa | Delphi, FireDAC, Firebird | não (desktop) | privado (o card mostra "Código privado") |
 | CRUD com Laravel (em andamento) | Laravel 11, Eloquent, Blade | depois | [projetosaula/PHP/laravel/crud](https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud) |
 | Pizzaria | JavaScript, DOM | sim | [projetosaula/JS/Compra de Pizza](https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza) |
 | Urna Eletrônica | JavaScript, DOM | sim | [projetosaula/JS/Urna Eletrônica](https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica) |
@@ -114,5 +114,5 @@ contato/config.php          configuração com a senha (fora do Git; opcional, v
 - **LinkedIn**: adicionar, se houver.
 - **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
 - **Print do CRUD do Laravel**: refazer quando o CRUD tiver o formulário de criação (hoje mostra posts de teste repetidos).
-- **OSTEN ERP e Controle de Despesa**: cards incluídos e repositórios públicos. O print do Controle de Despesa é um recorte do painel (`docs/img/painel.png`, dados fictícios), que hoje está só no branch `claude/project-thread-1pv9ak`; o README do `main` dele ainda mostra a prévia dos ícones até o PR ser mesclado.
+- **OSTEN ERP e Controle de Despesa**: os dois repositórios são privados (no Controle de Despesa, os scripts de carga têm dados financeiros reais, também no histórico), então os cards mostram "Código privado" no lugar do "Ver código". Para voltar a ter o link: limpar o histórico, deixar o repositório público e trocar o `span.projeto__privado` pelo link "Ver código".
 - **Outra versão do portfólio** (em outro notebook): comparar e aproveitar o que fizer sentido.
