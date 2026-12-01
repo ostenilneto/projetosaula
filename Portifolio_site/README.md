@@ -1,75 +1,83 @@
 # Portfólio — ostenilneto.com.br
 
-Portfólio pessoal de **Ostenil Neto**, que vai ser publicado em **ostenilneto.com.br** (hospedagem Hostinger). É uma página única, feita sobre o tema gratuito **DevFolio**, da [BootstrapMade](https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/), com o conteúdo trocado pelo real.
+Portfólio pessoal de **Ostenil Neto**, que vai ser publicado em **ostenilneto.com.br** (hospedagem Hostinger). É uma página única com **layout próprio**, em HTML, CSS e JavaScript puros, sem frameworks e sem bibliotecas.
 
-Origem: começou em fevereiro de 2024 como "ON.Tec", no repositório separado `ostenilneto/Portifolio_site`, já excluído do GitHub. Foi incorporado aqui com o histórico via `git subtree`. Em dezembro de 2026, a marca ON.Tec saiu e o site virou portfólio pessoal.
+**Histórico:** começou em fevereiro de 2024 como "ON.Tec", sobre o tema gratuito DevFolio, da BootstrapMade, num repositório separado (`ostenilneto/Portifolio_site`, já excluído) que foi incorporado aqui com o histórico via `git subtree`. Em dezembro de 2026, virou portfólio pessoal e foi **refeito do zero**. Nada do tema ficou (CSS, JS, bibliotecas, imagens), então o crédito "Designed by BootstrapMade", exigido pela licença do tema, deixou de ser necessário.
 
 **Como abrir:** basta abrir o [index.html](index.html) no navegador. É todo estático, sem build. Com a extensão Live Server do VS Code, funciona igual.
 
 ## Estrutura
 
 ```
-index.html          página única: Início, Sobre, Projetos e Contato (navegação por âncoras)
-css/style.css       estilo do tema DevFolio (não mexer: ajustes vão no custom.css)
-css/custom.css      ajustes próprios: cards de projetos, tags, avatar com iniciais
-css/style-*.css     o tema em outras cores (green, orange, purple, red, sky-blue); nenhuma em uso
-js/main.js          comportamento da página (jQuery)
-contactform/        validação e envio do formulário de contato
-lib/                bibliotecas de terceiros (Bootstrap, jQuery, ícones, plugins)
-img/                fundo do topo e do contato, favicon
-img/projetos/       prints dos projetos (JPG 960px, gerados com o Edge em modo headless)
+index.html            a página: Início, Sobre, Projetos e Contato
+css/estilo.css        todo o visual (variáveis CSS, Flexbox, Grid, responsivo)
+js/script.js          comportamento (JavaScript puro)
+img/favicon.png       ícone "ON" da aba (32px)
+img/apple-touch-icon.png  ícone "ON" de 180px: atalho no celular e marca no menu
+img/projetos/*.jpg    prints dos projetos (960px de largura)
 ```
+
+Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 
 ## Seções
 
 | Seção | Conteúdo |
 |---|---|
-| Topo | Nome e frases digitadas automaticamente (Typed.js): *Desenvolvedor Full Stack*, *PHP e Laravel*, *JavaScript*, *Delphi e SQL*. O Typed.js separa as frases por **vírgula**. Botão "Ver projetos" |
-| Sobre | Avatar com as iniciais (até ter uma foto), nome, perfil, e-mail, GitHub, barras de habilidades e o texto "Sobre mim" (**rascunho, revisar**) |
-| Projetos | 8 cards com print (amplia no clique, via Lightbox), tecnologias, descrição e link "Ver código" para o GitHub |
-| Contato | Formulário (**ainda não envia**, veja abaixo), WhatsApp, e-mail e GitHub |
-| Rodapé | © Ostenil Neto e o crédito "Designed by BootstrapMade", que a [licença](https://bootstrapmade.com/license/) do tema gratuito exige manter |
+| Cabeçalho | Ícone "ON" + nome e o menu. Transparente sobre o topo, fica branco ao rolar. No celular, vira um menu hambúrguer |
+| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página ||`) e os botões "Ver projetos" e "Fale comigo". O fundo é só CSS: degradês e uma malha quadriculada |
+| Sobre | Cartão com as iniciais (até ter uma foto), perfil, e-mail, WhatsApp e GitHub; texto "Sobre mim" (**rascunho, revisar**) e barras de habilidades |
+| Projetos | 8 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
+| Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |
+| Rodapé | © 2026 Ostenil Neto e "Voltar ao topo" |
+| Botão flutuante | Seta "voltar ao topo" no canto inferior direito; aparece depois de rolar 600px |
 
-### Projetos em destaque
+### Projetos
 
-| Projeto | Tecnologias | Código |
-|---|---|---|
-| Devsbook (rede social, versões OO e MVC) | PHP, MySQL, MVC, AJAX | [projetosaula/PHP](https://github.com/ostenilneto/projetosaula/tree/master/PHP) |
-| Sistema de Relatórios (concessionária) | Delphi, FireDAC, Oracle | [delphi_relatorios_4.0](https://github.com/ostenilneto/delphi_relatorios_4.0) |
-| Placar de Vendas (campanha) | Delphi, VCL | [delphi_automatizacao_placarvw](https://github.com/ostenilneto/delphi_automatizacao_placarvw) |
-| CRUD com Laravel (em andamento) | Laravel 11, Eloquent, Blade | [projetosaula/PHP/laravel/crud](https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud) |
-| Pizzaria | JavaScript, DOM | [projetosaula/JS/Compra de Pizza](https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza) |
-| Urna Eletrônica | JavaScript, DOM | [projetosaula/JS/Urna Eletrônica](https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica) |
-| ONBurger | HTML, CSS Grid, Figma | [projetosaula/HTML-CSS/html-b7burger](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/html-b7burger) |
-| Página Promocional (Starbucks) | HTML, CSS Grid | [projetosaula/HTML-CSS/Starbucks](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/Starbucks) |
+| Projeto | Tecnologias | Online | Código |
+|---|---|---|---|
+| Devsbook (rede social, versões OO e MVC) | PHP, MySQL, MVC, AJAX | depois (precisa de PHP e MySQL) | [projetosaula/PHP](https://github.com/ostenilneto/projetosaula/tree/master/PHP) |
+| Sistema de Relatórios (concessionária) | Delphi, FireDAC, Oracle | não (desktop) | [delphi_relatorios_4.0](https://github.com/ostenilneto/delphi_relatorios_4.0) |
+| Placar de Vendas (campanha) | Delphi, VCL | não (desktop) | [delphi_automatizacao_placarvw](https://github.com/ostenilneto/delphi_automatizacao_placarvw) |
+| CRUD com Laravel (em andamento) | Laravel 11, Eloquent, Blade | depois | [projetosaula/PHP/laravel/crud](https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud) |
+| Pizzaria | JavaScript, DOM | sim | [projetosaula/JS/Compra de Pizza](https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza) |
+| Urna Eletrônica | JavaScript, DOM | sim | [projetosaula/JS/Urna Eletrônica](https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica) |
+| ONBurger | HTML, CSS Grid, Figma | sim | [projetosaula/HTML-CSS/html-b7burger](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/html-b7burger) |
+| Página Promocional (Starbucks) | HTML, CSS Grid | sim | [projetosaula/HTML-CSS/Starbucks](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/Starbucks) |
 
-Os prints dos projetos web foram tirados dos próprios projetos. O da Urna foi tirado com um voto digitado, e o do Devsbook a partir do layout estático da pasta `_MODELO`, porque ele precisa de MySQL para rodar. Os dois de Delphi são as imagens de *Social Preview* dos repositórios.
+**"Ver online" hoje aponta para os arquivos locais** (`../JS/...`, `../HTML-CSS/...`), que funcionam abrindo o `index.html` a partir deste repositório. Os links estão marcados no HTML com o comentário `LOCAL:`, para serem trocados na publicação.
 
-## Bibliotecas (pasta `lib/`)
+Os prints dos projetos web foram tirados dos próprios projetos, com o Edge em modo *headless*. O da Urna mostra um voto digitado, e o do Devsbook vem do layout estático da pasta `_MODELO`. Os dois de Delphi são as imagens de *Social Preview* dos repositórios.
 
-| Biblioteca | Para quê |
-|---|---|
-| Bootstrap 4.1.3 + Popper | Grid, menu responsivo e *scrollspy* |
-| jQuery 3.3.1 + jQuery Migrate | Base do `main.js` |
-| Font Awesome e Ionicons | Ícones |
-| Typed.js | Frases digitadas no topo |
-| Lightbox | Ampliar os prints dos projetos |
-| Easing | Rolagem suave |
-| Counter-Up, Waypoints, Owl Carousel | Não são mais usados na página, mas o `main.js` ainda chama os três. Saem na etapa de atualizar as bibliotecas |
+## O que o `js/script.js` faz
+
+- **Cabeçalho:** adiciona a classe `topo--rolado` quando a página rola mais de 40px.
+- **Menu do celular:** abre e fecha, atualiza o `aria-expanded` e fecha ao clicar num link.
+- **Item ativo do menu:** um `IntersectionObserver` marca a seção que está no meio da tela.
+- **Digitação no topo:** escreve e apaga as frases do `data-frases`. Fica parado se o sistema pede menos movimento (`prefers-reduced-motion`).
+- **Rede de partículas:** desenha pontos que se movem e se ligam por linhas quando estão a menos de 130px, e também ao cursor. A quantidade se ajusta ao tamanho da tela (no máximo 110), o canvas fica nítido em telas de alta densidade, e a animação pausa quando o topo sai da tela (`IntersectionObserver`). Com `prefers-reduced-motion`, desenha uma vez e fica parada.
+- **Brilho do mouse:** atualiza as variáveis CSS `--mx` e `--my`, usadas no `radial-gradient` do fundo.
+- **Botão flutuante:** mostra o "voltar ao topo" depois de 600px de rolagem.
+- **Animação ao rolar:** títulos, cartões, cards e o formulário recebem a classe `revelar` e, ao entrar na tela (`IntersectionObserver`), a classe `visivel`, que dispara uma `animation` de surgir. Cards da mesma linha entram em sequência (variável `--atraso`). As barras de habilidades enchem e o traço sob os títulos se desenha. As classes são postas pelo JS, então sem JavaScript nada fica escondido.
+- **Efeitos do mouse (só em computador):** um brilho segue o ponteiro dentro dos cards (variáveis `--cx` e `--cy`), e um anel azul acompanha o mouse com um pequeno atraso, crescendo sobre links e botões. O anel **não aparece na área inicial**, onde o efeito do mouse é a rede de partículas.
+- **Ampliar print:** usa o `<dialog>` nativo do HTML; o Esc e o clique fora fecham.
+- **Formulário:** valida com as regras do próprio HTML (`required`, `minlength`, `type=email`) e envia com `fetch` para `contato/enviar.php`. Enquanto esse arquivo não existir, mostra um aviso sugerindo o WhatsApp ou o e-mail. Há também um campo-armadilha invisível contra robôs.
 
 ## Plano até publicar
 
-1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, `lang="pt-BR"`, meta tags de busca e de prévia de link. Também saíram a ON.Tec, os serviços, os contadores, os depoimentos e o blog do tema, e as imagens sem uso.
-2. **Atualizar as bibliotecas**: o jQuery 3.3.1 tem falhas de segurança conhecidas (corrigidas a partir da 3.5) e o Bootstrap 4 não recebe atualizações desde 2023.
-3. **Formulário de contato em PHP**: criar o `contactform/contactform.php` com PHPMailer, enviando pelo SMTP de um e-mail do domínio na Hostinger. A senha fica num arquivo só no servidor, fora do Git.
-4. **Publicar**: GitHub Actions enviando só esta pasta por FTP para a Hostinger a cada push, com os dados de FTP em *secrets* do GitHub. No hPanel, ativar o SSL.
+1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, meta tags de busca e de prévia de link.
+2. ✅ **Sem bibliotecas desatualizadas**: com o layout próprio, saíram o jQuery 3.3.1, que tinha falhas de segurança, e o Bootstrap 4.
+3. **Envio do formulário**: criar o `contato/enviar.php` com PHPMailer, enviando pelo SMTP de um e-mail do domínio na Hostinger. Ele responde JSON (`{"ok": true}` ou `{"ok": false, "erro": "..."}`) e ignora o envio se o campo-armadilha `site` vier preenchido. A senha do e-mail fica num arquivo só no servidor, fora do Git.
+4. **Publicar**: GitHub Actions enviando esta pasta por FTP para a Hostinger a cada push, com os dados de FTP em *secrets* do GitHub. No hPanel, ativar o SSL.
+   - O mesmo envio copia os 4 projetos estáticos para `demos/` (por exemplo `ostenilneto.com.br/demos/pizzaria/`). Os links `LOCAL:` passam a apontar para lá.
+   - Na Página Promocional, o logo usa `href="/"`, que levaria para a raiz do domínio. Trocar por `href="index.html"`.
+5. **Depois**: Devsbook e CRUD do Laravel rodando na Hostinger (PHP + MySQL), com o botão "Ver online".
 
 ## Pendências de conteúdo (decisão do dono)
 
-- **Foto**: trocar o avatar "ON" por uma foto (o comentário no `index.html` mostra onde).
+- **Foto**: trocar o cartão "ON" por uma foto. O comentário no `index.html` mostra onde e a classe `sobre__foto` já está pronta.
 - **"Sobre mim"**: o texto é um rascunho, revisar com suas palavras.
-- **LinkedIn**: adicionar o link, se houver.
-- **WhatsApp**: (34) 99950-7029, no "Sobre" e no "Contato". O link (wa.me) abre a conversa com uma mensagem pronta.
+- **LinkedIn**: adicionar, se houver.
 - **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
-- **Print do CRUD do Laravel**: a lista mostra posts de teste repetidos. Refazer o print quando o CRUD tiver o formulário de criação.
-- **OSTEN ERP e Controle Despesa**: projetos a incluir quando houver acesso ou descrição.
+- **Print do CRUD do Laravel**: refazer quando o CRUD tiver o formulário de criação (hoje mostra posts de teste repetidos).
+- **OSTEN ERP e Controle Despesa**: incluir quando houver acesso ou descrição.
+- **Outra versão do portfólio** (em outro notebook): comparar e aproveitar o que fizer sentido.

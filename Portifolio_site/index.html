@@ -2,10 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ostenil Neto | Desenvolvedor Full Stack</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta name="description" content="Portfólio de Ostenil Neto, desenvolvedor full stack: PHP, Laravel, JavaScript, Delphi e bancos de dados SQL.">
-  <meta name="keywords" content="Ostenil Neto, desenvolvedor full stack, PHP, Laravel, JavaScript, Delphi, Oracle, MySQL, portfólio">
 
   <!-- Prévia do link ao compartilhar (WhatsApp, LinkedIn, Facebook...) -->
   <meta property="og:type" content="website">
@@ -15,455 +14,331 @@
   <meta property="og:description" content="PHP, Laravel, JavaScript, Delphi e SQL. Conheça meus projetos.">
   <meta property="og:image" content="https://ostenilneto.com.br/img/projetos/devsbook.jpg">
 
-  <!-- Favicons -->
-  <link href="img/favicon.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-  <!-- Main Stylesheet File (tema) + ajustes próprios -->
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/custom.css" rel="stylesheet">
-
-  <!-- =======================================================
-    Theme Name: DevFolio
-    Theme URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
-    Author: BootstrapMade.com
-    License: https://bootstrapmade.com/license/
-  ======================================================= -->
+  <link rel="icon" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/estilo.css">
 </head>
+<body>
 
-<body id="page-top">
+  <!-- ===== Cabeçalho ===== -->
+  <header class="topo" id="topo">
+    <div class="container topo__area">
+      <a class="marca" href="#inicio">
+        <img src="img/apple-touch-icon.png" alt="" class="marca__icone">
+        <span>Ostenil Neto</span>
+      </a>
 
-  <!--/ Menu /-->
-  <nav class="navbar navbar-b navbar-trans navbar-expand-md fixed-top" id="mainNav">
-    <div class="container">
-      <a class="navbar-brand js-scroll" href="#page-top">Ostenil Neto</a>
-      <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarDefault"
-        aria-controls="navbarDefault" aria-expanded="false" aria-label="Abrir menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
       </button>
-      <div class="navbar-collapse collapse justify-content-end" id="navbarDefault">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll active" href="#home">Início</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#about">Sobre</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#work">Projetos</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll" href="#contact">Contato</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
 
-  <!--/ Topo /-->
-  <div id="home" class="intro route bg-image" style="background-image: url(img/intro-bg2.jpg)">
-    <div class="overlay-itro"></div>
-    <div class="intro-content display-table">
-      <div class="table-cell">
-        <div class="container">
-          <h1 class="intro-title mb-4">Ostenil Neto</h1>
-          <!-- o Typed.js separa as frases por VÍRGULA -->
-          <p class="intro-subtitle"><span class="text-slider-items">Desenvolvedor Full Stack,PHP e Laravel,JavaScript,Delphi e SQL</span><strong class="text-slider"></strong></p>
-          <p class="pt-3"><a class="btn btn-primary js-scroll px-4" href="#work" role="button">Ver projetos</a></p>
+      <nav class="menu" id="menu" aria-label="Seções do site">
+        <a href="#inicio" class="ativo">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Início ===== -->
+    <section class="hero" id="inicio">
+      <!-- Efeitos de fundo: rede de partículas (desenhada pelo js/script.js) e duas luzes flutuantes -->
+      <canvas class="hero__particulas" aria-hidden="true"></canvas>
+      <div class="hero__luz hero__luz--1" aria-hidden="true"></div>
+      <div class="hero__luz hero__luz--2" aria-hidden="true"></div>
+
+      <div class="container hero__conteudo">
+        <p class="hero__ola">Olá, eu sou</p>
+        <h1 class="hero__nome">Ostenil Neto</h1>
+        <!-- As frases ficam no data-frases, separadas por | -->
+        <p class="hero__cargo">
+          <span class="prompt" aria-hidden="true">&gt;_</span>
+          <span class="digitando" data-frases="Desenvolvedor Full Stack|PHP e Laravel|JavaScript|Delphi e SQL">Desenvolvedor Full Stack</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <div class="hero__botoes">
+          <a href="#projetos" class="botao">Ver projetos</a>
+          <a href="#contato" class="botao botao--contorno">Fale comigo</a>
         </div>
       </div>
-    </div>
-  </div>
+      <a href="#sobre" class="hero__seta" aria-label="Ir para Sobre"></a>
+    </section>
 
-  <!--/ Sobre /-->
-  <section id="about" class="about-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="box-shadow-full">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-sm-6 col-md-5">
-                    <div class="about-img">
-                      <!-- TROCAR por uma foto: <img src="img/foto.jpg" class="img-fluid rounded b-shadow-a" alt="Ostenil Neto"> -->
-                      <div class="avatar-iniciais b-shadow-a" aria-hidden="true">ON</div>
-                    </div>
-                  </div>
-                  <div class="col-sm-6 col-md-7">
-                    <div class="about-info">
-                      <p><span class="title-s">Nome: </span> <span>Ostenil Neto</span></p>
-                      <p><span class="title-s">Perfil: </span> <span>Desenvolvedor Full Stack</span></p>
-                      <p><span class="title-s">E-mail: </span> <a href="mailto:ostenilneto@hotmail.com">ostenilneto@hotmail.com</a></p>
-                      <p><span class="title-s">WhatsApp: </span> <a href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99950-7029</a></p>
-                      <p><span class="title-s">GitHub: </span> <a href="https://github.com/ostenilneto" target="_blank" rel="noopener">github.com/ostenilneto</a></p>
-                    </div>
-                  </div>
-                </div>
-                <div class="skill-mf">
-                  <p class="title-s">Habilidades</p>
-                  <span>HTML</span> <span class="pull-right">100%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>CSS3</span> <span class="pull-right">100%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>JavaScript</span> <span class="pull-right">90%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>PHP</span> <span class="pull-right">70%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>Delphi</span> <span class="pull-right">70%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                  <span>Banco de dados SQL (Oracle, MySQL, PostgreSQL)</span> <span class="pull-right">100%</span>
-                  <div class="progress">
-                    <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="about-me pt-4 pt-md-0">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Sobre mim
-                    </h5>
-                  </div>
-                  <!-- RASCUNHO: revisar e ajustar com as suas palavras -->
-                  <p class="lead">
-                    Sou desenvolvedor full stack. Trabalho com sistemas desktop em Delphi integrados a bancos
-                    de dados Oracle, MySQL e PostgreSQL, criando relatórios gerenciais e fiscais, painéis de
-                    acompanhamento e ferramentas que automatizam tarefas do dia a dia das empresas.
-                  </p>
-                  <p class="lead">
-                    Hoje estou ampliando minha atuação no desenvolvimento web com a formação Full Stack da
-                    B7Web: HTML, CSS, JavaScript, PHP orientado a objetos e MVC, e Laravel. Os projetos abaixo
-                    mostram essa evolução, e o código de todos eles está no meu GitHub.
-                  </p>
-                </div>
-              </div>
-            </div>
+    <!-- ===== Sobre ===== -->
+    <section class="secao" id="sobre">
+      <div class="container">
+        <h2 class="secao__titulo">Sobre mim</h2>
+
+        <div class="sobre">
+          <div class="sobre__perfil">
+            <!-- TROCAR por uma foto: <img src="img/foto.jpg" alt="Ostenil Neto" class="sobre__foto"> -->
+            <div class="sobre__iniciais" aria-hidden="true">ON</div>
+            <ul class="sobre__dados">
+              <li><strong>Perfil</strong> Desenvolvedor Full Stack</li>
+              <li><strong>E-mail</strong> <a href="mailto:ostenilneto@hotmail.com">ostenilneto@hotmail.com</a></li>
+              <li><strong>WhatsApp</strong> <a href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99950-7029</a></li>
+              <li><strong>GitHub</strong> <a href="https://github.com/ostenilneto" target="_blank" rel="noopener">github.com/ostenilneto</a></li>
+            </ul>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!--/ Projetos /-->
-  <section id="work" class="portfolio-mf sect-pt4 route">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="title-box text-center">
-            <h3 class="title-a">
-              Projetos
-            </h3>
-            <p class="subtitle-a">
-              Clique na imagem para ampliar ou em "Ver código" para abrir o projeto no GitHub.
+          <div class="sobre__texto">
+            <!-- RASCUNHO: revisar e ajustar com as suas palavras -->
+            <p>
+              Sou desenvolvedor full stack. Trabalho com sistemas desktop em Delphi integrados a bancos
+              de dados Oracle, MySQL e PostgreSQL, criando relatórios gerenciais e fiscais, painéis de
+              acompanhamento e ferramentas que automatizam tarefas do dia a dia das empresas.
             </p>
-            <div class="line-mf"></div>
+            <p>
+              Hoje estou ampliando minha atuação no desenvolvimento web com a formação Full Stack da
+              B7Web: HTML, CSS, JavaScript, PHP orientado a objetos e MVC, e Laravel. Os projetos abaixo
+              mostram essa evolução, e o código de todos eles está no meu GitHub.
+            </p>
+
+            <h3 class="sobre__subtitulo">Habilidades</h3>
+            <ul class="habilidades">
+              <li style="--nivel: 100%"><span>HTML</span><span>100%</span></li>
+              <li style="--nivel: 100%"><span>CSS</span><span>100%</span></li>
+              <li style="--nivel: 90%"><span>JavaScript</span><span>90%</span></li>
+              <li style="--nivel: 70%"><span>PHP</span><span>70%</span></li>
+              <li style="--nivel: 70%"><span>Delphi</span><span>70%</span></li>
+              <li style="--nivel: 100%"><span>SQL (Oracle, MySQL, PostgreSQL)</span><span>100%</span></li>
+            </ul>
           </div>
         </div>
       </div>
-      <div class="row">
+    </section>
 
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/devsbook.jpg" data-lightbox="projetos" data-title="Devsbook: rede social em PHP">
-              <div class="work-img">
-                <img src="img/projetos/devsbook.jpg" alt="Tela do feed do Devsbook" class="img-fluid" loading="lazy">
-              </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Devsbook</h2>
-              <div class="w-tags"><span>PHP</span><span>MySQL</span><span>MVC</span><span>AJAX</span></div>
-              <p class="w-desc">
+    <!-- ===== Projetos ===== -->
+    <section class="secao secao--cinza" id="projetos">
+      <div class="container">
+        <h2 class="secao__titulo">Projetos</h2>
+        <p class="secao__descricao">Clique na imagem para ampliar.</p>
+
+        <div class="projetos">
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Devsbook: rede social em PHP">
+              <img src="img/projetos/devsbook.jpg" alt="Tela do feed do Devsbook" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Devsbook</h3>
+              <ul class="tags"><li>PHP</li><li>MySQL</li><li>MVC</li><li>AJAX</li></ul>
+              <p class="projeto__descricao">
                 Rede social com cadastro e login, feed de posts de texto e foto, curtidas e comentários via AJAX,
                 seguidores, perfil, busca e upload com redimensionamento de imagem. Feita em duas versões:
                 orientada a objetos com DAO e em MVC com roteador próprio.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/PHP" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/delphi-relatorios.jpg" data-lightbox="projetos" data-title="Sistema de Relatórios Gerenciais em Delphi">
-              <div class="work-img">
-                <img src="img/projetos/delphi-relatorios.jpg" alt="Tela principal do sistema de relatórios em Delphi, com a barra de módulos" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/PHP" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Sistema de Relatórios</h2>
-              <div class="w-tags"><span>Delphi</span><span>FireDAC</span><span>Oracle</span><span>SQL</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Sistema de Relatórios Gerenciais em Delphi">
+              <img src="img/projetos/delphi-relatorios.jpg" alt="Tela principal do sistema de relatórios em Delphi, com a barra de módulos" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Sistema de Relatórios</h3>
+              <ul class="tags"><li>Delphi</li><li>FireDAC</li><li>Oracle</li><li>SQL</li></ul>
+              <p class="projeto__descricao">
                 Sistema desktop para uma concessionária, usado pelo departamento de TI: painel de vendas por
                 vendedor, faturamentos, atendimentos, vendas perdidas, leads, ações de CRM, estatísticas e
                 relatórios fiscais (ICMS-ST, DIFAL, PIS/COFINS). Está na versão 4.0.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/delphi_relatorios_4.0" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/delphi-placar.jpg" data-lightbox="projetos" data-title="Placar de campanha de vendas em Delphi">
-              <div class="work-img">
-                <img src="img/projetos/delphi-placar.jpg" alt="Placar de vendas por equipe em tela cheia" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <a class="link-codigo" href="https://github.com/ostenilneto/delphi_relatorios_4.0" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Placar de Vendas</h2>
-              <div class="w-tags"><span>Delphi</span><span>VCL</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Placar de campanha de vendas em Delphi">
+              <img src="img/projetos/delphi-placar.jpg" alt="Placar de vendas por equipe em tela cheia" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Placar de Vendas</h3>
+              <ul class="tags"><li>Delphi</li><li>VCL</li></ul>
+              <p class="projeto__descricao">
                 Placar em tela cheia para uma campanha de vendas da concessionária: mostra as vendas de cada
                 equipe, com botões para somar e subtrair, e o total parcial comparado ao objetivo da ação.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/delphi_automatizacao_placarvw" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/laravel-crud.jpg" data-lightbox="projetos" data-title="CRUD de posts com Laravel">
-              <div class="work-img">
-                <img src="img/projetos/laravel-crud.jpg" alt="Lista de posts do CRUD em Laravel" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <a class="link-codigo" href="https://github.com/ostenilneto/delphi_automatizacao_placarvw" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">CRUD com Laravel <span class="w-status">em andamento</span></h2>
-              <div class="w-tags"><span>Laravel 11</span><span>Eloquent</span><span>Blade</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="CRUD de posts com Laravel">
+              <img src="img/projetos/laravel-crud.jpg" alt="Lista de posts do CRUD em Laravel" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">CRUD com Laravel <span class="selo">em andamento</span></h3>
+              <ul class="tags"><li>Laravel 11</li><li>Eloquent</li><li>Blade</li></ul>
+              <p class="projeto__descricao">
                 Cadastro de posts com Laravel: rotas nomeadas, Eloquent, layouts e componentes Blade e
                 route model binding. Listagem e visualização prontas; criação, edição e exclusão em desenvolvimento.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/pizzaria.jpg" data-lightbox="projetos" data-title="Pizzaria: cardápio e carrinho em JavaScript">
-              <div class="work-img">
-                <img src="img/projetos/pizzaria.jpg" alt="Cardápio da pizzaria" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Pizzaria</h2>
-              <div class="w-tags"><span>JavaScript</span><span>DOM</span><span>CSS</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Pizzaria: cardápio e carrinho em JavaScript">
+              <img src="img/projetos/pizzaria.jpg" alt="Cardápio da pizzaria" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Pizzaria</h3>
+              <ul class="tags"><li>JavaScript</li><li>DOM</li><li>CSS</li></ul>
+              <p class="projeto__descricao">
                 Cardápio montado a partir de dados em JSON, com janela de detalhes, escolha de tamanho e
                 quantidade e carrinho com subtotal, desconto e total. Carrinho lateral próprio para celular.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/urna.jpg" data-lightbox="projetos" data-title="Urna Eletrônica em JavaScript">
-              <div class="work-img">
-                <img src="img/projetos/urna.jpg" alt="Urna eletrônica com voto digitado" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <!-- LOCAL: trocar pelo endereço publicado (ex.: demos/...) quando subir para a Hostinger -->
+                <a class="link-online" href="../JS/Compra%20de%20Pizza/index.html" target="_blank" rel="noopener">Ver online</a>
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Urna Eletrônica</h2>
-              <div class="w-tags"><span>JavaScript</span><span>DOM</span><span>CSS</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Urna Eletrônica em JavaScript">
+              <img src="img/projetos/urna.jpg" alt="Urna eletrônica com voto digitado" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Urna Eletrônica</h3>
+              <ul class="tags"><li>JavaScript</li><li>DOM</li><li>CSS</li></ul>
+              <p class="projeto__descricao">
                 Simulação da urna com duas etapas (vereador e prefeito): busca do candidato pelo número, foto
                 e partido, voto em branco, voto nulo, correção e confirmação.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/b7burger.jpg" data-lightbox="projetos" data-title="ONBurger: landing page de hamburgueria">
-              <div class="work-img">
-                <img src="img/projetos/b7burger.jpg" alt="Landing page da hamburgueria" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <!-- LOCAL: trocar pelo endereço publicado (ex.: demos/...) quando subir para a Hostinger -->
+                <a class="link-online" href="../JS/Urna%20Eletr%C3%B4nica/index.html" target="_blank" rel="noopener">Ver online</a>
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">ONBurger</h2>
-              <div class="w-tags"><span>HTML</span><span>CSS Grid</span><span>Flexbox</span><span>Figma</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="ONBurger: landing page de hamburgueria">
+              <img src="img/projetos/b7burger.jpg" alt="Landing page da hamburgueria" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">ONBurger</h3>
+              <ul class="tags"><li>HTML</li><li>CSS Grid</li><li>Flexbox</li><li>Figma</li></ul>
+              <p class="projeto__descricao">
                 Landing page de hamburgueria construída a partir de um design no Figma, com HTML semântico,
                 vitrine de produtos em CSS Grid e layout responsivo.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/html-b7burger" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="work-box">
-            <a href="img/projetos/starbucks.jpg" data-lightbox="projetos" data-title="Página promocional responsiva">
-              <div class="work-img">
-                <img src="img/projetos/starbucks.jpg" alt="Página promocional de cafeteria" class="img-fluid" loading="lazy">
+              <div class="projeto__links">
+                <!-- LOCAL: trocar pelo endereço publicado (ex.: demos/...) quando subir para a Hostinger -->
+                <a class="link-online" href="../HTML-CSS/html-b7burger/index.html" target="_blank" rel="noopener">Ver online</a>
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/html-b7burger" target="_blank" rel="noopener">Ver código</a>
               </div>
-            </a>
-            <div class="work-content">
-              <h2 class="w-title">Página Promocional</h2>
-              <div class="w-tags"><span>HTML</span><span>CSS Grid</span><span>Responsivo</span></div>
-              <p class="w-desc">
+            </div>
+          </article>
+
+          <article class="projeto">
+            <button class="projeto__imagem" data-legenda="Página promocional responsiva">
+              <img src="img/projetos/starbucks.jpg" alt="Página promocional de cafeteria" loading="lazy">
+            </button>
+            <div class="projeto__corpo">
+              <h3 class="projeto__titulo">Página Promocional</h3>
+              <ul class="tags"><li>HTML</li><li>CSS Grid</li><li>Responsivo</li></ul>
+              <p class="projeto__descricao">
                 Página promocional de cafeteria com áreas alternando texto e imagem, montada com CSS Grid e
                 Flexbox e adaptada para celular, tablet e desktop.
               </p>
-              <a class="w-link" href="https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/Starbucks" target="_blank" rel="noopener"><i class="ion-social-github"></i> Ver código</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!--/ Contato e rodapé /-->
-  <section class="paralax-mf footer-paralax bg-image sect-mt4 route" style="background-image: url(img/overlay-bg.jpg)">
-    <div class="overlay-mf"></div>
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-12">
-          <div class="contact-mf">
-            <div id="contact" class="box-shadow-full">
-              <div class="row">
-                <div class="col-md-6">
-                  <div class="title-box-2">
-                    <h5 class="title-left">
-                      Envie uma mensagem
-                    </h5>
-                  </div>
-                  <div>
-                    <!-- o envio (contactform/contactform.php) ainda vai ser feito -->
-                    <form action="" method="post" role="form" class="contactForm">
-                      <div id="sendmessage">Mensagem enviada. Obrigado pelo contato!</div>
-                      <div id="errormessage"></div>
-                      <div class="row">
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" name="name" class="form-control" id="name" placeholder="Seu nome" data-rule="minlen:3" data-msg="Digite pelo menos 3 letras" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="email" class="form-control" name="email" id="email" placeholder="Seu e-mail" data-rule="email" data-msg="Digite um e-mail válido" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <input type="text" class="form-control" name="subject" id="subject" placeholder="Assunto" data-rule="minlen:4" data-msg="Digite pelo menos 4 letras no assunto" />
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12 mb-3">
-                          <div class="form-group">
-                            <textarea class="form-control" name="message" rows="5" data-rule="required" data-msg="Escreva a sua mensagem" placeholder="Mensagem"></textarea>
-                            <div class="validation"></div>
-                          </div>
-                        </div>
-                        <div class="col-md-12">
-                          <button type="submit" class="button button-a button-big button-rouded">Enviar</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-box-2 pt-4 pt-md-0">
-                    <h5 class="title-left">
-                      Contato
-                    </h5>
-                  </div>
-                  <div class="more-info">
-                    <p class="lead">
-                      Quer conversar sobre um projeto ou uma oportunidade? Mande uma mensagem pelo formulário
-                      ou fale comigo pelos contatos abaixo.
-                    </p>
-                    <ul class="list-ico">
-                      <li><span class="ion-social-whatsapp"></span> <a href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99950-7029</a></li>
-                      <li><span class="ion-email"></span> <a href="mailto:ostenilneto@hotmail.com">ostenilneto@hotmail.com</a></li>
-                      <li><span class="ion-social-github"></span> <a href="https://github.com/ostenilneto" target="_blank" rel="noopener">github.com/ostenilneto</a></li>
-                    </ul>
-                  </div>
-                  <div class="socials">
-                    <ul>
-                      <li><a href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ico-circle"><i class="ion-social-whatsapp"></i></span></a></li>
-                      <li><a href="https://github.com/ostenilneto" target="_blank" rel="noopener" aria-label="GitHub"><span class="ico-circle"><i class="ion-social-github"></i></span></a></li>
-                      <li><a href="mailto:ostenilneto@hotmail.com" aria-label="E-mail"><span class="ico-circle"><i class="ion-email"></i></span></a></li>
-                    </ul>
-                  </div>
-                </div>
+              <div class="projeto__links">
+                <!-- LOCAL: trocar pelo endereço publicado (ex.: demos/...) quando subir para a Hostinger -->
+                <a class="link-online" href="../HTML-CSS/Starbucks/index.html" target="_blank" rel="noopener">Ver online</a>
+                <a class="link-codigo" href="https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/Starbucks" target="_blank" rel="noopener">Ver código</a>
               </div>
             </div>
-          </div>
+          </article>
+
         </div>
       </div>
-    </div>
-    <footer>
+    </section>
+
+    <!-- ===== Contato ===== -->
+    <section class="secao" id="contato">
       <div class="container">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="copyright-box">
-              <p class="copyright">&copy; 2026 <strong>Ostenil Neto</strong></p>
-              <div class="credits">
-                <!-- A licença do tema gratuito DevFolio exige manter este crédito: https://bootstrapmade.com/license/ -->
-                Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-              </div>
-            </div>
+        <h2 class="secao__titulo">Contato</h2>
+        <p class="secao__descricao">Quer conversar sobre um projeto ou uma oportunidade? Fale comigo.</p>
+
+        <div class="contato">
+          <div class="contato__canais">
+            <a class="canal" href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
+              <span class="canal__icone canal__icone--whatsapp" aria-hidden="true"></span>
+              <span><strong>WhatsApp</strong>(34) 99950-7029</span>
+            </a>
+            <a class="canal" href="mailto:ostenilneto@hotmail.com">
+              <span class="canal__icone canal__icone--email" aria-hidden="true"></span>
+              <span><strong>E-mail</strong>ostenilneto@hotmail.com</span>
+            </a>
+            <a class="canal" href="https://github.com/ostenilneto" target="_blank" rel="noopener">
+              <span class="canal__icone canal__icone--github" aria-hidden="true"></span>
+              <span><strong>GitHub</strong>github.com/ostenilneto</span>
+            </a>
           </div>
+
+          <!-- O envio vai para contato/enviar.php (ainda vai ser criado) -->
+          <form class="formulario" action="contato/enviar.php" method="post" novalidate>
+            <label>
+              Nome
+              <input type="text" name="nome" required minlength="3" autocomplete="name">
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+            <label>
+              Mensagem
+              <textarea name="mensagem" rows="5" required minlength="10"></textarea>
+            </label>
+            <!-- Campo armadilha contra robôs: fica invisível para pessoas -->
+            <label class="armadilha" aria-hidden="true">
+              Não preencha
+              <input type="text" name="site" tabindex="-1" autocomplete="off">
+            </label>
+            <button type="submit" class="botao">Enviar mensagem</button>
+            <p class="formulario__aviso" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
-    </footer>
-  </section>
+    </section>
 
-  <a href="#" class="back-to-top" aria-label="Voltar ao topo"><i class="fa fa-chevron-up"></i></a>
-  <div id="preloader"></div>
+  </main>
 
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/popper/popper.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <!-- counterup e owlcarousel não são mais usados na página, mas o js/main.js ainda chama os dois.
-       Saem na etapa de atualizar as bibliotecas. -->
-  <script src="lib/counterup/jquery.waypoints.min.js"></script>
-  <script src="lib/counterup/jquery.counterup.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-  <script src="lib/lightbox/js/lightbox.min.js"></script>
-  <script src="lib/typed/typed.min.js"></script>
-  <!-- Contact Form JavaScript File -->
-  <script src="contactform/contactform.js"></script>
+  <!-- ===== Rodapé ===== -->
+  <footer class="rodape">
+    <div class="container rodape__area">
+      <p>&copy; 2026 Ostenil Neto</p>
+      <a href="#inicio" class="rodape__topo">Voltar ao topo &uarr;</a>
+    </div>
+  </footer>
 
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
+  <!-- Anel que acompanha o mouse (só em computador; controlado pelo js/script.js) -->
+  <div class="rastro" aria-hidden="true"></div>
 
+  <!-- Botão flutuante: aparece depois de rolar a página -->
+  <a href="#inicio" class="voltar-topo" aria-label="Voltar ao topo"></a>
+
+  <!-- Janela para ampliar os prints dos projetos -->
+  <dialog class="ampliar" id="ampliar">
+    <button class="ampliar__fechar" aria-label="Fechar">&times;</button>
+    <img src="" alt="">
+    <p class="ampliar__legenda"></p>
+  </dialog>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

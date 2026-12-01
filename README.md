@@ -11,7 +11,7 @@ Os primeiros commits são de maio de 2021; em novembro de 2026 recomecei o curso
 | [JS/](JS/) | Anotações de JavaScript + 6 projetos práticos (Menu, Slide Show, Fetch, Pizzaria, Urna, Validador) | [JS/README.md](JS/README.md) |
 | [Git_GitHub/](Git_GitHub/) | Anotações de comandos Git/GitHub | [Git_GitHub/README.md](Git_GitHub/README.md) |
 | [PHP/](PHP/) | Projetos de PHP: Devsbook orientado a objetos (`php_devsbook-oo`), Devsbook em MVC (`php_devsbook_mvc`) e Laravel (`inicio`, `crud`). Vieram de repositórios separados, incorporados com histórico | [PHP/README.md](PHP/README.md) |
-| [Portifolio_site/](Portifolio_site/) | Portfólio pessoal para ostenilneto.com.br (tema DevFolio da BootstrapMade, com o conteúdo trocado pelo real: 8 projetos entre web e Delphi). Começou em fev/2024 como "ON.Tec" num repositório separado, incorporado com histórico. Abrir o `index.html` no navegador. O formulário de contato ainda não envia | [Portifolio_site/README.md](Portifolio_site/README.md) |
+| [Portifolio_site/](Portifolio_site/) | Portfólio pessoal para ostenilneto.com.br, com layout próprio em HTML, CSS e JS puros (sem frameworks) e 8 projetos entre web e Delphi. Começou em fev/2024 como "ON.Tec" sobre um tema pronto, num repositório separado incorporado com histórico; em dez/2026 foi refeito do zero. Abrir o `index.html` no navegador. O formulário de contato ainda não envia | [Portifolio_site/README.md](Portifolio_site/README.md) |
 | [Docker/](Docker/) | `Docker.txt`, ainda **vazio** (módulo não iniciado) | — |
 
 ## Onde eu parei
