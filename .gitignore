@@ -13,3 +13,8 @@ Thumbs.db
 PHP/laravel/*/vendor/
 PHP/laravel/*/.env
 PHP/laravel/*/node_modules/
+
+# Portfólio: envio do formulário (senha e dependências não vão para o Git)
+Portifolio_site/contato/config.php
+Portifolio_site/contato/vendor/
+contato-config.php

@@ -15,6 +15,7 @@ js/script.js          comportamento (JavaScript puro)
 img/favicon.png       ícone "ON" da aba (32px)
 img/apple-touch-icon.png  ícone "ON" de 180px: atalho no celular e marca no menu
 img/projetos/*.jpg    prints dos projetos (960px de largura)
+contato/              envio do formulário em PHP (veja "Envio do formulário")
 ```
 
 Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
@@ -61,16 +62,47 @@ Os prints dos projetos web foram tirados dos próprios projetos, com o Edge em m
 - **Animação ao rolar:** títulos, cartões, cards e o formulário recebem a classe `revelar` e, ao entrar na tela (`IntersectionObserver`), a classe `visivel`, que dispara uma `animation` de surgir. Cards da mesma linha entram em sequência (variável `--atraso`). As barras de habilidades enchem e o traço sob os títulos se desenha. As classes são postas pelo JS, então sem JavaScript nada fica escondido.
 - **Efeitos do mouse (só em computador):** um brilho segue o ponteiro dentro dos cards (variáveis `--cx` e `--cy`), e um anel azul acompanha o mouse com um pequeno atraso, crescendo sobre links e botões. O anel **não aparece na área inicial**, onde o efeito do mouse é a rede de partículas.
 - **Ampliar print:** usa o `<dialog>` nativo do HTML; o Esc e o clique fora fecham.
-- **Formulário:** valida com as regras do próprio HTML (`required`, `minlength`, `type=email`) e envia com `fetch` para `contato/enviar.php`. Enquanto esse arquivo não existir, mostra um aviso sugerindo o WhatsApp ou o e-mail. Há também um campo-armadilha invisível contra robôs.
+- **Formulário:** valida com as regras do próprio HTML (`required`, `minlength`, `type=email`) e envia com `fetch` para `contato/enviar.php`. Mostra a mensagem que o servidor devolver (sucesso ou o problema encontrado) e, se o servidor não responder, sugere o WhatsApp ou o e-mail. Há também um campo-armadilha invisível contra robôs.
+
+## Envio do formulário (`contato/`)
+
+```
+contato/enviar.php          recebe o formulário, valida e envia com PHPMailer; responde JSON
+contato/config.exemplo.php  modelo da configuração (sem senha)
+contato/composer.json       dependência: PHPMailer (composer.lock fixa a versão)
+contato/.htaccess           só o enviar.php pode ser acessado pelo navegador
+contato/vendor/             instalado pelo Composer (fora do Git)
+contato/config.php          configuração com a senha (fora do Git; opcional, veja abaixo)
+```
+
+**O que o `enviar.php` faz, em ordem:**
+1. Só aceita POST (senão responde 405).
+2. Recusa envios vindos de outro site, conferindo o cabeçalho `Origin` (403).
+3. Se o campo-armadilha `site` vier preenchido, é robô: responde `ok` sem enviar nada.
+4. Valida nome (3 a 100), e-mail e mensagem (10 a 5000) e responde 422 com a mensagem do problema. Tira quebras de linha do nome, para ninguém injetar cabeçalhos no e-mail.
+5. Carrega a configuração: primeiro `contato-config.php` **fora da pasta pública** (`.../domains/ostenilneto.com.br/contato-config.php`), depois `contato/config.php`.
+6. Limita os envios por IP (padrão: 3 por hora), guardando os horários num arquivo temporário com o IP em hash (429).
+7. Envia pelo SMTP. O remetente é o e-mail do domínio (evita spam), o "Responder" vai para o visitante, e o e-mail sai em HTML e em texto puro. Se falhar, o visitante recebe uma mensagem simples (502) e o detalhe técnico vai só para o log do servidor (`error_log`).
+
+**Testado localmente** (com `php -S`): POST obrigatório, robô, dados inválidos, origem de outro site, falta de configuração, falha de conexão SMTP e limite por IP, todos com a resposta e a mensagem esperadas. O formulário na página mostra a mensagem do servidor. **O envio real só pode ser testado na Hostinger**, com o e-mail criado.
+
+### Ativar na Hostinger
+
+1. **Criar o e-mail** no hPanel: *Emails* → criar `contato@ostenilneto.com.br` e anotar a senha.
+2. **Instalar o PHPMailer**: rodar `composer install --no-dev` dentro de `contato/` (o deploy automático vai fazer isso; manualmente, dá para enviar a pasta `vendor/` gerada aqui).
+3. **Configuração com a senha**: copiar `contato/config.exemplo.php` para **`.../domains/ostenilneto.com.br/contato-config.php`** (um nível acima da `public_html`, fora do alcance do navegador) e preencher `smtp_senha`. Os dados de SMTP estão no hPanel, em *Emails → Configurar dispositivos* (o padrão é `smtp.hostinger.com`, porta 465).
+4. **Testar** enviando uma mensagem pelo site.
+5. **Opcional**: no hPanel, conferir se o domínio tem SPF e DKIM ativos (*Emails → Autenticação*), para as mensagens não caírem no spam.
 
 ## Plano até publicar
 
 1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, meta tags de busca e de prévia de link.
 2. ✅ **Sem bibliotecas desatualizadas**: com o layout próprio, saíram o jQuery 3.3.1, que tinha falhas de segurança, e o Bootstrap 4.
-3. **Envio do formulário**: criar o `contato/enviar.php` com PHPMailer, enviando pelo SMTP de um e-mail do domínio na Hostinger. Ele responde JSON (`{"ok": true}` ou `{"ok": false, "erro": "..."}`) e ignora o envio se o campo-armadilha `site` vier preenchido. A senha do e-mail fica num arquivo só no servidor, fora do Git.
+3. ✅ **Envio do formulário**: `contato/enviar.php` com PHPMailer pronto e testado localmente (veja "Envio do formulário"). Falta criar o e-mail na Hostinger e a configuração com a senha.
 4. **Publicar**: GitHub Actions enviando esta pasta por FTP para a Hostinger a cada push, com os dados de FTP em *secrets* do GitHub. No hPanel, ativar o SSL.
    - O mesmo envio copia os 4 projetos estáticos para `demos/` (por exemplo `ostenilneto.com.br/demos/pizzaria/`). Os links `LOCAL:` passam a apontar para lá.
    - Na Página Promocional, o logo usa `href="/"`, que levaria para a raiz do domínio. Trocar por `href="index.html"`.
+   - O deploy roda `composer install --no-dev` em `contato/` antes de enviar, e nunca envia `config.php` nem senhas. A configuração com a senha fica só no servidor, fora da `public_html`.
 5. **Depois**: Devsbook e CRUD do Laravel rodando na Hostinger (PHP + MySQL), com o botão "Ver online".
 
 ## Pendências de conteúdo (decisão do dono)

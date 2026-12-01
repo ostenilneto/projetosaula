@@ -1,0 +1,22 @@
+# Pasta do envio do formulário: só o enviar.php pode ser acessado pelo navegador.
+# Bloqueia o config.php (senha), o composer.json, o vendor/ e qualquer outro arquivo.
+
+# Apache 2.4 (formato novo)
+<IfModule mod_authz_core.c>
+    Require all denied
+    <Files "enviar.php">
+        Require all granted
+    </Files>
+</IfModule>
+
+# Servidores que só entendem o formato antigo
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+    <Files "enviar.php">
+        Allow from all
+    </Files>
+</IfModule>
+
+# Sem listagem de arquivos da pasta
+Options -Indexes

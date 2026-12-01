@@ -332,19 +332,24 @@ formulario.addEventListener('submit', async (e) => {
     botao.disabled = true;
     mostrarAviso('Enviando...', '');
 
+    const erroGenerico = 'Não foi possível enviar agora. Fale comigo pelo WhatsApp ou pelo e-mail ao lado.';
     try {
+        // contato/enviar.php sempre responde JSON: {ok: true} ou {ok: false, erro: "..."}
         const resposta = await fetch(formulario.action, {
             method: 'POST',
             body: new FormData(formulario)
         });
         const json = await resposta.json();
-        if (!resposta.ok || !json.ok) throw new Error(json.erro || 'falha no envio');
 
-        formulario.reset();
-        mostrarAviso('Mensagem enviada! Obrigado pelo contato, respondo em breve.', 'sucesso');
+        if (resposta.ok && json.ok) {
+            formulario.reset();
+            mostrarAviso('Mensagem enviada! Obrigado pelo contato, respondo em breve.', 'sucesso');
+        } else {
+            mostrarAviso(json.erro || erroGenerico, 'erro'); // mensagem que veio do servidor
+        }
     } catch (erro) {
-        // enquanto o envio (contato/enviar.php) não existir, cai aqui
-        mostrarAviso('Não foi possível enviar agora. Fale comigo pelo WhatsApp ou pelo e-mail ao lado.', 'erro');
+        // servidor fora do ar, sem PHP (ex.: página aberta direto do arquivo) ou resposta que não é JSON
+        mostrarAviso(erroGenerico, 'erro');
     } finally {
         botao.disabled = false;
     }
