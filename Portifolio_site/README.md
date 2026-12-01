@@ -1,77 +1,75 @@
-# Portfólio "ON.Tec"
+# Portfólio — ostenilneto.com.br
 
-Site de portfólio pessoal, de uma página só, feito em **fevereiro de 2024** sobre o tema gratuito **DevFolio**, da [BootstrapMade](https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/). Veio do repositório separado `ostenilneto/Portifolio_site`, já excluído do GitHub, e foi incorporado aqui com o histórico via `git subtree`.
+Portfólio pessoal de **Ostenil Neto**, que vai ser publicado em **ostenilneto.com.br** (hospedagem Hostinger). É uma página única, feita sobre o tema gratuito **DevFolio**, da [BootstrapMade](https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/), com o conteúdo trocado pelo real.
+
+Origem: começou em fevereiro de 2024 como "ON.Tec", no repositório separado `ostenilneto/Portifolio_site`, já excluído do GitHub. Foi incorporado aqui com o histórico via `git subtree`. Em dezembro de 2026, a marca ON.Tec saiu e o site virou portfólio pessoal.
 
 **Como abrir:** basta abrir o [index.html](index.html) no navegador. É todo estático, sem build. Com a extensão Live Server do VS Code, funciona igual.
 
 ## Estrutura
 
 ```
-index.html          página única com todas as seções (navegação por âncoras #home, #about...)
-blog-single.html    página de post do blog (ainda 100% conteúdo de exemplo do tema)
-css/style.css       estilo do tema (cor principal azul)
-css/style-*.css     o mesmo tema em outras cores (green, orange, purple, red, sky-blue); nenhuma está em uso
+index.html          página única: Início, Sobre, Projetos e Contato (navegação por âncoras)
+css/style.css       estilo do tema DevFolio (não mexer: ajustes vão no custom.css)
+css/custom.css      ajustes próprios: cards de projetos, tags, avatar com iniciais
+css/style-*.css     o tema em outras cores (green, orange, purple, red, sky-blue); nenhuma em uso
 js/main.js          comportamento da página (jQuery)
 contactform/        validação e envio do formulário de contato
 lib/                bibliotecas de terceiros (Bootstrap, jQuery, ícones, plugins)
-img/                imagens do tema (fundos, fotos de exemplo, favicon)
+img/                fundo do topo e do contato, favicon
+img/projetos/       prints dos projetos (JPG 960px, gerados com o Edge em modo headless)
 ```
 
-## O que já foi personalizado
+## Seções
 
-| Parte | Conteúdo |
+| Seção | Conteúdo |
 |---|---|
-| Título da aba e marca do menu | **ON.Tec** |
-| Menu | Traduzido: Início, Sobre, Serviços, Projetos, Blog, Contato |
-| Topo (hero) | Nome "ON.Tec" e frases digitadas automaticamente (Typed.js): *Desenvolvimento de Sites e Sistemas \| WEB e Mobile*, *Terceirização TI*, *Gestão \| Instalação \| Atualização de Servidores*, *Consultoria em TI*. A imagem de fundo é a `intro-bg2.jpg` |
-| Sobre: dados | Nome, perfil ("full stack developer"), e-mail e telefone de contato |
-| Sobre: habilidades | Barras de progresso: HTML 100%, CSS3 100%, JavaScript 90%, PHP 70%, Delphi 70%, Banco de dados SQL (Oracle/MySQL/PostgreSQL) 100% |
+| Topo | Nome e frases digitadas automaticamente (Typed.js): *Desenvolvedor Full Stack*, *PHP e Laravel*, *JavaScript*, *Delphi e SQL*. O Typed.js separa as frases por **vírgula**. Botão "Ver projetos" |
+| Sobre | Avatar com as iniciais (até ter uma foto), nome, perfil, e-mail, GitHub, barras de habilidades e o texto "Sobre mim" (**rascunho, revisar**) |
+| Projetos | 8 cards com print (amplia no clique, via Lightbox), tecnologias, descrição e link "Ver código" para o GitHub |
+| Contato | Formulário (**ainda não envia**, veja abaixo), WhatsApp, e-mail e GitHub |
+| Rodapé | © Ostenil Neto e o crédito "Designed by BootstrapMade", que a [licença](https://bootstrapmade.com/license/) do tema gratuito exige manter |
 
-## O que ainda é conteúdo de exemplo do tema
+### Projetos em destaque
 
-- **Foto do "Sobre":** é a `img/testimonial-2.jpg`, uma foto de exemplo do tema.
-- **Texto "Sobre mim":** ainda está em *lorem ipsum*.
-- **Serviços:** os 6 cards (Web Design, Web Development, Photography...), em inglês e com descrição em *lorem ipsum*. Vale trocar pelos serviços do topo (sites e sistemas, terceirização, servidores, consultoria).
-- **Contadores:** 450 trabalhos, 15 anos de experiência, 550 clientes, 36 prêmios. São números de exemplo.
-- **Projetos:** 6 itens fictícios de 2017/2018 com imagens `work-*.jpg` (o lightbox amplia ao clicar).
-- **Depoimentos:** "Xavi Alonso" e "Marta Socrate", fictícios.
-- **Blog:** 3 cards de "Morgan Freeman" e a página `blog-single.html` inteira.
-- **Contato:** endereço de Boston, telefone (617) e `contact@example.com`; os ícones de redes sociais estão sem link.
-- **Rodapé:** créditos e propaganda da versão paga da BootstrapMade. Os créditos ("Designed by BootstrapMade") devem ficar, porque a [licença](https://bootstrapmade.com/license/) do tema gratuito exige.
+| Projeto | Tecnologias | Código |
+|---|---|---|
+| Devsbook (rede social, versões OO e MVC) | PHP, MySQL, MVC, AJAX | [projetosaula/PHP](https://github.com/ostenilneto/projetosaula/tree/master/PHP) |
+| Sistema de Relatórios (concessionária) | Delphi, FireDAC, Oracle | [delphi_relatorios_4.0](https://github.com/ostenilneto/delphi_relatorios_4.0) |
+| Placar de Vendas (campanha) | Delphi, VCL | [delphi_automatizacao_placarvw](https://github.com/ostenilneto/delphi_automatizacao_placarvw) |
+| CRUD com Laravel (em andamento) | Laravel 11, Eloquent, Blade | [projetosaula/PHP/laravel/crud](https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud) |
+| Pizzaria | JavaScript, DOM | [projetosaula/JS/Compra de Pizza](https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza) |
+| Urna Eletrônica | JavaScript, DOM | [projetosaula/JS/Urna Eletrônica](https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica) |
+| ONBurger | HTML, CSS Grid, Figma | [projetosaula/HTML-CSS/html-b7burger](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/html-b7burger) |
+| Página Promocional (Starbucks) | HTML, CSS Grid | [projetosaula/HTML-CSS/Starbucks](https://github.com/ostenilneto/projetosaula/tree/master/HTML-CSS/Starbucks) |
 
-## Bibliotecas usadas (pasta `lib/`)
+Os prints dos projetos web foram tirados dos próprios projetos. O da Urna foi tirado com um voto digitado, e o do Devsbook a partir do layout estático da pasta `_MODELO`, porque ele precisa de MySQL para rodar. Os dois de Delphi são as imagens de *Social Preview* dos repositórios.
+
+## Bibliotecas (pasta `lib/`)
 
 | Biblioteca | Para quê |
 |---|---|
-| Bootstrap 4.1.3 + Popper | Grid, componentes, menu responsivo (colapso) e *scrollspy* |
-| jQuery 3.3.1 + jQuery Migrate | Base de todo o `main.js` |
+| Bootstrap 4.1.3 + Popper | Grid, menu responsivo e *scrollspy* |
+| jQuery 3.3.1 + jQuery Migrate | Base do `main.js` |
 | Font Awesome e Ionicons | Ícones |
-| Animate.css | Animações em CSS |
-| Typed.js | Efeito de digitação das frases no topo |
-| Owl Carousel 2.3.4 | Carrossel automático dos depoimentos |
-| Lightbox | Ampliar as imagens dos projetos |
-| Counter-Up + Waypoints | Números dos contadores sobem quando a seção aparece na tela |
-| Easing | Curvas de animação do scroll suave (`easeInOutExpo`) |
+| Typed.js | Frases digitadas no topo |
+| Lightbox | Ampliar os prints dos projetos |
+| Easing | Rolagem suave |
+| Counter-Up, Waypoints, Owl Carousel | Não são mais usados na página, mas o `main.js` ainda chama os três. Saem na etapa de atualizar as bibliotecas |
 
-## O que o `js/main.js` faz
+## Plano até publicar
 
-- **Menu:** fica transparente no topo e ganha fundo ao rolar mais de 50px (troca `navbar-trans` por `navbar-reduce`).
-- **Scroll suave:** os links com a classe `js-scroll` rolam até a seção, descontando a altura do menu. No celular, o menu fecha após o clique.
-- **Scrollspy:** marca no menu a seção que está visível.
-- **Botão "voltar ao topo":** aparece depois de 100px de rolagem.
-- **Typed.js:** lê o texto de `.text-slider-items` e separa as frases por **vírgula**.
-- **Contadores** (Counter-Up) e **carrossel de depoimentos** (Owl, troca a cada 4s e pausa com o mouse em cima).
+1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, `lang="pt-BR"`, meta tags de busca e de prévia de link. Também saíram a ON.Tec, os serviços, os contadores, os depoimentos e o blog do tema, e as imagens sem uso.
+2. **Atualizar as bibliotecas**: o jQuery 3.3.1 tem falhas de segurança conhecidas (corrigidas a partir da 3.5) e o Bootstrap 4 não recebe atualizações desde 2023.
+3. **Formulário de contato em PHP**: criar o `contactform/contactform.php` com PHPMailer, enviando pelo SMTP de um e-mail do domínio na Hostinger. A senha fica num arquivo só no servidor, fora do Git.
+4. **Publicar**: GitHub Actions enviando só esta pasta por FTP para a Hostinger a cada push, com os dados de FTP em *secrets* do GitHub. No hPanel, ativar o SSL.
 
-## Pontos de atenção
+## Pendências de conteúdo (decisão do dono)
 
-| Onde | Situação |
-|---|---|
-| Formulário de contato | **Não envia.** O `contactform.js` valida os campos e manda por AJAX para `contactform/contactform.php`, que não existe: o PHP de envio só vem na versão paga do tema. Para funcionar, é preciso escrever esse PHP (dá para fazer com o que foi visto no módulo de PHP) ou usar um serviço como Formspree |
-| Frases do topo | O Typed.js separa as frases por vírgula; o `\|` aparece **literalmente** na tela ("Sistemas\|WEB e Mobile"). Se a intenção era separar, trocar por vírgula; se era só um divisor visual, está ok |
-| Nome no "Sobre" | Está escrito "**OS**tenil Neto" (S maiúsculo) |
-| Rótulos do "Sobre" | "Profile" e "Skill" ainda em inglês, enquanto o menu já está em português |
-| Barras de PHP e Delphi | `aria-valuemax="70"` em vez de `100`. Não muda o visual (a largura vem do `style`), mas leitores de tela entendem 70 de 70 como 100% |
-| `lang="en"` | A página já é majoritariamente em português; o certo seria `lang="pt-BR"` |
-| `blog-single.html` | O título da aba ainda é "DevFolio Bootstrap Template" |
-| `img/intro-bg - Copy.jpg` | Cópia de imagem que sobrou e não é usada |
-| Dados pessoais | O e-mail e o telefone ficam visíveis no HTML, e o repositório é público. Isso é normal num portfólio, mas vale a decisão consciente |
+- **Foto**: trocar o avatar "ON" por uma foto (o comentário no `index.html` mostra onde).
+- **"Sobre mim"**: o texto é um rascunho, revisar com suas palavras.
+- **LinkedIn**: adicionar o link, se houver.
+- **WhatsApp**: (34) 99950-7029, no "Sobre" e no "Contato". O link (wa.me) abre a conversa com uma mensagem pronta.
+- **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
+- **Print do CRUD do Laravel**: a lista mostra posts de teste repetidos. Refazer o print quando o CRUD tiver o formulário de criação.
+- **OSTEN ERP e Controle Despesa**: projetos a incluir quando houver acesso ou descrição.
