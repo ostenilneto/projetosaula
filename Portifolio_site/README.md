@@ -25,9 +25,9 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Seção | Conteúdo |
 |---|---|
 | Cabeçalho | Ícone "ON" + nome, o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
-| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página ||`) e os botões "Ver projetos" e "Fale comigo". O fundo é só CSS: degradês e uma malha quadriculada |
+| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página |
 | Sobre | Cartão com as iniciais (até ter uma foto), perfil, e-mail, WhatsApp e GitHub; texto "Sobre mim" (**rascunho, revisar**) e barras de habilidades |
-| Projetos | 8 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
+| Projetos | 10 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
 | Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |
 | Rodapé | © 2026 Ostenil Neto e "Voltar ao topo" |
 | Botão flutuante | Seta "voltar ao topo" no canto inferior direito; aparece depois de rolar 600px |
@@ -39,6 +39,8 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Devsbook (rede social, versões OO e MVC) | PHP, MySQL, MVC, AJAX | depois (precisa de PHP e MySQL) | [projetosaula/PHP](https://github.com/ostenilneto/projetosaula/tree/master/PHP) |
 | Sistema de Relatórios (concessionária) | Delphi, FireDAC, Oracle | não (desktop) | [delphi_relatorios_4.0](https://github.com/ostenilneto/delphi_relatorios_4.0) |
 | Placar de Vendas (campanha) | Delphi, VCL | não (desktop) | [delphi_automatizacao_placarvw](https://github.com/ostenilneto/delphi_automatizacao_placarvw) |
+| OSTEN ERP | Delphi, DataSnap (REST), Firebird | não (desktop) | [OSTEN-ERP](https://github.com/ostenilneto/OSTEN-ERP) |
+| Controle de Despesa | Delphi, FireDAC, Firebird | não (desktop) | [controle-despesa](https://github.com/ostenilneto/controle-despesa) |
 | CRUD com Laravel (em andamento) | Laravel 11, Eloquent, Blade | depois | [projetosaula/PHP/laravel/crud](https://github.com/ostenilneto/projetosaula/tree/master/PHP/laravel/crud) |
 | Pizzaria | JavaScript, DOM | sim | [projetosaula/JS/Compra de Pizza](https://github.com/ostenilneto/projetosaula/tree/master/JS/Compra%20de%20Pizza) |
 | Urna Eletrônica | JavaScript, DOM | sim | [projetosaula/JS/Urna Eletrônica](https://github.com/ostenilneto/projetosaula/tree/master/JS/Urna%20Eletr%C3%B4nica) |
@@ -112,5 +114,5 @@ contato/config.php          configuração com a senha (fora do Git; opcional, v
 - **LinkedIn**: adicionar, se houver.
 - **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
 - **Print do CRUD do Laravel**: refazer quando o CRUD tiver o formulário de criação (hoje mostra posts de teste repetidos).
-- **OSTEN ERP e Controle Despesa**: incluir quando houver acesso ou descrição.
+- **OSTEN ERP e Controle de Despesa**: cards incluídos e repositórios públicos. O print do Controle de Despesa é um recorte do painel (`docs/img/painel.png`, dados fictícios), que hoje está só no branch `claude/project-thread-1pv9ak`; o README do `main` dele ainda mostra a prévia dos ícones até o PR ser mesclado.
 - **Outra versão do portfólio** (em outro notebook): comparar e aproveitar o que fizer sentido.
