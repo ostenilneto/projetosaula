@@ -172,7 +172,10 @@ a:hover { color: var(--azul-escuro); }
   text-decoration: none;
 }
 .marca:hover { color: var(--branco); }
-.marca__icone { width: 34px; height: 34px; border-radius: 8px; }
+/* logo "N" (branco com fundo transparente): fica preto no topo claro, depois de rolar */
+.marca__icone { width: 34px; height: 34px; flex: none; transition: filter .3s; }
+.topo--rolado .marca__icone { filter: brightness(0) opacity(.85); }
+:root[data-tema="escuro"] .topo--rolado .marca__icone { filter: none; }
 .topo--rolado .marca { color: var(--texto); }
 
 .menu { display: flex; gap: 32px; }
@@ -418,21 +421,14 @@ a:hover { color: var(--azul-escuro); }
   box-shadow: var(--sombra);
   padding: 28px;
 }
-.sobre__iniciais, .sobre__foto {
+.sobre__foto {
+  display: block;
+  height: auto;
   width: 100%;
   aspect-ratio: 1;
   border-radius: var(--raio);
   margin-bottom: 22px;
   object-fit: cover;
-}
-.sobre__iniciais {
-  display: grid;
-  place-items: center;
-  font-size: 5.5rem;
-  font-weight: 800;
-  letter-spacing: -2px;
-  color: var(--branco);
-  background: linear-gradient(135deg, #1a8cff 0%, var(--azul) 45%, var(--azul-escuro) 100%);
 }
 .sobre__dados { list-style: none; margin: 0; padding: 0; }
 .sobre__dados li { padding: 9px 0; border-top: 1px solid var(--borda); font-size: .95rem; overflow-wrap: anywhere; }

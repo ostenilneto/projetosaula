@@ -12,8 +12,10 @@ Portfólio pessoal de **Ostenil Neto**, que vai ser publicado em **ostenilneto.c
 index.html            a página: Início, Sobre, Projetos e Contato
 css/estilo.css        todo o visual (variáveis CSS, Flexbox, Grid, responsivo)
 js/script.js          comportamento (JavaScript puro)
-img/favicon.png       ícone "ON" da aba (32px)
-img/apple-touch-icon.png  ícone "ON" de 180px: atalho no celular e marca no menu
+img/favicon.png       ícone da aba (32px): logo "N" sobre o quadrado azul
+img/apple-touch-icon.png  o mesmo ícone em 180px (atalho no celular)
+img/logo.png          logo "N" branco com fundo transparente (marca no menu)
+img/foto.jpg          foto do "Sobre" (640px)
 img/projetos/*.jpg    prints dos projetos (960px de largura)
 contato/              envio do formulário em PHP (veja "Envio do formulário")
 ```
@@ -24,9 +26,9 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 
 | Seção | Conteúdo |
 |---|---|
-| Cabeçalho | Ícone "ON" + nome, o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
+| Cabeçalho | Logo "N" + nome (o logo fica escuro no topo claro, via `filter`), o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
 | Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página |
-| Sobre | Cartão com as iniciais (até ter uma foto), perfil, e-mail, WhatsApp e GitHub; texto "Sobre mim" (**rascunho, revisar**) e barras de habilidades |
+| Sobre | Cartão com foto, perfil, local, e-mail, WhatsApp e GitHub; texto "Sobre mim" (baseado na versão antiga, **revisar**) e barras de habilidades |
 | Projetos | 10 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
 | Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |
 | Rodapé | © 2026 Ostenil Neto e "Voltar ao topo" |
@@ -109,10 +111,9 @@ contato/config.php          configuração com a senha (fora do Git; opcional, v
 
 ## Pendências de conteúdo (decisão do dono)
 
-- **Foto**: trocar o cartão "ON" por uma foto. O comentário no `index.html` mostra onde e a classe `sobre__foto` já está pronta.
-- **"Sobre mim"**: o texto é um rascunho, revisar com suas palavras.
+- **"Sobre mim"**: o texto foi refeito a partir da versão antiga do site; revisar com suas palavras e conferir os percentuais das habilidades.
 - **LinkedIn**: adicionar, se houver.
 - **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
 - **Print do CRUD do Laravel**: refazer quando o CRUD tiver o formulário de criação (hoje mostra posts de teste repetidos).
 - **OSTEN ERP e Controle de Despesa**: os dois repositórios são privados (no Controle de Despesa, os scripts de carga têm dados financeiros reais, também no histórico), então os cards mostram "Código privado" no lugar do "Ver código". Para voltar a ter o link: limpar o histórico, deixar o repositório público e trocar o `span.projeto__privado` pelo link "Ver código".
-- **Outra versão do portfólio** (em outro notebook): comparar e aproveitar o que fizer sentido.
+- **Versão antiga (DevFolio, em `E:\Template1`)**: já comparada. Vieram a foto, o logo "N", a base do texto "Sobre", o Firebird nas habilidades e os dados estruturados (JSON-LD `Person`) e a Twitter Card. Ficaram de fora Serviços e contadores (mudariam o site para vitrine de freelance), Blog e Depoimentos (lorem ipsum), a fonte Vicasso e o `contactform.php` com `mail()`.
