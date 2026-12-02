@@ -755,6 +755,142 @@ a:hover { color: var(--azul-escuro); }
   transition: opacity .35s ease;
 }
 .simbionte--sumindo { opacity: 0; }
+/* Cards de projeto inclinando em 3D (o JS põe o transform e a classe .inclinado) */
+.projeto.inclinado { transition: transform .08s linear, box-shadow .25s; will-change: transform; }
+.projeto.inclinado::after {      /* além do brilho azul, um reflexo branco que acompanha o mouse */
+  background:
+    radial-gradient(180px circle at var(--cx, 50%) var(--cy, 50%), rgba(255, 255, 255, .22), transparent 60%),
+    radial-gradient(260px circle at var(--cx, 50%) var(--cy, 50%), rgba(0, 120, 255, .10), transparent 65%);
+}
+.projeto:not(.inclinado) { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+
+/* ---------- Números do "Sobre" ---------- */
+.numeros {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.numeros li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 10px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+.numeros strong {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;   /* os dígitos têm a mesma largura: o número não "pula" ao contar */
+  background: linear-gradient(135deg, var(--azul), #00c2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.numeros span { margin-top: 4px; font-size: .85rem; color: var(--texto-suave); }
+
+/* ---------- Botão "Enviar" do formulário: derrete em gosma Venom ao enviar ---------- */
+.formulario .botao { position: relative; transition: background .25s, border-color .25s, color .2s, transform .2s, border-radius .3s; }
+.botao.venom-derretendo,
+.botao.venom-ok,
+.botao.venom-erro {
+  color: transparent;                    /* o texto fica no HTML (leitores de tela), mas some da vista */
+  border-color: #0a0a0d;
+  background:
+    radial-gradient(ellipse 40% 30% at 30% 25%, rgba(255, 255, 255, .45), transparent 70%),
+    radial-gradient(circle at 50% 70%, #1c1d22, #050507 75%);
+}
+/* Passar o mouse no "Enviar": a gosma sobe pela base e uma gota fica pendurada embaixo */
+.formulario .botao { isolation: isolate; }   /* a gosma (z-index -1) fica entre o fundo e o texto */
+.formulario .botao:not(.venom-derretendo):not(.venom-ok):not(.venom-erro)::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 0;
+  z-index: -1;
+  border-radius: 0 0 999px 999px;
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, #1c1d22, #050507);
+  /* borda de cima com bolhas de dois tamanhos: parece líquido subindo */
+  --bolhas:
+    radial-gradient(circle at 50% 7px, #000 6.5px, transparent 7px) 0 0 / 22px 14px repeat-x,
+    radial-gradient(circle at 50% 9px, #000 8.5px, transparent 9px) 7px 2px / 37px 18px repeat-x,
+    linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat;
+  -webkit-mask: var(--bolhas);
+  mask: var(--bolhas);
+  transition: height .45s cubic-bezier(.3, 1.4, .5, 1);
+}
+.formulario .botao:hover:not(:disabled):not(.venom-derretendo):not(.venom-ok):not(.venom-erro)::before { height: 55%; }
+.formulario .botao:hover:not(:disabled):not(.venom-derretendo):not(.venom-ok):not(.venom-erro)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 62%;
+  width: 10px;
+  margin-top: -3px;
+  background: #050507;
+  border-radius: 40% 40% 50% 50% / 30% 30% 70% 70%;
+  transform-origin: top center;
+  animation: gota-pendura 1.8s cubic-bezier(.4, 0, .6, 1) .2s infinite;
+}
+@keyframes gota-pendura {        /* estica devagar, quase cai e volta para o botão */
+  0%   { height: 0; }
+  55%  { height: 16px; transform: scaleX(.85); }
+  70%  { height: 20px; transform: scaleX(.7); }
+  85%  { height: 6px;  transform: scaleX(1.1); }
+  100% { height: 0; }
+}
+
+.botao.venom-derretendo { animation: gosma-respira .9s ease-in-out infinite; cursor: progress; }
+.botao.venom-derretendo::before,
+.botao.venom-derretendo::after {         /* duas gotas pingando da base */
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 9px; height: 12px;
+  margin-top: -6px;
+  background: #050507;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: gosma-pinga 1.1s cubic-bezier(.5, 0, .9, .4) infinite;
+}
+.botao.venom-derretendo::before { left: 32%; }
+.botao.venom-derretendo::after  { left: 62%; animation-delay: .55s; width: 7px; height: 10px; }
+@keyframes gosma-respira {               /* a massa "respira" como algo vivo */
+  0%, 100% { transform: scale(1, 1); border-radius: 999px; }
+  30%      { transform: scale(1.04, .92); border-radius: 46% 54% 40% 60% / 70% 60% 40% 30%; }
+  65%      { transform: scale(.97, 1.06); border-radius: 60% 40% 55% 45% / 40% 70% 30% 60%; }
+}
+@keyframes gosma-pinga {                 /* a gota estica, se solta e cai sumindo */
+  0%   { transform: translateY(0) scaleY(.4); opacity: 1; }
+  40%  { transform: translateY(4px) scaleY(1.5); opacity: 1; }
+  100% { transform: translateY(34px) scaleY(1); opacity: 0; }
+}
+.botao.venom-ok::after {                 /* sucesso: ✓ branco no meio da gosma */
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.3rem;
+  animation: gosma-ok .45s cubic-bezier(.3, 1.6, .5, 1);
+}
+.botao.venom-ok { box-shadow: 0 0 0 3px rgba(40, 200, 120, .45); }
+@keyframes gosma-ok { from { transform: scale(0); } to { transform: scale(1); } }
+.botao.venom-erro { color: #fff; animation: gosma-treme .5s; box-shadow: 0 0 0 3px rgba(230, 60, 60, .45); } /* no erro o texto volta: dá para tentar de novo */
+@keyframes gosma-treme {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-8px) scale(1.03, .95); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+:root[data-tema="escuro"] .botao.venom-derretendo { box-shadow: 0 0 0 1px rgba(120, 170, 255, .35), 0 0 18px rgba(60, 130, 255, .4); }
+
 /* Quem prefere menos movimento (configuração do sistema) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

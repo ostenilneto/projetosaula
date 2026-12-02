@@ -403,6 +403,29 @@ if (!poucoMovimento) {
     revelar.forEach((el) => observadorRevelar.observe(el));
 }
 
+// ---------- Números do "Sobre" que contam do zero ----------
+// O HTML já traz o valor final (sem JavaScript, ele aparece direto). "projetos" é contado nos cards.
+cs('[data-contar]').forEach((numero) => {
+    const valor = numero.dataset.contar === 'projetos' ? cs('.projeto').length : Number(numero.dataset.contar);
+    const sufixo = numero.dataset.sufixo || '';
+    numero.textContent = valor + sufixo;
+    if (poucoMovimento) return;
+
+    numero.textContent = '0' + sufixo;
+    new IntersectionObserver(([entrada], obs) => {
+        if (!entrada.isIntersecting) return;
+        obs.disconnect(); // conta só na primeira vez
+        const inicio = performance.now();
+        const DURACAO = 1600;
+        (function contar(agora) {
+            const t = Math.min(1, (agora - inicio) / DURACAO);
+            const facil = 1 - Math.pow(1 - t, 3); // começa rápido e desacelera no fim
+            numero.textContent = Math.round(valor * facil) + sufixo;
+            if (t < 1) requestAnimationFrame(contar);
+        })(inicio);
+    }, { threshold: .6 }).observe(numero);
+});
+
 // ---------- Efeitos do mouse (só em computador) ----------
 const temMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -414,6 +437,22 @@ if (temMouse && !poucoMovimento) {
             const area = card.getBoundingClientRect();
             card.style.setProperty('--cx', (e.clientX - area.left) + 'px');
             card.style.setProperty('--cy', (e.clientY - area.top) + 'px');
+        });
+    });
+
+    // cards de projeto inclinam em 3D na direção do mouse
+    cs('.projeto').forEach((card) => {
+        const INCLINACAO = 7; // graus, no máximo
+        card.addEventListener('pointermove', (e) => {
+            const area = card.getBoundingClientRect();
+            const x = (e.clientX - area.left) / area.width - 0.5;  // -0.5 (esquerda) .. 0.5 (direita)
+            const y = (e.clientY - area.top) / area.height - 0.5;  // -0.5 (topo) .. 0.5 (base)
+            card.classList.add('inclinado');
+            card.style.transform = `perspective(900px) rotateX(${(-y * INCLINACAO * 2).toFixed(2)}deg) rotateY(${(x * INCLINACAO * 2).toFixed(2)}deg) translateY(-6px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+            card.classList.remove('inclinado');
+            card.style.transform = ''; // volta suave pela transição do CSS
         });
     });
 
@@ -731,7 +770,12 @@ formulario.addEventListener('submit', async (e) => {
 
     const botao = formulario.querySelector('button[type=submit]');
     botao.disabled = true;
+    botao.classList.remove('venom-ok', 'venom-erro');
+    botao.classList.add('venom-derretendo'); // o botão derrete numa gosma enquanto envia
+    botao.setAttribute('aria-busy', 'true');
+    const comecou = performance.now();
     mostrarAviso('Enviando...', '');
+    let deuCerto = false;
 
     const erroGenerico = 'Não foi possível enviar agora. Fale comigo pelo WhatsApp ou pelo e-mail ao lado.';
     try {
@@ -743,6 +787,7 @@ formulario.addEventListener('submit', async (e) => {
         const json = await resposta.json();
 
         if (resposta.ok && json.ok) {
+            deuCerto = true;
             formulario.reset();
             mostrarAviso('Mensagem enviada! Obrigado pelo contato, respondo em breve.', 'sucesso');
         } else {
@@ -752,6 +797,12 @@ formulario.addEventListener('submit', async (e) => {
         // servidor fora do ar, sem PHP (ex.: página aberta direto do arquivo) ou resposta que não é JSON
         mostrarAviso(erroGenerico, 'erro');
     } finally {
+        // a gosma fica pelo menos 1,4s na tela, mesmo que o servidor responda antes
+        await new Promise((pronto) => setTimeout(pronto, Math.max(0, 1400 - (performance.now() - comecou))));
+        botao.classList.remove('venom-derretendo');
+        botao.classList.add(deuCerto ? 'venom-ok' : 'venom-erro'); // ✓ de sucesso ou tremida de erro
+        botao.removeAttribute('aria-busy');
+        setTimeout(() => botao.classList.remove('venom-ok', 'venom-erro'), 2200);
         botao.disabled = false;
     }
 });
