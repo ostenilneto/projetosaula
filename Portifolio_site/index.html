@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ostenil Neto | Desenvolvedor Full Stack</title>
-  <meta name="description" content="Portfólio de Ostenil Neto, desenvolvedor full stack: PHP, Laravel, JavaScript, Delphi e bancos de dados SQL.">
+  <title>Ostenil Neto | Desenvolvedor Full Stack e Sistemas ERP</title>
+  <meta name="description" content="Portfólio de Ostenil Neto, desenvolvedor com mais de 20 anos em sistemas ERP: Delphi, Firebird, Oracle, PHP, Laravel e JavaScript.">
 
   <!-- Prévia do link ao compartilhar (WhatsApp, LinkedIn, Facebook...) -->
   <meta property="og:type" content="website">
@@ -13,6 +13,35 @@
   <meta property="og:title" content="Ostenil Neto | Desenvolvedor Full Stack">
   <meta property="og:description" content="PHP, Laravel, JavaScript, Delphi e SQL. Conheça meus projetos.">
   <meta property="og:image" content="https://ostenilneto.com.br/img/projetos/devsbook.jpg">
+
+  <!-- Prévia no X/Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ostenil Neto | Desenvolvedor Full Stack">
+  <meta name="twitter:description" content="PHP, Laravel, JavaScript, Delphi e SQL. Conheça meus projetos.">
+  <meta name="twitter:image" content="https://ostenilneto.com.br/img/projetos/devsbook.jpg">
+
+  <!-- Dados estruturados (schema.org): ajudam o Google a entender quem é a pessoa da página -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ostenil Neto",
+    "jobTitle": "Desenvolvedor Full Stack",
+    "description": "Desenvolvedor com mais de 20 anos em sistemas ERP e de gestão: Delphi, Firebird, Oracle, PHP, Laravel e JavaScript.",
+    "url": "https://ostenilneto.com.br/",
+    "image": "https://ostenilneto.com.br/img/foto.jpg",
+    "email": "mailto:ostenilneto@hotmail.com",
+    "telephone": "+55-34-99950-7029",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Igarapava",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": ["Delphi", "Firebird", "Oracle", "PostgreSQL", "PHP", "Laravel", "JavaScript", "Sistemas ERP", "APIs REST"],
+    "sameAs": ["https://github.com/ostenilneto"]
+  }
+  </script>
 
   <link rel="icon" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -37,7 +66,7 @@
   <header class="topo" id="topo">
     <div class="container topo__area">
       <a class="marca" href="#inicio">
-        <img src="img/apple-touch-icon.png" alt="" class="marca__icone">
+        <img src="img/logo.png" alt="" class="marca__icone" width="34" height="34">
         <span>Ostenil Neto</span>
       </a>
 
@@ -75,7 +104,7 @@
         <!-- As frases ficam no data-frases, separadas por | -->
         <p class="hero__cargo">
           <span class="prompt" aria-hidden="true">&gt;_</span>
-          <span class="digitando" data-frases="Desenvolvedor Full Stack|PHP e Laravel|JavaScript|Delphi e SQL">Desenvolvedor Full Stack</span><span class="cursor" aria-hidden="true"></span>
+          <span class="digitando" data-frases="Desenvolvedor Full Stack|Sistemas ERP|Delphi e Firebird|PHP e Laravel|JavaScript">Desenvolvedor Full Stack</span><span class="cursor" aria-hidden="true"></span>
         </p>
         <div class="hero__botoes">
           <a href="#projetos" class="botao">Ver projetos</a>
@@ -92,10 +121,10 @@
 
         <div class="sobre">
           <div class="sobre__perfil">
-            <!-- TROCAR por uma foto: <img src="img/foto.jpg" alt="Ostenil Neto" class="sobre__foto"> -->
-            <div class="sobre__iniciais" aria-hidden="true">ON</div>
+            <img src="img/foto.jpg" alt="Ostenil Neto" class="sobre__foto" width="640" height="640">
             <ul class="sobre__dados">
               <li><strong>Perfil</strong> Desenvolvedor Full Stack</li>
+              <li><strong>Local</strong> Igarapava / SP</li>
               <li><strong>E-mail</strong> <a href="mailto:ostenilneto@hotmail.com">ostenilneto@hotmail.com</a></li>
               <li><strong>WhatsApp</strong> <a href="https://wa.me/5534999507029?text=Ol%C3%A1%2C%20Ostenil!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(34) 99950-7029</a></li>
               <li><strong>GitHub</strong> <a href="https://github.com/ostenilneto" target="_blank" rel="noopener">github.com/ostenilneto</a></li>
@@ -103,26 +132,30 @@
           </div>
 
           <div class="sobre__texto">
-            <!-- RASCUNHO: revisar e ajustar com as suas palavras -->
+            <!-- Texto baseado na versão antiga do site; revisar com as suas palavras -->
             <p>
-              Sou desenvolvedor full stack. Trabalho com sistemas desktop em Delphi integrados a bancos
-              de dados Oracle, MySQL e PostgreSQL, criando relatórios gerenciais e fiscais, painéis de
-              acompanhamento e ferramentas que automatizam tarefas do dia a dia das empresas.
+              Sou desenvolvedor há mais de 20 anos, com foco em sistemas empresariais. A maior parte dessa
+              trajetória foi em Delphi, com sistemas ERP e de gestão pública (contabilidade, compras e
+              patrimônio) integrados a bancos Firebird, Oracle e PostgreSQL, além de consultoria em TI para empresas.
+            </p>
+            <p>
+              Gosto de entender a regra de negócio antes de escrever código e de criar soluções que fazem
+              diferença no dia a dia: relatórios gerenciais e fiscais, painéis de acompanhamento, integrações
+              com APIs REST e a evolução de sistemas legados sem perder o que já funciona.
             </p>
             <p>
               Hoje estou ampliando minha atuação no desenvolvimento web com a formação Full Stack da
-              B7Web: HTML, CSS, JavaScript, PHP orientado a objetos e MVC, e Laravel. Os projetos abaixo
-              mostram essa evolução, e o código de todos eles está no meu GitHub.
+              B7Web (HTML, CSS, JavaScript, PHP orientado a objetos e MVC, e Laravel) e estudando Java com
+              Spring Boot. Os projetos abaixo mostram essa evolução.
             </p>
 
             <h3 class="sobre__subtitulo">Habilidades</h3>
             <ul class="habilidades">
-              <li style="--nivel: 100%"><span>HTML</span><span>100%</span></li>
-              <li style="--nivel: 100%"><span>CSS</span><span>100%</span></li>
+              <li style="--nivel: 100%"><span>Delphi (VCL, FireDAC, DataSnap)</span><span>100%</span></li>
+              <li style="--nivel: 100%"><span>SQL (Firebird, Oracle, PostgreSQL, MySQL)</span><span>100%</span></li>
+              <li style="--nivel: 100%"><span>HTML e CSS</span><span>100%</span></li>
               <li style="--nivel: 90%"><span>JavaScript</span><span>90%</span></li>
-              <li style="--nivel: 70%"><span>PHP</span><span>70%</span></li>
-              <li style="--nivel: 70%"><span>Delphi</span><span>70%</span></li>
-              <li style="--nivel: 100%"><span>SQL (Oracle, MySQL, PostgreSQL)</span><span>100%</span></li>
+              <li style="--nivel: 70%"><span>PHP e Laravel</span><span>70%</span></li>
             </ul>
           </div>
         </div>
