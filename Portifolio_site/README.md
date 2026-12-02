@@ -16,6 +16,7 @@ img/favicon.png       ícone da aba (32px): logo "N" sobre o quadrado azul
 img/apple-touch-icon.png  o mesmo ícone em 180px (atalho no celular)
 img/logo.png          logo "N" branco com fundo transparente (marca no menu)
 img/foto.jpg          foto do "Sobre" (640px)
+img/compartilhar.jpg  prévia do link ao compartilhar (1200x630: foto, nome, cargo e site)
 img/projetos/*.jpg    prints dos projetos (960px de largura)
 contato/              envio do formulário em PHP (veja "Envio do formulário")
 ```
@@ -27,7 +28,7 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Seção | Conteúdo |
 |---|---|
 | Cabeçalho | Logo "N" + nome (o logo fica escuro no topo claro, via `filter`), o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
-| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página |
+| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`)) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página |
 | Sobre | Cartão com foto, perfil, local, e-mail, WhatsApp e GitHub; texto "Sobre mim" (baseado na versão antiga, **revisar**) e barras de habilidades |
 | Projetos | 10 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
 | Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |
@@ -100,7 +101,7 @@ contato/config.php          configuração com a senha (fora do Git; opcional, v
 
 ## Plano até publicar
 
-1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, meta tags de busca e de prévia de link.
+1. ✅ **Conteúdo real**: marca pessoal, projetos, sobre, contato, meta tags de busca e de prévia de link. A prévia (Open Graph e X/Twitter) usa a `img/compartilhar.jpg`, feita no tamanho 1200x630; se a foto ou o cargo mudarem, refazer a imagem também.
 2. ✅ **Sem bibliotecas desatualizadas**: com o layout próprio, saíram o jQuery 3.3.1, que tinha falhas de segurança, e o Bootstrap 4.
 3. ✅ **Envio do formulário**: `contato/enviar.php` com PHPMailer pronto e testado localmente (veja "Envio do formulário"). Falta criar o e-mail na Hostinger e a configuração com a senha.
 4. **Publicar**: GitHub Actions enviando esta pasta por FTP para a Hostinger a cada push, com os dados de FTP em *secrets* do GitHub. No hPanel, ativar o SSL.
@@ -112,6 +113,7 @@ contato/config.php          configuração com a senha (fora do Git; opcional, v
 ## Pendências de conteúdo (decisão do dono)
 
 - **"Sobre mim"**: o texto foi refeito a partir da versão antiga do site; revisar com suas palavras e conferir os percentuais das habilidades.
+- **Frameworks JavaScript**: quando estudar, incluir no efeito de digitação do topo (`data-frases`, hoje com a frase "JavaScript"), nas habilidades do Sobre e na `img/compartilhar.jpg`. As frases longas precisam caber numa linha a partir de 360px (ver o comentário do `.hero__cargo` no CSS).
 - **LinkedIn**: adicionar, se houver.
 - **Marcas nos prints de Delphi**: aparecem o nome da concessionária e o logo da Volkswagen. Os prints já são públicos no GitHub, mas no portfólio vale ter certeza de que o cliente não se opõe.
 - **Print do CRUD do Laravel**: refazer quando o CRUD tiver o formulário de criação (hoje mostra posts de teste repetidos).

@@ -307,7 +307,8 @@ a:hover { color: var(--azul-escuro); }
   margin: 0 0 36px;
   min-height: 1.6em;
   font-family: Consolas, "Cascadia Code", "Courier New", monospace;   /* cara de terminal */
-  font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+  /* 3.6vw: a frase mais longa ("Firebird / Oracle / MySQL / PostgreSQL") cabe numa linha a partir de 360px */
+  font-size: clamp(.8rem, 3.6vw, 1.6rem);
   color: #dce8ff;
 }
 .prompt { color: #33d1ff; margin-right: 10px; text-shadow: 0 0 12px rgba(51, 209, 255, .8); }
