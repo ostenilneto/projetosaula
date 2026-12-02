@@ -33,7 +33,7 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Projetos | 10 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
 | Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |
 | Rodapé | © 2026 Ostenil Neto e "Voltar ao topo" |
-| Botão flutuante | Seta "voltar ao topo" no canto inferior direito; aparece depois de rolar 600px |
+| Botão flutuante | Seta "voltar ao topo" no canto inferior direito, em estilo Venom (bola preta brilhante); aparece depois de rolar 600px |
 
 ### Projetos
 
@@ -56,14 +56,14 @@ Os prints dos projetos web foram tirados dos próprios projetos, com o Edge em m
 
 ## O que o `js/script.js` faz
 
-- **Tema claro/escuro:** um script pequeno no `<head>` aplica o tema antes de a página aparecer (sem "piscar"): usa a escolha salva no `localStorage` ou, sem escolha, o tema do sistema (`prefers-color-scheme`). O botão alterna o atributo `data-tema` do `<html>`, salva a escolha e atualiza o rótulo. Enquanto não houver escolha salva, o site acompanha mudanças no tema do sistema. As cores ficam em variáveis CSS (`--fundo`, `--cartao`, `--texto`, `--link`...), com outro conjunto de valores em `:root[data-tema="escuro"]`. O topo e o rodapé são escuros nos dois temas.
+- **Tema claro/escuro:** um script pequeno no `<head>` aplica o tema antes de a página aparecer (sem "piscar"): usa a escolha salva no `localStorage` ou, sem escolha, o tema do sistema (`prefers-color-scheme`). O botão alterna o atributo `data-tema` do `<html>`, salva a escolha e atualiza o rótulo. Enquanto não houver escolha salva, o site acompanha mudanças no tema do sistema. **Efeito "simbionte" na troca:** ao clicar, uma massa preta brilhante sai do botão; primeiro os tentáculos se esticam pela tela se contorcendo, depois o corpo cresce atrás deles até cobrir tudo, e o tema troca por baixo. Na volta para o claro, a massa recolhe para o botão. É desenhada num `<canvas>` temporário (classe `simbionte`) que some no fim. Com `prefers-reduced-motion`, o tema troca direto. As cores ficam em variáveis CSS (`--fundo`, `--cartao`, `--texto`, `--link`...), com outro conjunto de valores em `:root[data-tema="escuro"]`. O topo e o rodapé são escuros nos dois temas.
 - **Cabeçalho:** adiciona a classe `topo--rolado` quando a página rola mais de 40px.
 - **Menu do celular:** abre e fecha, atualiza o `aria-expanded` e fecha ao clicar num link.
 - **Item ativo do menu:** um `IntersectionObserver` marca a seção que está no meio da tela.
 - **Digitação no topo:** escreve e apaga as frases do `data-frases`. Fica parado se o sistema pede menos movimento (`prefers-reduced-motion`).
 - **Rede de partículas:** desenha pontos que se movem e se ligam por linhas quando estão a menos de 130px, e também ao cursor. A quantidade se ajusta ao tamanho da tela (no máximo 110), o canvas fica nítido em telas de alta densidade, e a animação pausa quando o topo sai da tela (`IntersectionObserver`). Com `prefers-reduced-motion`, desenha uma vez e fica parada.
 - **Brilho do mouse:** atualiza as variáveis CSS `--mx` e `--my`, usadas no `radial-gradient` do fundo.
-- **Botão flutuante:** mostra o "voltar ao topo" depois de 600px de rolagem.
+- **Botão flutuante:** mostra o "voltar ao topo" depois de 600px de rolagem. **Efeito Venom (só em computador):** quando o mouse chega a uns 170px, o botão estica tentáculos na direção dele; bem perto, cinco fios grudam no cursor e esticam como cordas elásticas (física de Verlet, com folga para ficarem meio caídos e uma película entre eles perto da base). Se o mouse se afasta demais, sai da página ou clica, os fios arrebentam, voltam para o botão e pingam gotas. O botão se inclina de leve na direção do mouse. Tudo é desenhado num `<canvas>` (classe `venom-fios`) logo abaixo do botão, e a animação só roda enquanto há algo para mostrar. No tema escuro os fios ganham um contorno azulado.
 - **Animação ao rolar:** títulos, cartões, cards e o formulário recebem a classe `revelar` e, ao entrar na tela (`IntersectionObserver`), a classe `visivel`, que dispara uma `animation` de surgir. Cards da mesma linha entram em sequência (variável `--atraso`). As barras de habilidades enchem e o traço sob os títulos se desenha. As classes são postas pelo JS, então sem JavaScript nada fica escondido.
 - **Efeitos do mouse (só em computador):** um brilho segue o ponteiro dentro dos cards (variáveis `--cx` e `--cy`), e um anel azul acompanha o mouse com um pequeno atraso, crescendo sobre links e botões. O anel **não aparece na área inicial**, onde o efeito do mouse é a rede de partículas.
 - **Ampliar print:** usa o `<dialog>` nativo do HTML; o Esc e o clique fora fecham.

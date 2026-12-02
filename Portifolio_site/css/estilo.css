@@ -646,19 +646,22 @@ a:hover { color: var(--azul-escuro); }
 .rodape__topo { color: #9aa5b1; text-decoration: none; }
 .rodape__topo:hover { color: var(--branco); }
 
-/* ---------- Botão flutuante "voltar ao topo" ---------- */
+/* ---------- Botão flutuante "voltar ao topo" (estilo Venom: bola preta brilhante) ---------- */
 .voltar-topo {
   position: fixed;
   right: 24px; bottom: 24px;
   z-index: 90;
   width: 48px; height: 48px;
   border-radius: 50%;
-  background: var(--azul);
-  box-shadow: 0 6px 20px rgba(0, 120, 255, .45);
+  /* preto com reflexo no alto: parece uma gota molhada */
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .55) 0 7%, rgba(255, 255, 255, .12) 18%, transparent 42%),
+    radial-gradient(circle at 50% 60%, #1c1d22, #050507 70%);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .35), inset 0 -4px 8px rgba(255, 255, 255, .06);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px);
-  transition: opacity .3s, visibility .3s, transform .3s, background .2s, box-shadow .2s;
+  transition: opacity .3s, visibility .3s, transform .3s, box-shadow .2s, translate .12s ease-out;
 }
 .voltar-topo::before {           /* a setinha para cima, feita com bordas */
   content: "";
@@ -670,7 +673,18 @@ a:hover { color: var(--azul-escuro); }
   transform: translate(-50%, -50%) rotate(45deg);
 }
 .voltar-topo.visivel { opacity: 1; visibility: visible; transform: none; }
-.voltar-topo:hover { background: var(--azul-escuro); box-shadow: 0 0 26px rgba(0, 140, 255, .75); }
+.voltar-topo:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .45), inset 0 -4px 8px rgba(255, 255, 255, .08); }
+:root[data-tema="escuro"] .voltar-topo { box-shadow: 0 0 0 1px rgba(120, 170, 255, .35), 0 0 22px rgba(60, 130, 255, .45); }
+
+/* Fios do botão Venom (desenhados pelo js/script.js), logo abaixo do botão */
+.venom-fios {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 89;
+  pointer-events: none;   /* os cliques passam para a página */
+}
 
 /* ---------- Imagem ampliada ---------- */
 .ampliar {
@@ -730,6 +744,17 @@ a:hover { color: var(--azul-escuro); }
   .ampliar__fechar { top: 8px; right: 8px; }
 }
 
+/* ---------- Efeito "simbionte" na troca de tema (desenhado pelo js/script.js) ---------- */
+.simbionte {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;          /* por cima de tudo, até do cabeçalho */
+  pointer-events: none;   /* não atrapalha cliques enquanto anima */
+  transition: opacity .35s ease;
+}
+.simbionte--sumindo { opacity: 0; }
 /* Quem prefere menos movimento (configuração do sistema) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
