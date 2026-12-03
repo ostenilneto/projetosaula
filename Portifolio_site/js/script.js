@@ -817,6 +817,7 @@ function bolhasFisica(caixa) {
                             const imp = -1.3 * rv / (pa + pb);
                             a.vx -= imp * nx * pa; a.vy -= imp * ny * pa;
                             b.vx += imp * nx * pb; b.vy += imp * ny * pb;
+                            if (rv < -7) vibrar(10);             // batida forte: um "toc" no celular
                         }
                     }
                 }
@@ -907,13 +908,59 @@ function bolhasFisica(caixa) {
             if (Math.abs(nx - gx) + Math.abs(ny - gy) > 0.04) { gx = nx; gy = ny; acordar(); }
         });
     }
+    // chacoalhar o celular espalha as bolhas (sensor de movimento)
+    const Movimento = window.DeviceMotionEvent;
+    let movLigado = false, ultimo = null, ultimaSacudida = 0;
+    function ouvirMovimento() {
+        if (movLigado) return;
+        movLigado = true;
+        window.addEventListener('devicemotion', (e) => {
+            const a = e.accelerationIncludingGravity;
+            if (!a || a.x == null) return;
+            if (ultimo) {
+                const tranco = Math.abs(a.x - ultimo.x) + Math.abs(a.y - ultimo.y) + Math.abs(a.z - ultimo.z);
+                const agora = performance.now();
+                if (tranco > 28 && visivel && comecou && agora - ultimaSacudida > 700) {
+                    ultimaSacudida = agora;
+                    chacoalhar();
+                }
+            }
+            ultimo = { x: a.x, y: a.y, z: a.z };
+        });
+    }
+    function chacoalhar() {
+        for (const b of bolhas) {
+            if (b.preso) continue;
+            b.vx += (Math.random() - 0.5) * 26;
+            b.vy -= 8 + Math.random() * 12;
+        }
+        vibrar(35);
+        acordar();
+    }
+
+    // No iPhone os dois sensores pedem permissão, e só dentro de um toque (o primeiro numa bolha)
     function pedirGiroscopio() {
-        if (!celular || !Orientacao || giroLigado) return;
-        if (typeof Orientacao.requestPermission === 'function') {
+        if (!celular) return;
+        if (Orientacao && !giroLigado && typeof Orientacao.requestPermission === 'function') {
             Orientacao.requestPermission().then((s) => { if (s === 'granted') ouvirGiro(); }).catch(() => {});
         }
+        if (Movimento && !movLigado && typeof Movimento.requestPermission === 'function') {
+            Movimento.requestPermission().then((s) => { if (s === 'granted') ouvirMovimento(); }).catch(() => {});
+        }
     }
-    if (celular && Orientacao && typeof Orientacao.requestPermission !== 'function') ouvirGiro();   // Android: sem permissão
+    // Android: sem permissão
+    if (celular && Orientacao && typeof Orientacao.requestPermission !== 'function') ouvirGiro();
+    if (celular && Movimento && typeof Movimento.requestPermission !== 'function') ouvirMovimento();
+}
+
+// Vibração curta (só onde existe, como no Android; o iPhone ignora). Limitada para não virar zumbido.
+let ultimaVibracao = 0;
+function vibrar(ms) {
+    const agora = performance.now();
+    if (!navigator.vibrate || agora - ultimaVibracao < 120) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;   // antes do primeiro toque o navegador bloqueia
+    ultimaVibracao = agora;
+    try { navigator.vibrate(ms); } catch (e) {}
 }
 
 // ---------- Respingo de simbionte no clique ou toque ----------
@@ -937,12 +984,13 @@ function respingos() {
     ajustar();
     window.addEventListener('resize', ajustar);
 
-    const IGNORAR = 'a, button, input, textarea, select, label, summary, dialog, [role="button"], .bolhas-caixa, .menu';
+    const IGNORAR = 'a, button, input, textarea, select, label, summary, dialog, [role="button"], .bolhas-caixa, .menu, .hero__nome';
     document.addEventListener('click', (e) => {
         if (e.detail === 0) return;                         // "clique" vindo do teclado
         if (!(e.target instanceof Element) || e.target.closest(IGNORAR)) return;
         if (String(window.getSelection()).length) return;   // estava selecionando texto
         respingar(e.clientX, e.clientY);
+        if (e.pointerType === 'touch') vibrar(15);
     });
 
     function respingar(x, y) {
@@ -1006,6 +1054,39 @@ function respingos() {
         if (manchas.length || gotas.length) requestAnimationFrame(quadro);
         else { rodando = false; ctx.clearRect(0, 0, tela.width, tela.height); }
     }
+}
+
+// ---------- Nome que embaralha (toque ou passar o mouse) ----------
+// As letras viram caracteres de terminal e voltam ao lugar da esquerda para a direita.
+const heroNome = c('.hero__nome');
+if (heroNome && !poucoMovimento) embaralharNome(heroNome);
+
+function embaralharNome(el) {
+    const original = el.textContent;
+    const MAIUSCULAS = 'ABCDEFGHKLNPRSTUVXYZ0123456789#$%&<>';   // sem M e W, que são largas
+    const MINUSCULAS = 'abcdeghknopqrsuvxyz0123456789<>/=+*';
+    const DURACAO = 700;
+    const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+    let ativo = false;
+    el.setAttribute('aria-label', original);   // leitor de tela sempre lê o nome certo
+
+    function rodar() {
+        if (ativo) return;
+        ativo = true;
+        const inicio = performance.now();
+        (function quadro(agora) {
+            const p = Math.min(1, (agora - inicio) / DURACAO);
+            const prontas = Math.floor(p * original.length);   // quantas letras já voltaram
+            el.textContent = [...original].map((ch, i) =>
+                (i < prontas || ch === ' ') ? ch : sortear(ch === ch.toUpperCase() ? MAIUSCULAS : MINUSCULAS)
+            ).join('');
+            if (p < 1) requestAnimationFrame(quadro);
+            else { el.textContent = original; ativo = false; }
+        })(inicio);
+    }
+
+    el.addEventListener('click', rodar);                                        // toque ou clique
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') rodar(); });   // mouse por cima
 }
 
 // ---------- Ampliar os prints dos projetos ----------
