@@ -28,7 +28,7 @@ Ao todo são uns **600 KB**. A versão sobre o tema tinha 5,9 MB.
 | Seção | Conteúdo |
 |---|---|
 | Cabeçalho | Logo "N" + nome (o logo fica escuro no topo claro, via `filter`), o menu e o **botão de tema** (lua/sol). Transparente sobre o topo, ganha fundo ao rolar. No celular, vira um menu hambúrguer |
-| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`)) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, brilho que segue o mouse, malha que desliza e duas luzes flutuantes. Os elementos entram em sequência ao abrir a página |
+| Início | Nome com reflexo luminoso animado, cargo em estilo terminal (`>_` e cursor em bloco) com efeito de digitação (as frases ficam no `data-frases`, separadas por `|`)) e os botões "Ver projetos" e "Fale comigo". Fundo futurista: rede de partículas animada num `<canvas>`, que se liga ao cursor, fundo quase preto sem manchas (a única claridade é o brilho que segue o mouse) e malha que desliza. Os elementos entram em sequência ao abrir a página |
 | Sobre | Cartão com foto, perfil, local, e-mail, WhatsApp e GitHub; texto "Sobre mim" (baseado na versão antiga, **revisar**), três números (anos com ERP, projetos e bancos de dados) e barras de habilidades |
 | Projetos | 10 cards com print (amplia no clique), tecnologias, descrição e os links "Ver online" e "Ver código" |
 | Contato | Cartões de WhatsApp, e-mail e GitHub, e o formulário de mensagem |

@@ -311,8 +311,8 @@ function desenharParticulas() {
             const q = particulas[j];
             const d = Math.hypot(p.x - q.x, p.y - q.y);
             if (d < distancia) {
-                ctx.strokeStyle = `rgba(90, 170, 255, ${.5 * (1 - d / distancia)})`;
-                ctx.lineWidth = 1;
+                ctx.strokeStyle = `rgba(90, 170, 255, ${.7 * (1 - d / distancia)})`;
+                ctx.lineWidth = 2; // 2px: as linhas aparecem melhor no fundo escuro (vale também para as ligações com o mouse)
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(q.x, q.y);
@@ -324,7 +324,7 @@ function desenharParticulas() {
         if (mouse.x !== null) {
             const d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
             if (d < distancia * 1.4) {
-                ctx.strokeStyle = `rgba(51, 209, 255, ${.6 * (1 - d / (distancia * 1.4))})`;
+                ctx.strokeStyle = `rgba(51, 209, 255, ${.8 * (1 - d / (distancia * 1.4))})`;
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(mouse.x, mouse.y);
