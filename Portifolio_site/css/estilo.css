@@ -874,6 +874,61 @@ a:hover { color: var(--azul-escuro); }
 }
 :root[data-tema="escuro"] .botao.venom-derretendo { box-shadow: 0 0 0 1px rgba(120, 170, 255, .35), 0 0 18px rgba(60, 130, 255, .4); }
 
+/* ---------- Tecnologias em bolhas (arrastar e jogar, com mouse ou dedo) ---------- */
+.bolhas-dica { margin-left: 8px; font-size: .78rem; font-weight: 500; color: var(--texto-suave); }
+.bolhas { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.bolhas li {                    /* sem JS (ou com pouco movimento): tags comuns */
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--azul);
+  background: var(--azul-claro);
+}
+:root { --bolha: #05070c; }                 /* a cor do simbionte */
+:root[data-tema="escuro"] { --bolha: var(--azul); }
+.bolhas-caixa--fisica {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: var(--fundo-alt);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bolhas-caixa--fisica .bolhas { position: absolute; inset: 0; display: block; }
+.bolhas-caixa--fisica .bolhas li {
+  position: absolute;
+  left: 0; top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  background: none;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;          /* o dedo arrasta a bolha em vez de rolar a página */
+  will-change: transform;
+}
+.bolhas-caixa--fisica .bolhas li.pega { cursor: grabbing; }
+.bolhas__gosma { position: absolute; inset: 0; filter: url(#filtro-gosma); }   /* bolhas próximas se fundem */
+.bolhas__gosma span {
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 50%;
+  background: var(--bolha);
+  will-change: transform;
+}
+@media (max-width: 720px) {
+  .bolhas-caixa--fisica { height: 380px; }
+  .bolhas-caixa--fisica .bolhas li { font-size: .76rem; }
+}
+
+/* ---------- Respingo de simbionte no clique ou toque ---------- */
+.respingos { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 150; }
+
 /* Quem prefere menos movimento (configuração do sistema) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

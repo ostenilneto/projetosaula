@@ -725,6 +725,289 @@ function venomTopo() {
     }
 }
 
+// ---------- Tecnologias em bolhas: arrastar e jogar (mouse e toque) ----------
+// Cada tag vira uma bolha com gravidade que bate nas outras e nas paredes da caixa.
+// Por trás do texto fica uma camada de círculos com o filtro "gosma" (SVG), que funde as bolhas próximas.
+// No celular, a gravidade segue a inclinação do aparelho (giroscópio).
+const bolhasCaixa = c('.bolhas-caixa');
+if (bolhasCaixa && !poucoMovimento) bolhasFisica(bolhasCaixa);
+
+function bolhasFisica(caixa) {
+    const itens = [...caixa.querySelectorAll('.bolhas li')];
+    caixa.classList.add('bolhas-caixa--fisica');
+
+    // filtro gosma: borra e depois "corta" a transparência, colando as bordas próximas
+    document.body.insertAdjacentHTML('beforeend',
+        '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="filtro-gosma">' +
+        '<feGaussianBlur in="SourceGraphic" stdDeviation="7"/>' +
+        '<feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/></filter></svg>');
+    const gosma = document.createElement('div');
+    gosma.className = 'bolhas__gosma';
+    gosma.setAttribute('aria-hidden', 'true');
+    caixa.prepend(gosma);
+
+    const bolhas = itens.map((el) => {
+        const fundo = document.createElement('span');
+        gosma.appendChild(fundo);
+        return { el, fundo, x: 0, y: 0, vx: 0, vy: 0, r: 30, dentro: false, preso: null, ajuste: null };
+    });
+
+    const GRAVIDADE = 0.35, LIMITE = 40;
+    const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
+    let L = 0, A = 0;
+    let gx = 0, gy = 1;          // direção da gravidade (o giroscópio muda)
+    let rodando = false, parado = 0, comecou = false, visivel = false;
+
+    function medir() {
+        L = caixa.clientWidth;
+        A = caixa.clientHeight;
+        bolhas.forEach((b) => {
+            b.el.style.width = b.el.style.height = '';
+            b.r = Math.max(28, b.el.offsetWidth / 2 + 12);   // o tamanho vem do texto
+            const d = b.r * 2 + 'px';
+            b.el.style.width = b.el.style.height = d;
+            b.fundo.style.width = b.fundo.style.height = d;
+            b.x = limitar(b.x, b.r, Math.max(b.r, L - b.r));
+            if (b.dentro) b.y = limitar(b.y, b.r, Math.max(b.r, A - b.r));
+        });
+    }
+
+    function desenhar() {
+        for (const b of bolhas) {
+            const t = `translate(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px)`;
+            b.el.style.transform = t;
+            b.fundo.style.transform = t;
+        }
+    }
+
+    function passo() {
+        // movimento
+        for (const b of bolhas) {
+            if (b.preso) {                       // segue o ponteiro; a velocidade é o quanto andou
+                b.vx = b.preso.x - b.x;
+                b.vy = b.preso.y - b.y;
+                b.x = b.preso.x;
+                b.y = b.preso.y;
+                continue;
+            }
+            b.vx = limitar((b.vx + gx * GRAVIDADE) * 0.995, -LIMITE, LIMITE);
+            b.vy = limitar((b.vy + gy * GRAVIDADE) * 0.995, -LIMITE, LIMITE);
+            b.x += b.vx;
+            b.y += b.vy;
+        }
+        // colisões (algumas passadas deixam a pilha estável)
+        for (let k = 0; k < 3; k++) {
+            for (let i = 0; i < bolhas.length; i++) {
+                for (let j = i + 1; j < bolhas.length; j++) {
+                    const a = bolhas[i], b = bolhas[j];
+                    const dx = b.x - a.x, dy = b.y - a.y;
+                    const min = a.r + b.r - 4;           // -4: encostam um pouco, a gosma junta
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 >= min * min || d2 === 0) continue;
+                    const pa = a.preso ? 0 : 1, pb = b.preso ? 0 : 1;   // a bolha segurada não é empurrada
+                    if (pa + pb === 0) continue;
+                    const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, sobra = min - d;
+                    a.x -= nx * sobra * pa / (pa + pb);
+                    a.y -= ny * sobra * pa / (pa + pb);
+                    b.x += nx * sobra * pb / (pa + pb);
+                    b.y += ny * sobra * pb / (pa + pb);
+                    if (k === 0) {                       // troca de impulso (choque pouco elástico)
+                        const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+                        if (rv < 0) {
+                            const imp = -1.3 * rv / (pa + pb);
+                            a.vx -= imp * nx * pa; a.vy -= imp * ny * pa;
+                            b.vx += imp * nx * pb; b.vy += imp * ny * pb;
+                        }
+                    }
+                }
+            }
+            // paredes
+            for (const b of bolhas) {
+                if (b.preso) continue;
+                if (b.x < b.r) { b.x = b.r; if (b.vx < 0) b.vx *= -0.45; }
+                if (b.x > L - b.r) { b.x = L - b.r; if (b.vx > 0) b.vx *= -0.45; }
+                if (b.y > A - b.r) { b.y = A - b.r; if (b.vy > 0) b.vy *= -0.35; b.vx *= 0.97; }
+                if (b.dentro && b.y < b.r) { b.y = b.r; if (b.vy < 0) b.vy *= -0.45; }
+                if (!b.dentro && b.y >= b.r) b.dentro = true;   // entrou pela parte de cima
+            }
+        }
+    }
+
+    function quadro() {
+        passo();
+        desenhar();
+        // dorme quando tudo parou (e acorda com toque, giroscópio ou resize)
+        const energia = bolhas.reduce((s, b) => s + b.vx * b.vx + b.vy * b.vy, 0);
+        const segurando = bolhas.some((b) => b.preso);
+        parado = (energia < 0.02 * bolhas.length && !segurando) ? parado + 1 : 0;
+        if (visivel && parado < 60) requestAnimationFrame(quadro);
+        else rodando = false;
+    }
+    function acordar() {
+        parado = 0;
+        if (!rodando && visivel && comecou) { rodando = true; requestAnimationFrame(quadro); }
+    }
+
+    // as bolhas começam acima da caixa e caem quando ela aparece na tela
+    medir();
+    bolhas.forEach((b, i) => {
+        b.x = b.r + Math.random() * Math.max(1, L - 2 * b.r);
+        b.y = -b.r - i * 26;
+    });
+    desenhar();
+    new IntersectionObserver(([e]) => {
+        visivel = e.isIntersecting;
+        if (visivel) { comecou = true; acordar(); }
+    }, { threshold: 0.35 }).observe(caixa);
+    new ResizeObserver(() => { medir(); desenhar(); acordar(); }).observe(caixa);
+
+    // arrastar e jogar: Pointer Events tratam mouse e dedo do mesmo jeito
+    bolhas.forEach((b) => {
+        b.el.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            try { b.el.setPointerCapture(e.pointerId); } catch (erro) {}
+            const r = caixa.getBoundingClientRect();
+            b.ajuste = { x: b.x - (e.clientX - r.left), y: b.y - (e.clientY - r.top) };
+            b.preso = { x: b.x, y: b.y };
+            b.dentro = true;
+            b.el.classList.add('pega');
+            pedirGiroscopio();
+            acordar();
+        });
+        b.el.addEventListener('pointermove', (e) => {
+            if (!b.preso) return;
+            const r = caixa.getBoundingClientRect();
+            b.preso.x = limitar(e.clientX - r.left + b.ajuste.x, b.r, L - b.r);
+            b.preso.y = limitar(e.clientY - r.top + b.ajuste.y, b.r, A - b.r);
+        });
+        const soltar = () => {
+            if (!b.preso) return;
+            b.preso = null;                       // sai com a velocidade do último movimento: é o "arremesso"
+            b.el.classList.remove('pega');
+            acordar();
+        };
+        b.el.addEventListener('pointerup', soltar);
+        b.el.addEventListener('pointercancel', soltar);
+    });
+
+    // giroscópio (só em telas de toque). No iPhone precisa de permissão, pedida no primeiro toque numa bolha.
+    const celular = window.matchMedia('(pointer: coarse)').matches;
+    const Orientacao = window.DeviceOrientationEvent;
+    let giroLigado = false;
+    function ouvirGiro() {
+        if (giroLigado) return;
+        giroLigado = true;
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.beta == null || e.gamma == null) return;
+            const x = limitar(e.gamma / 45, -1, 1);   // inclinação para os lados
+            const y = limitar(e.beta / 45, -1, 1);    // inclinação para frente e para trás
+            const ang = ((screen.orientation && screen.orientation.angle) || 0) * Math.PI / 180;   // tela deitada
+            const nx = x * Math.cos(ang) + y * Math.sin(ang);
+            const ny = -x * Math.sin(ang) + y * Math.cos(ang);
+            if (Math.abs(nx - gx) + Math.abs(ny - gy) > 0.04) { gx = nx; gy = ny; acordar(); }
+        });
+    }
+    function pedirGiroscopio() {
+        if (!celular || !Orientacao || giroLigado) return;
+        if (typeof Orientacao.requestPermission === 'function') {
+            Orientacao.requestPermission().then((s) => { if (s === 'granted') ouvirGiro(); }).catch(() => {});
+        }
+    }
+    if (celular && Orientacao && typeof Orientacao.requestPermission !== 'function') ouvirGiro();   // Android: sem permissão
+}
+
+// ---------- Respingo de simbionte no clique ou toque ----------
+// Usa o evento "click" (e não pointerdown) para não respingar quando o dedo só está rolando a página.
+if (!poucoMovimento) respingos();
+
+function respingos() {
+    const tela = document.createElement('canvas');
+    tela.className = 'respingos';
+    tela.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(tela);
+    const ctx = tela.getContext('2d');
+    const capa = document.createElement('canvas');   // desenha tudo aqui e cola de uma vez (o contorno azul pega o conjunto)
+    const cc = capa.getContext('2d');
+    let dpr = 1, manchas = [], gotas = [], rodando = false;
+
+    function ajustar() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        for (const cv of [tela, capa]) { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
+    }
+    ajustar();
+    window.addEventListener('resize', ajustar);
+
+    const IGNORAR = 'a, button, input, textarea, select, label, summary, dialog, [role="button"], .bolhas-caixa, .menu';
+    document.addEventListener('click', (e) => {
+        if (e.detail === 0) return;                         // "clique" vindo do teclado
+        if (!(e.target instanceof Element) || e.target.closest(IGNORAR)) return;
+        if (String(window.getSelection()).length) return;   // estava selecionando texto
+        respingar(e.clientX, e.clientY);
+    });
+
+    function respingar(x, y) {
+        manchas.push({ x, y, r: 15 + Math.random() * 8, t: 0 });
+        const n = 12 + Math.floor(Math.random() * 6);
+        for (let i = 0; i < n; i++) {                       // gotas que voam
+            const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 9;
+            gotas.push({ x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: 3 + Math.random() * 5, vida: 1, escorre: false });
+        }
+        for (let i = 0; i < 3; i++) {                       // pingos que escorrem da mancha
+            const gx = x + (Math.random() - 0.5) * 24;
+            gotas.push({ x: gx, y: y + 3, px: gx, py: y + 3, vx: 0, vy: 0.5 + Math.random() * 0.7, r: 3.5 + Math.random() * 2.5, vida: 1, escorre: true });
+        }
+        if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+    }
+
+    function quadro() {
+        cc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cc.clearRect(0, 0, innerWidth, innerHeight);
+        cc.fillStyle = cc.strokeStyle = COR_SIMBIONTE;
+        cc.lineCap = 'round';
+
+        // mancha central: estoura rápido e vai sendo "absorvida"
+        manchas = manchas.filter((m) => (m.t += 1 / 80) < 1);
+        for (const m of manchas) {
+            const cresce = Math.min(1, m.t * 8);
+            const some = m.t > 0.55 ? 1 - (m.t - 0.55) / 0.45 : 1;
+            cc.beginPath();
+            cc.arc(m.x, m.y, m.r * (1 - Math.pow(1 - cresce, 3)) * some, 0, Math.PI * 2);
+            cc.fill();
+        }
+        // gotas: voam com rastro, encolhem; as que escorrem descem devagar com um fio até a mancha
+        gotas = gotas.filter((g) => g.vida > 0.02);
+        for (const g of gotas) {
+            if (g.escorre) {
+                g.y += g.vy;
+                g.vy *= 0.985;
+                g.vida -= 0.011;
+                cc.lineWidth = g.r * 1.2 * g.vida;
+                cc.beginPath(); cc.moveTo(g.px, g.py); cc.lineTo(g.x, g.y); cc.stroke();
+                cc.beginPath(); cc.arc(g.x, g.y, g.r * g.vida, 0, Math.PI * 2); cc.fill();
+            } else {
+                g.vy += 0.35;
+                g.vx *= 0.96; g.vy *= 0.97;
+                g.x += g.vx; g.y += g.vy;
+                g.px += (g.x - g.px) * 0.45;              // o rastro encurta atrás da gota
+                g.py += (g.y - g.py) * 0.45;
+                g.vida -= 0.022;
+                cc.lineWidth = g.r * 2 * Math.sqrt(g.vida);
+                cc.beginPath(); cc.moveTo(g.px, g.py); cc.lineTo(g.x, g.y); cc.stroke();
+            }
+        }
+
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, tela.width, tela.height);
+        const escuro = raiz.dataset.tema === 'escuro';
+        ctx.shadowColor = escuro ? 'rgba(80, 160, 255, .95)' : 'rgba(0, 0, 0, .25)';   // no escuro, contorno azul
+        ctx.shadowBlur = (escuro ? 9 : 5) * dpr;
+        ctx.drawImage(capa, 0, 0);
+
+        if (manchas.length || gotas.length) requestAnimationFrame(quadro);
+        else { rodando = false; ctx.clearRect(0, 0, tela.width, tela.height); }
+    }
+}
+
 // ---------- Ampliar os prints dos projetos ----------
 const ampliar = c('#ampliar');
 const ampliarImg = ampliar.querySelector('img');
